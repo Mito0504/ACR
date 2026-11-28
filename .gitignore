@@ -1,11 +1,10 @@
-node_modules/
-dist/
-.env
-.env.*
+/node_modules
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
 !.env.example
-.local/
-.sites-runtime/
-.wrangler/
-outputs/
-data/catalog.json.lock
-data/catalog.json.tmp
+.DS_Store
+# Contenido local de desarrollo: en producción vive en Cloud Storage.
+/content/
