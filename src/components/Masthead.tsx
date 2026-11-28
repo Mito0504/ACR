@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
-import { Wordmark } from "./Wordmark";
+import { Logotipo } from "./Logotipo";
 import { NAV } from "@/lib/nav";
 
 
@@ -44,7 +44,7 @@ export function Masthead() {
     <header ref={root} className="masthead sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md no-print">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="shrink-0 text-ink" aria-label="arte.cr, inicio">
-          <Wordmark className="text-[1.85rem]" />
+          <Logotipo className="h-[30px] w-auto text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 lg:block">
           <ul className="flex items-center gap-5 font-sans text-[0.84rem]">
@@ -53,7 +53,7 @@ export function Masthead() {
                 <Link
                   href={item.href}
                   aria-current={active(item.match) ? "page" : undefined}
-                  className="relative py-1 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-siena after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                  className="relative py-1 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-rojo after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
                 >
                   {item.label}
                 </Link>
@@ -115,7 +115,7 @@ export function Masthead() {
                   <Link
                     href={item.href}
                     aria-current={active(item.match) ? "page" : undefined}
-                    className="flex items-baseline justify-between border-b border-rule py-3 font-display text-2xl text-ink aria-[current=page]:text-siena"
+                    className="flex items-baseline justify-between border-b border-rule py-3 font-display text-2xl text-ink aria-[current=page]:text-rojo"
                   >
                     {item.label}
                   </Link>

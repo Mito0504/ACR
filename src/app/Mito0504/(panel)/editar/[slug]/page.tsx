@@ -26,7 +26,7 @@ export default async function Editar({ params, searchParams }: { params: Promise
           </form>
         </div>
       </div>
-      {fromRevision && <p className="mt-4 rounded-md border border-siena bg-paper-2 px-4 py-2 font-sans text-sm">Se cargó la versión del {sp.revision}. Guárdela para restaurarla.</p>}
+      {fromRevision && <p className="mt-4 rounded-md border border-rojo bg-paper-2 px-4 py-2 font-sans text-sm">Se cargó la versión del {sp.revision}. Guárdela para restaurarla.</p>}
       <ArticleEditor key={sp.revision ?? "actual"} {...pickerData(catalog)} existing={slug} initial={{ ...shown, status: article.status }} />
       <section className="mt-12 border-t border-rule pt-4">
         <h2 className="kicker text-muted">Historial ({history.length})</h2>

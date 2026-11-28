@@ -10,7 +10,7 @@ export function ArticleCard({ article, catalog }: { article: Article; catalog: C
   return (
     <article className="group flex flex-col" data-reveal>
       <p className="flex justify-between border-b border-rule pb-2 font-sans text-[0.68rem] text-muted">
-        <span className="text-siena-ink">{article.kicker ?? "Ensayo"}</span>
+        <span className="text-rojo-ink">{article.kicker ?? "Ensayo"}</span>
         <span>{readingMinutes(article.body)} min de lectura</span>
       </p>
       <Link href={`/revista/${article.slug}`} className="mt-4 block">

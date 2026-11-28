@@ -13,7 +13,7 @@ export default async function Panel() {
         <Link href={`${SITE.panel}/crear`} className="btn btn-primary">Escribir un artículo</Link>
       </div>
       <table className="mt-6 w-full font-sans text-sm">
-        <thead className="border-b border-rule-strong text-left text-xs uppercase tracking-wider text-muted">
+        <thead className="border-b border-rule-strong text-left text-sm font-bold text-ink-2">
           <tr><th className="py-2">Título</th><th>Sobre</th><th>Estado</th><th>Actualizado</th></tr>
         </thead>
         <tbody>
@@ -21,7 +21,7 @@ export default async function Panel() {
             <tr key={a.slug} className="border-b border-rule">
               <td className="py-3 pr-4"><Link href={`${SITE.panel}/editar/${a.slug}`} className="font-display text-lg text-ink hover:text-accent-ink">{a.title}</Link></td>
               <td className="pr-4 text-ink-2">{[...a.works.map((w) => catalog.work(w)?.title), ...a.artists.map((x) => catalog.artist(x)?.name)].filter(Boolean).join(", ")}</td>
-              <td className="pr-4"><span className={a.status === "publicado" ? "text-accent-ink" : "text-siena-ink"}>{a.status}</span></td>
+              <td className="pr-4"><span className={a.status === "publicado" ? "text-accent-ink" : "text-rojo-ink"}>{a.status}</span></td>
               <td className="tnum text-muted">{formatDate(a.updated)}</td>
             </tr>
           ))}

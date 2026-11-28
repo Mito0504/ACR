@@ -17,7 +17,7 @@ export function ContactForm() {
       <label><span className="label">Asunto</span><input name="asunto" maxLength={200} className="field" /></label>
       <label><span className="label">Mensaje</span><textarea name="mensaje" required rows={7} maxLength={5000} className="field" /></label>
       <label className="absolute -left-[9999px]" aria-hidden>Sitio web<input name="sitio_web" tabIndex={-1} autoComplete="off" /></label>
-      {state.error && <p className="font-sans text-sm text-siena-ink" role="alert">{state.error}</p>}
+      {state.error && <p className="font-sans text-sm text-rojo-ink" role="alert">{state.error}</p>}
       <div><button className="btn btn-primary" disabled={pending}>{pending ? "Enviando…" : "Enviar"}</button></div>
     </form>
   );

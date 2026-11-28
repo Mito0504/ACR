@@ -3,68 +3,57 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
-/* Tokens de color: paleta «Taller»                                     */
+/* Tokens: blanco de muro, tinta y bermellón                            */
 /* ------------------------------------------------------------------ */
 :root {
   /*
-   * arte.cr es sitio hermano de historia.cr: comparte la retícula, la
-   * tipografía editorial y el sistema de movimiento, pero no los colores
-   * patrios. Su paleta sale del taller del pintor:
-   *   Lienzo crudo     #f7f3ec  fondo
-   *   Imprimación      #efe8dc  paneles y paspartús
-   *   Negro humo       #1f1a15  texto y titulares
-   *   Verde veronés    #1d5c55  enlaces y acciones
-   *   Siena tostada    #b4532a  rótulos, años y énfasis
+   * Identidad de arte.cr: el logotipo en Piazzolla cursiva y el sello
+   * bermellón. El sitio es blanco y tinta; el bermellón aparece en bloques
+   * llenos (el sello, la portada, las acciones principales) y nunca sobre
+   * una obra. El color lo ponen las pinturas.
    */
-  --paper: #f7f3ec;
-  --paper-2: #efe8dc;
-  --paper-3: #e4dacb;
-  --card: #fcfaf6;
-  --ink: #1f1a15;
-  --ink-2: #4a4138;
-  --muted: #776b5f;
-  --rule: #e0d5c5;
-  --rule-strong: #1f1a15;
-  --accent: #1d5c55;
-  --accent-ink: #144742;
-  --accent-soft: #d9e9e3;
-  --siena: #b4532a;
-  --siena-ink: #9a4320;
-  --link: #1d5c55;
+  --paper: #ffffff;
+  --paper-2: #f4f2ef;
+  --paper-3: #e9e5e0;
+  --card: #ffffff;
+  --ink: #1c1714;
+  --ink-2: #4b433e;
+  --muted: #6f6660;
+  --rule: #e4dfda;
+  --rule-strong: #1c1714;
+  --rojo: #e63a21;        /* bermellón de relleno */
+  --rojo-ink: #c22f19;    /* bermellón para texto sobre blanco (contraste 4.6:1) */
+  --rojo-soft: #fde6e1;
+  --accent: #c22f19;
+  --accent-ink: #9e2513;
+  --accent-soft: #fde6e1;
+  --link: #1c1714;
   --on-accent: #ffffff;
-  /* Pigmentos del filete de la paleta (firma del sitio). */
-  --pig-1: #b4532a;
-  --pig-2: #d4a23c;
-  --pig-3: #1d5c55;
-  --pig-4: #2f4a8a;
-  --pig-5: #a3263b;
-  --shadow: 0 1px 2px rgb(31 26 21 / 0.06), 0 16px 36px -18px rgb(31 26 21 / 0.3);
+  --sala: #1a1614;        /* muro de la ficha de obra; se tiñe con el color de cada obra */
+  --shadow: 0 1px 2px rgb(28 23 20 / 0.06), 0 16px 36px -18px rgb(28 23 20 / 0.32);
   color-scheme: light;
 }
 
-/* Modo galería: muros oscuros y luz cálida sobre las obras. */
+/* Modo oscuro: muros de carbón; el bermellón se aclara un poco para leerse. */
 .dark {
-  --paper: #15120f;
-  --paper-2: #1e1a16;
-  --paper-3: #2a241e;
-  --card: #1a1612;
-  --ink: #f1ebe1;
-  --ink-2: #d2c8ba;
-  --muted: #a09485;
-  --rule: #342c24;
-  --rule-strong: #f1ebe1;
-  --accent: #7cc2b4;
-  --accent-ink: #9fd6ca;
-  --accent-soft: #1b3531;
-  --siena: #e48c5e;
-  --siena-ink: #eb9c71;
-  --link: #8fcdbf;
-  --on-accent: #15120f;
-  --pig-1: #d06a3d;
-  --pig-2: #ddb04f;
-  --pig-3: #4f9d90;
-  --pig-4: #6f87c8;
-  --pig-5: #cc4a5f;
+  --paper: #141110;
+  --paper-2: #1d1917;
+  --paper-3: #29231f;
+  --card: #1a1614;
+  --ink: #f3eee9;
+  --ink-2: #d3cac3;
+  --muted: #a3988f;
+  --rule: #342c27;
+  --rule-strong: #f3eee9;
+  --rojo: #e63a21;
+  --rojo-ink: #ff7a63;
+  --rojo-soft: #3a1a14;
+  --accent: #ff7a63;
+  --accent-ink: #ff9c8a;
+  --accent-soft: #3a1a14;
+  --link: #f3eee9;
+  --on-accent: #141110;
+  --sala: #0e0c0b;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 18px 44px -14px rgb(0 0 0 / 0.75);
   color-scheme: dark;
 }
@@ -82,13 +71,15 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-siena: var(--siena);
-  --color-siena-ink: var(--siena-ink);
+  --color-rojo: var(--rojo);
+  --color-rojo-ink: var(--rojo-ink);
+  --color-rojo-soft: var(--rojo-soft);
   --color-link: var(--link);
   --color-on-accent: var(--on-accent);
-  --font-display: var(--font-display-face), "Instrument Serif", Georgia, serif;
-  --font-serif: var(--font-reading-face), "Source Serif 4", Georgia, serif;
-  --font-sans: var(--font-ui-face), "DM Sans", system-ui, sans-serif;
+  /* Piazzolla (Huerta Tipográfica) para titulares y lectura; Alegreya Sans, de la misma casa, para la interfaz. */
+  --font-display: var(--font-piazzolla), "Piazzolla", Georgia, serif;
+  --font-serif: var(--font-piazzolla), "Piazzolla", Georgia, serif;
+  --font-sans: var(--font-alegreya-sans), "Alegreya Sans", system-ui, sans-serif;
   --shadow-card: var(--shadow);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -117,13 +108,13 @@ body {
 h1, h2, h3, h4, .font-display { text-wrap: balance; }
 p, li, figcaption, blockquote, dd { text-wrap: pretty; }
 .font-display {
-  font-weight: 400 !important;
-  font-synthesis: none;
-  letter-spacing: -0.01em;
+  font-weight: 760;
+  letter-spacing: -0.018em;
+  font-optical-sizing: auto;
 }
 time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums lining-nums; }
-::selection { background: var(--accent-soft); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+::selection { background: var(--rojo); color: #fff; }
+:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -138,15 +129,15 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 /* ------------------------------------------------------------------ */
 /* Utilidades y controles                                              */
 /* ------------------------------------------------------------------ */
+/* Rótulo: sans en negrita, minúscula; sin versalitas espaciadas. */
 @utility kicker {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-/* Encabezado de sección: número de sala en siena y filete fino. */
+/* Encabezado de sección: número de sala en rojo y filete fino. */
 @utility section-head {
   display: flex;
   align-items: baseline;
@@ -154,32 +145,16 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   border-top: 1px solid var(--rule-strong);
   padding-top: 0.75rem;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 780;
   font-size: 2rem;
   line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1;
-}
-.wordmark .tld { color: var(--siena); font-style: italic; }
 
-/* Filete de la paleta: cinco pigmentos que se trazan desde la izquierda. */
-.paleta {
-  display: flex;
-  height: 4px;
-  transform-origin: 0 50%;
-}
-.paleta > span { flex: 1; }
-.paleta > span:nth-child(1) { background: var(--pig-1); }
-.paleta > span:nth-child(2) { background: var(--pig-2); }
-.paleta > span:nth-child(3) { background: var(--pig-3); }
-.paleta > span:nth-child(4) { background: var(--pig-4); }
-.paleta > span:nth-child(5) { background: var(--pig-5); }
+/* Barra bermellón: firma corta bajo los titulares; se traza al aparecer. */
+.barra-roja { display: block; height: 5px; width: 3.5rem; background: var(--rojo); transform-origin: 0 50%; }
 
 .chip {
   display: inline-flex;
@@ -218,10 +193,10 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 }
 .btn:hover { border-color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
-.btn-danger { border-color: var(--siena-ink); color: var(--siena-ink); }
-.btn-danger:hover { background: var(--siena-ink); color: #fff; }
+.btn-primary { background: var(--rojo); border-color: var(--rojo); color: #fff; font-weight: 700; }
+.btn-primary:hover { background: #c22f19; border-color: #c22f19; }
+.btn-danger { border-color: var(--rojo-ink); color: var(--rojo-ink); }
+.btn-danger:hover { background: var(--rojo-ink); color: #fff; }
 
 .field {
   width: 100%;
@@ -238,11 +213,9 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-2);
 }
 .link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .link:hover { text-decoration-thickness: 2px; }
@@ -284,7 +257,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* Ficha técnica (definiciones) */
 .ficha { display: grid; grid-template-columns: minmax(7rem, 9.5rem) 1fr; border-top: 1px solid var(--rule); }
 .ficha > dt, .ficha > dd { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
-.ficha > dt { font-family: var(--font-sans); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .9rem; }
+.ficha > dt { font-family: var(--font-sans); font-size: .95rem; font-weight: 700; color: var(--ink-2); padding-top: .78rem; }
 .ficha > dd { font-family: var(--font-serif); font-size: 1.02rem; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
 .ficha a { color: var(--link); }
 .ficha a:hover { text-decoration: underline; text-underline-offset: .18em; }
@@ -296,6 +269,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* Índice alfabético fijo bajo la cabecera. */
 .az-bar { position: sticky; top: 4rem; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
 .az-bar a[aria-disabled="true"] { color: var(--rule); pointer-events: none; }
+.az-bar a:not([aria-disabled="true"]):hover { background: var(--rojo); color: #fff; }
 
 /* Franja de décadas: se desplaza en horizontal, con imán en cada década. */
 .decadas {
@@ -333,7 +307,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   font-family: var(--font-display);
   font-size: 4.1em;
   line-height: .82;
-  color: var(--siena);
+  color: var(--rojo);
 }
 .wiki-content h2 {
   display: flow-root;
@@ -341,13 +315,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   padding-bottom: .3em;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 400;
+  font-size: 2.1rem;
+  font-weight: 760;
+  letter-spacing: -0.015em;
   line-height: 1.1;
   font-variant-numeric: lining-nums;
 }
-.wiki-content h3 { margin-top: 1.8em; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; line-height: 1.2; }
-.wiki-content h4 { margin-top: 1.6em; font-family: var(--font-sans); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.wiki-content h3 { margin-top: 1.8em; font-family: var(--font-display); font-size: 1.5rem; font-weight: 720; line-height: 1.2; }
+.wiki-content h4 { margin-top: 1.6em; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; }
 .wiki-content h2 + h3 { margin-top: 1em; }
 .wiki-content a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .wiki-content a:hover { text-decoration-thickness: 2px; }
@@ -355,13 +330,15 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .wiki-content ol { list-style: decimal; padding-left: 1.3em; }
 .wiki-content li + li { margin-top: .35em; }
 .wiki-content strong { font-weight: 650; }
-.wiki-content hr { border: 0; height: 4px; width: 6rem; margin: 2.4em auto; background: linear-gradient(90deg, var(--pig-1) 0 20%, var(--pig-2) 0 40%, var(--pig-3) 0 60%, var(--pig-4) 0 80%, var(--pig-5) 0); }
+.wiki-content hr { border: 0; height: 4px; width: 6rem; margin: 2.4em auto; background: var(--rojo); }
 .wiki-content .wiki-quote {
   margin: 1.8em 0;
   padding: 0 0 0 1.4rem;
-  border-left: 3px solid var(--siena);
+  border-left: 3px solid var(--rojo);
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
   line-height: 1.3;
   font-variant-numeric: lining-nums;
 }
@@ -379,7 +356,24 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .wiki-content .work-embed .embed-title:hover { color: var(--accent-ink); }
 .wiki-content .work-embed .embed-author a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
 .wiki-content .work-embed .embed-meta { color: var(--muted); }
-.embed-missing { font-family: var(--font-sans); font-size: .85rem; color: var(--siena-ink); }
+.embed-missing { font-family: var(--font-sans); font-size: .85rem; color: var(--rojo-ink); }
+
+/* ------------------------------------------------------------------ */
+/* Sello bermellón de la portada y modo sala de la ficha de obra        */
+/* ------------------------------------------------------------------ */
+.sello { background: var(--rojo); color: #fff; }
+.sello-obra { display: grid; place-items: center; max-height: 58vh; overflow: hidden; }
+.sello-obra img { max-height: 58vh; max-width: 100%; width: auto; object-fit: contain; box-shadow: 0 2px 4px rgb(0 0 0 / .18), 0 30px 60px -28px rgb(60 10 0 / .65); }
+.sello-btn { display: inline-flex; align-items: center; gap: .4rem; background: #fff; color: #1c1714; font-weight: 700; padding: .55rem 1.1rem; border-radius: 999px; transition: transform .3s var(--ease-emerge), background .2s; }
+.sello-btn:hover { transform: translateY(-1px); background: #fff3ef; }
+
+/* Sala: el muro oscuro de la ficha toma un matiz profundo de la propia obra (SalaColor). */
+.sala { --sala-tono: var(--sala); background: var(--sala-tono); color: #f3eee9; transition: background-color 900ms var(--ease-emerge); }
+.sala .muro { display: grid; place-items: center; min-height: min(78vh, 760px); padding: clamp(1.5rem, 5vw, 4rem) 1rem; }
+.sala .muro > button, .sala .muro > span { display: grid; place-items: center; width: 100%; }
+.sala .muro .settle { display: inline-block; }
+.sala .muro img { height: min(64vh, 640px); max-height: min(68vh, 680px); max-width: 100%; width: auto; object-fit: contain; box-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 40px 80px -30px rgb(0 0 0 / .8); }
+.sala a { color: inherit; }
 
 /* ------------------------------------------------------------------ */
 /* Cabecera                                                             */
@@ -439,9 +433,9 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   .emerge > span { animation: emerge 1.1s var(--ease-emerge) both; animation-delay: calc(var(--i, 0) * 120ms + 60ms); }
   .rise { animation: fade-rise .9s var(--ease-emerge) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
   .settle img { animation: settle 1.8s var(--ease-emerge) both; }
-  .paleta-intro { animation: draw-x 1.4s var(--ease-emerge) .25s both; }
+  .barra-intro { animation: draw-x 1.4s var(--ease-emerge) .25s both; }
   .decada-bar { animation: grow-y .9s var(--ease-emerge) both; animation-delay: calc(.35s + var(--i, 0) * 40ms); }
-  .motion-nav :is(.emerge > span, .rise, .settle img, .paleta-intro, .decada-bar) { animation: none; }
+  .motion-nav :is(.emerge > span, .rise, .settle img, .barra-intro, .decada-bar) { animation: none; }
 
   /* 2a. Apariciones al desplazarse */
   .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed) {

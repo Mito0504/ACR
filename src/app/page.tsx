@@ -8,11 +8,8 @@ import { Container } from "@/components/PageHeader";
 import { Decadas } from "@/components/Decadas";
 import { WorkGrid, authorNames } from "@/components/WorkCard";
 import { ArticleCard } from "@/components/ArticleCard";
-import { Paleta } from "@/components/Paleta";
 
 export const revalidate = 60;
-
-const ROMAN = ["I.", "II.", "III.", "IV.", "V.", "VI."];
 
 export default async function HomePage() {
   const [catalog, articles] = await Promise.all([getCatalog(), publishedArticles()]);
@@ -23,75 +20,73 @@ export default async function HomePage() {
   const selection = withImages.slice(0, 10);
   const artists = [...catalog.artists].sort((a, b) => catalog.worksOf(b.id).length - catalog.worksOf(a.id).length).slice(0, 12);
 
-  const order = [...(articles.length ? ["revista"] : []), "obras", "artistas", ...(catalog.recorridos.length ? ["recorridos"] : []), "explorar"];
-  const numeral = (s: string) => ROMAN[order.indexOf(s)];
 
   return (
     <ViewTransition enter="pagina" exit="pagina" default="none">
-      <Container>
-        {/* Presentación y franja de décadas */}
-        <section className="pt-10 md:pt-14">
-          <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-            <h1 className="max-w-4xl font-display text-[2.8rem] leading-[1.0] text-ink md:text-[4.6rem] [overflow-wrap:anywhere]">
-              <span className="emerge"><span>La pinacoteca</span></span>
-              <span className="emerge" style={step(1)}>
-                <span><em className="text-siena">de Costa Rica</em>, sala por sala</span>
-              </span>
-            </h1>
-            <div className="rise font-sans text-[0.74rem] uppercase leading-relaxed tracking-[0.06em] text-muted md:text-right" style={step(4)}>
-              <p className="tnum">
-                {catalog.works.length.toLocaleString("es-CR")} obras catalogadas
-                <br />
-                {catalog.artists.length.toLocaleString("es-CR")} artistas · {articles.length} ensayos
-              </p>
-              <Link href="/azar" prefetch={false} className="mt-2 inline-flex items-center gap-1.5 normal-case tracking-normal text-ink hover:text-accent-ink">
-                <Shuffle size={13} aria-hidden /> Una obra al azar
-              </Link>
+      <div>
+        {/* Sello: el bloque bermellón de la identidad, con la obra destacada a la derecha. */}
+        <section className="sello">
+          <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-14 pt-12 md:px-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end lg:gap-14 lg:pt-16">
+            <div>
+              <h1 className="font-display text-[2.9rem] leading-[0.98] text-white md:text-[4.8rem] [overflow-wrap:anywhere]">
+                <span className="emerge"><span>La pinacoteca</span></span>
+                <span className="emerge" style={step(1)}><span>de Costa Rica,</span></span>
+                <span className="emerge" style={step(2)}><span className="italic">abierta a todos</span></span>
+              </h1>
+              <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-sans text-[1.02rem] text-white/90" style={step(4)}>
+                <p className="tnum">
+                  {catalog.works.length.toLocaleString("es-CR")} obras · {catalog.artists.length.toLocaleString("es-CR")} artistas · {articles.length} ensayos
+                </p>
+                <Link href="/obras-por-titulo" className="sello-btn">Ver la colección</Link>
+                <Link href="/azar" prefetch={false} className="inline-flex items-center gap-1.5 text-white underline-offset-4 hover:underline">
+                  <Shuffle size={15} aria-hidden /> Una obra al azar
+                </Link>
+              </div>
             </div>
-          </div>
-          <Paleta className="paleta-intro mt-8" />
-          <div id="decadas" className="scroll-mt-24 py-5">
-            <p className="rise kicker mb-3 text-muted" style={step(2)}>Recorrer por década</p>
-            <Decadas decades={catalog.decades} />
+            {featured && (
+              <Link href={lead ? `/revista/${lead.slug}` : workHref(featured)} className="group block">
+                <ViewTransition name={pieceTransition(featured.id)} share="pieza" default="none">
+                  <div className="settle sello-obra">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={featured.image!.url} alt={featured.image!.alt} fetchPriority="high" />
+                  </div>
+                </ViewTransition>
+                <div className="rise mt-4 flex items-baseline justify-between gap-4 text-white" style={step(5)}>
+                  <p className="min-w-0">
+                    <span className="font-display text-[1.35rem] italic leading-tight">{featured.title}</span>
+                    <span className="block font-sans text-[0.92rem] text-white/85">{authorNames(catalog, featured)}{featured.year ? `, ${featured.year}` : ""}</span>
+                  </p>
+                  <span className="shrink-0 font-sans text-[0.92rem] text-white/90 group-hover:underline">{lead ? "Leer el ensayo" : "Ver la ficha"} <ArrowUpRight size={14} className="inline" aria-hidden /></span>
+                </div>
+              </Link>
+            )}
           </div>
         </section>
 
-        {/* Pieza destacada: el año como protagonista */}
-        {featured && (
-          <section className="grid gap-10 border-t border-rule py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14">
-            <div className="order-2 lg:order-1">
-              <p data-reveal="year" className="font-display text-[5.5rem] leading-none text-siena md:text-[8rem]" aria-hidden>
+      <Container>
+        <section id="decadas" className="scroll-mt-24 pt-12">
+          <h2 className="section-head" data-reveal>Recorrer por década</h2>
+          <div className="mt-6"><Decadas decades={catalog.decades} /></div>
+        </section>
+
+        {/* Ensayo destacado */}
+        {lead && featured && (
+          <section className="grid gap-10 py-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14">
+            <div>
+              <p data-reveal="year" className="font-display text-[5.5rem] leading-none text-rojo md:text-[8rem]" aria-hidden>
                 {featured.yearNum ?? featured.year}
               </p>
-              <p className="kicker mt-4 text-muted" data-reveal>{lead ? lead.kicker ?? "Ensayo de la revista" : "Obra destacada"}</p>
-              <Link href={lead ? `/revista/${lead.slug}` : workHref(featured)} className="group block" data-reveal>
-                <h2 className="mt-2 font-display text-[2.1rem] leading-[1.06] text-ink group-hover:text-accent-ink md:text-[2.8rem]">
-                  {lead ? lead.title : <em>{featured.title}</em>}
-                </h2>
+              <p className="kicker mt-4 text-rojo-ink" data-reveal>{lead.kicker ?? "Ensayo"}</p>
+              <Link href={`/revista/${lead.slug}`} className="group block" data-reveal>
+                <h2 className="mt-2 font-display text-[2.1rem] leading-[1.06] text-ink group-hover:text-rojo-ink md:text-[2.8rem]">{lead.title}</h2>
               </Link>
-              <div data-reveal>
-                <p className="mt-4 font-serif text-[1.06rem] leading-relaxed text-ink-2">{lead ? lead.summary : featured.description}</p>
-                <p className="cartela mt-4">
-                  <strong><em>{featured.title}</em></strong> · {authorNames(catalog, featured)}
-                </p>
-              </div>
-              <Link
-                data-reveal
-                href={lead ? `/revista/${lead.slug}` : workHref(featured)}
-                className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-0.5 font-sans text-xs uppercase tracking-[0.06em] text-ink hover:border-accent hover:text-accent-ink"
-              >
-                {lead ? "Leer el ensayo" : "Ver la ficha"} <ArrowUpRight size={14} aria-hidden />
-              </Link>
+              <p className="mt-4 font-serif text-[1.06rem] leading-relaxed text-ink-2" data-reveal>{lead.summary}</p>
+              <Link data-reveal href={`/revista/${lead.slug}`} className="btn btn-primary mt-6">Leer el ensayo</Link>
             </div>
-            <Link href={workHref(featured)} className="group order-1 lg:order-2">
-              <ViewTransition name={pieceTransition(featured.id)} share="pieza" default="none">
-                <div className="paspartu settle aspect-[4/3]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={featured.image!.url} alt={featured.image!.alt} fetchPriority="high" />
-                </div>
-              </ViewTransition>
-              <p className="mt-3 font-sans text-[0.68rem] text-muted">{featured.image?.credit}</p>
-            </Link>
+            <div className="hero-frame paspartu aspect-[4/3]" data-reveal>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={featured.image!.url} alt="" loading="lazy" />
+            </div>
           </section>
         )}
 
@@ -100,9 +95,9 @@ export default async function HomePage() {
           <section className="py-8">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 className="section-head" data-reveal>
-                <span className="font-sans text-sm text-siena">{numeral("revista")}</span> La revista
+                La revista
               </h2>
-              <Link href="/revista" className="font-sans text-xs uppercase tracking-[0.06em] text-ink hover:text-accent-ink" data-reveal>
+              <Link href="/revista" className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline" data-reveal>
                 Todos los ensayos <ArrowUpRight size={12} className="inline" aria-hidden />
               </Link>
             </div>
@@ -119,9 +114,9 @@ export default async function HomePage() {
         <section className="py-14">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="section-head" data-reveal>
-              <span className="font-sans text-sm text-siena">{numeral("obras")}</span> Obras de la colección
+              Obras de la colección
             </h2>
-            <Link href="/obras-por-titulo" className="font-sans text-xs uppercase tracking-[0.06em] text-ink hover:text-accent-ink" data-reveal>
+            <Link href="/obras-por-titulo" className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline" data-reveal>
               Ver el catálogo completo <ArrowUpRight size={12} className="inline" aria-hidden />
             </Link>
           </div>
@@ -134,9 +129,9 @@ export default async function HomePage() {
         <section className="py-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="section-head" data-reveal>
-              <span className="font-sans text-sm text-siena">{numeral("artistas")}</span> Artistas
+              Artistas
             </h2>
-            <Link href="/artistas" className="font-sans text-xs uppercase tracking-[0.06em] text-ink hover:text-accent-ink" data-reveal>
+            <Link href="/artistas" className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline" data-reveal>
               Índice de la A a la Z <ArrowUpRight size={12} className="inline" aria-hidden />
             </Link>
           </div>
@@ -158,7 +153,7 @@ export default async function HomePage() {
         {catalog.recorridos.length > 0 && (
           <section className="py-14">
             <h2 className="section-head" data-reveal>
-              <span className="font-sans text-sm text-siena">{numeral("recorridos")}</span> Recorridos
+              Recorridos
             </h2>
             <div className="mt-8 grid gap-8 md:grid-cols-2">
               {catalog.recorridos.map((r) => {
@@ -172,7 +167,7 @@ export default async function HomePage() {
                       </div>
                     )}
                     <div className="self-center">
-                      <p className="kicker text-siena-ink">{r.works.length} obras</p>
+                      <p className="kicker text-rojo-ink">{r.works.length} obras</p>
                       <h3 className="mt-1 font-display text-[1.9rem] leading-tight text-ink group-hover:text-accent-ink">{r.title}</h3>
                       <p className="mt-2 font-serif leading-relaxed text-ink-2">{r.summary}</p>
                     </div>
@@ -186,7 +181,7 @@ export default async function HomePage() {
         {/* Explorar */}
         <section className="py-10">
           <h2 className="section-head" data-reveal>
-            <span className="font-sans text-sm text-siena">{numeral("explorar")}</span> Explorar por técnica y temática
+            Explorar por técnica y temática
           </h2>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             <div data-reveal>
@@ -212,6 +207,7 @@ export default async function HomePage() {
           </div>
         </section>
       </Container>
+      </div>
     </ViewTransition>
   );
 }

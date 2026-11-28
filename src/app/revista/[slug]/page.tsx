@@ -14,7 +14,6 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { Toc } from "@/components/Toc";
 import { Sources } from "@/components/Sources";
 import { Visor } from "@/components/Visor";
-import { Paleta } from "@/components/Paleta";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ vista?: string }> };
 
@@ -49,10 +48,10 @@ export default async function Ensayo({ params, searchParams }: Props) {
       <ViewTransition enter="pagina" exit="pagina" default="none">
         <article id="top" className="mx-auto max-w-[1280px] px-4 pt-10 md:px-6 md:pt-14">
           {preview && article.status !== "publicado" && (
-            <p className="mb-6 rounded-md border border-siena bg-paper-2 px-4 py-2 text-center font-sans text-sm text-siena-ink">Vista previa de un borrador: no es visible para el público.</p>
+            <p className="mb-6 rounded-md border border-rojo bg-paper-2 px-4 py-2 text-center font-sans text-sm text-rojo-ink">Vista previa de un borrador: no es visible para el público.</p>
           )}
           <header className="relative mx-auto max-w-3xl text-center">
-            <p className="rise kicker text-siena-ink" style={step(0)}>{article.kicker ?? "Ensayo"}</p>
+            <p className="rise kicker text-rojo-ink" style={step(0)}>{article.kicker ?? "Ensayo"}</p>
             <h1 className="rise mt-3 font-display text-[2.3rem] leading-[1.06] text-ink md:text-[3.6rem]" style={step(1)}>{article.title}</h1>
             <p className="rise mx-auto mt-5 max-w-2xl font-display text-[1.4rem] italic leading-snug text-ink-2 md:text-[1.7rem]" style={step(2)}>{article.summary}</p>
             <div className="rise mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-y border-rule py-3 font-sans text-[0.74rem] text-muted" style={step(3)}>
@@ -80,7 +79,7 @@ export default async function Ensayo({ params, searchParams }: Props) {
               </ViewTransition>
               <figcaption className="mt-2 flex flex-wrap justify-between gap-2 font-sans text-xs text-ink-2">
                 <Link href={workHref(cover)} className="hover:text-accent-ink"><em>{cover.title}</em>, {cover.artists.map((a) => catalog.artist(a)?.name).join(" y ")}{cover.year ? `, ${cover.year}` : ""}</Link>
-                <span className="uppercase tracking-[0.08em] text-muted">{cover.image.credit}</span>
+                <span className="text-muted">{cover.image.credit}</span>
               </figcaption>
             </figure>
           )}
@@ -93,7 +92,7 @@ export default async function Ensayo({ params, searchParams }: Props) {
             <div id="article-body" className="min-w-0">
               <Toc entries={toc} variant="inline" />
               <div className="wiki-content" dangerouslySetInnerHTML={{ __html: html }} />
-              <Paleta className="mx-auto mt-14 w-24" reveal />
+              <span className="barra-roja mx-auto mt-14" data-reveal="draw" aria-hidden />
               {article.references.length > 0 && <Sources sources={article.references} title="Referencias" className="mt-10" />}
               <p className="mt-10 border-t border-rule pt-4 font-sans text-xs text-muted">
                 Cómo citar: {article.author}, «{article.title}», {SITE.name}, {formatDate(date)}. {SITE.url}/revista/{article.slug}
@@ -101,8 +100,8 @@ export default async function Ensayo({ params, searchParams }: Props) {
             </div>
             <aside className="min-w-0 xl:sticky xl:top-24 xl:self-start" aria-label="Fichas relacionadas">
               {works.map((w) => (
-                <section key={w.id} className="mb-6 border-t-2 border-siena bg-card p-4 shadow-card" data-reveal>
-                  <p className="kicker text-siena-ink">Ficha de la obra</p>
+                <section key={w.id} className="mb-6 border-t-2 border-rojo bg-card p-4 shadow-card" data-reveal>
+                  <p className="kicker text-rojo-ink">Ficha de la obra</p>
                   <Link href={workHref(w)} className="mt-2 block font-display text-[1.35rem] italic leading-tight text-ink hover:text-accent-ink">{w.title}</Link>
                   <dl className="cartela mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
                     <dt>Autor</dt><dd><strong>{w.artists.map((a) => catalog.artist(a)?.name).join(" y ")}</strong></dd>

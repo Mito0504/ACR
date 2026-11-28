@@ -13,14 +13,14 @@ export function ImportForm() {
         <button name="modo" value="revisar" className="btn" disabled={pending}>Revisar</button>
         <button name="modo" value="aplicar" className="btn btn-primary" disabled={pending || !r || r.errors.length > 0}>Aplicar</button>
       </div>
-      {state.error && <p className="font-sans text-sm text-siena-ink" role="alert">{state.error}</p>}
+      {state.error && <p className="font-sans text-sm text-rojo-ink" role="alert">{state.error}</p>}
       {r && (
         <div className="font-sans text-sm" role="status">
           <p>{r.works} obras ({r.newWorks} nuevas) y {r.artists} artistas en el archivo.{state.applied && <strong className="text-accent-ink"> Importación aplicada.</strong>}</p>
           {r.errors.length > 0 && (
             <>
-              <p className="mt-3 font-semibold text-siena-ink">Errores (hay que corregirlos antes de aplicar):</p>
-              <ul className="mt-1 list-disc pl-5 text-siena-ink">{r.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
+              <p className="mt-3 font-semibold text-rojo-ink">Errores (hay que corregirlos antes de aplicar):</p>
+              <ul className="mt-1 list-disc pl-5 text-rojo-ink">{r.errors.map((e, i) => <li key={i}>{e}</li>)}</ul>
             </>
           )}
           {r.warnings.length > 0 && (

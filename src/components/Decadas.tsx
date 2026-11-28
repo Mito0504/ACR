@@ -21,7 +21,7 @@ export function Decadas({ decades, active }: { decades: { decade: number; count:
         >
           <span className="flex h-20 items-end">
             <span
-              className="decada-bar w-full rounded-t-[2px] bg-ink/80 transition-colors group-hover:bg-siena group-aria-[current=true]:bg-siena"
+              className="decada-bar w-full rounded-t-[2px] bg-ink/80 transition-colors group-hover:bg-rojo group-aria-[current=true]:bg-rojo"
               style={{ height: `${Math.max(8, (d.count / max) * 100)}%`, ...step(i) }}
             />
           </span>
