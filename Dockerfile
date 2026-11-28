@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.7
 #
 # Imagen de arte.cr para Cloud Run (Next.js en modo autónomo), con el mismo
 # esquema que historia.cr:
@@ -12,7 +11,7 @@ ARG NODE_VERSION=22
 FROM node:${NODE_VERSION}-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 
 FROM node:${NODE_VERSION}-bookworm-slim AS build
 WORKDIR /app
