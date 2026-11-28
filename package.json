@@ -1,0 +1,20 @@
+{
+  "name": "arte-cr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch scripts/serve.mjs",
+    "start": "node --env-file-if-exists=.env scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-catalog.mjs",
+    "catalogo:importar": "node scripts/import-catalog.mjs"
+  },
+  "dependencies": {
+    "marked": "^16.4.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
