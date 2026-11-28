@@ -21,8 +21,8 @@
   --muted: #6f6660;
   --rule: #e4dfda;
   --rule-strong: #1c1714;
-  --rojo: #e63a21;        /* bermellón de relleno */
-  --rojo-ink: #c22f19;    /* bermellón para texto sobre blanco (contraste 4.6:1) */
+  --rojo: #d9361e;        /* bermellón de relleno */
+  --rojo-ink: #c22f19;    /* bermellón para texto sobre blanco (5,65:1) */
   --rojo-soft: #fde6e1;
   --accent: #c22f19;
   --accent-ink: #9e2513;
@@ -45,7 +45,7 @@
   --muted: #a3988f;
   --rule: #342c27;
   --rule-strong: #f3eee9;
-  --rojo: #e63a21;
+  --rojo: #d9361e;
   --rojo-ink: #ff7a63;
   --rojo-soft: #3a1a14;
   --accent: #ff7a63;
@@ -109,7 +109,8 @@ h1, h2, h3, h4, .font-display { text-wrap: balance; }
 p, li, figcaption, blockquote, dd { text-wrap: pretty; }
 .font-display {
   font-weight: 760;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.01em;
+  word-spacing: 0.06em;
   font-optical-sizing: auto;
 }
 time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums lining-nums; }
@@ -194,7 +195,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 .btn:hover { border-color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .btn-primary { background: var(--rojo); border-color: var(--rojo); color: #fff; font-weight: 700; }
-.btn-primary:hover { background: #c22f19; border-color: #c22f19; }
+.btn-primary:hover { background: #b92d17; border-color: #b92d17; }
 .btn-danger { border-color: var(--rojo-ink); color: var(--rojo-ink); }
 .btn-danger:hover { background: var(--rojo-ink); color: #fff; }
 
@@ -248,7 +249,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* Cartela de museo: datos de la obra en sans pequeña, alineados. */
 .cartela {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -363,7 +364,8 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* ------------------------------------------------------------------ */
 .sello { background: var(--rojo); color: #fff; }
 .sello-obra { display: grid; place-items: center; max-height: 58vh; overflow: hidden; }
-.sello-obra img { max-height: 58vh; max-width: 100%; width: auto; object-fit: contain; box-shadow: 0 2px 4px rgb(0 0 0 / .18), 0 30px 60px -28px rgb(60 10 0 / .65); }
+.sello-obra-wrap { will-change: transform; }
+.sello-obra img { max-height: 58vh; max-width: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .2)) drop-shadow(0 24px 30px rgb(70 12 0 / .45)); }
 .sello-btn { display: inline-flex; align-items: center; gap: .4rem; background: #fff; color: #1c1714; font-weight: 700; padding: .55rem 1.1rem; border-radius: 999px; transition: transform .3s var(--ease-emerge), background .2s; }
 .sello-btn:hover { transform: translateY(-1px); background: #fff3ef; }
 
@@ -372,7 +374,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .sala .muro { display: grid; place-items: center; min-height: min(78vh, 760px); padding: clamp(1.5rem, 5vw, 4rem) 1rem; }
 .sala .muro > button, .sala .muro > span { display: grid; place-items: center; width: 100%; }
 .sala .muro .settle { display: inline-block; }
-.sala .muro img { height: min(64vh, 640px); max-height: min(68vh, 680px); max-width: 100%; width: auto; object-fit: contain; box-shadow: 0 2px 6px rgb(0 0 0 / .4), 0 40px 80px -30px rgb(0 0 0 / .8); }
+.sala .muro img { height: min(64vh, 640px); max-height: min(68vh, 680px); max-width: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .45)) drop-shadow(0 28px 34px rgb(0 0 0 / .55)); }
 .sala a { color: inherit; }
 
 /* ------------------------------------------------------------------ */
@@ -411,14 +413,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
  */
 :root {
   --ease-emerge: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-reveal: 1s;
+  --duration-reveal: 1.15s;
 }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
 .animate-in { animation: rise-in .28s var(--ease-out-soft); }
 .reading-progress { transform-origin: 0 50%; }
 
 @keyframes emerge { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
-@keyframes fade-rise { from { opacity: 0; transform: translate3d(0, 1.6rem, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fade-rise { from { opacity: 0; transform: translate3d(0, 2.6rem, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes year-in { from { opacity: 0; transform: translate3d(0, 18%, 0) scale(.94); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes settle { from { transform: scale(1.1); } to { transform: none; } }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
@@ -440,14 +442,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   /* 2a. Apariciones al desplazarse */
   .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed) {
     opacity: 0;
-    transform: translate3d(0, 1.6rem, 0);
+    transform: translate3d(0, 2.6rem, 0);
   }
   .motion:not(.motion-ready):not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure) {
     animation: reveal-safety .01s linear 4s forwards;
   }
   .motion .is-revealed {
     animation: fade-rise var(--duration-reveal) var(--ease-emerge) both;
-    animation-delay: calc(var(--reveal-order, 0) * 110ms);
+    animation-delay: calc(var(--reveal-order, 0) * 90ms);
   }
   .motion [data-reveal="year"].is-revealed { animation: year-in 1.4s var(--ease-emerge) both; }
   .motion:not(.motion-late) [data-reveal="draw"]:not(.is-revealed) { opacity: 1; transform: scaleX(0); }
@@ -493,17 +495,51 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 @keyframes ink-fill { to { background-position: 0 0; } }
 @keyframes passe-open { from { padding: 0; } }
 
+/* 2c. Movimiento ligado al desplazamiento (components/ScrollFx: escribe --p de 0 a 1) */
+.masthead { transition: transform 460ms var(--ease-emerge); will-change: transform; }
+.masthead[data-oculta] { transform: translate3d(0, -100%, 0); }
+@media (prefers-reduced-motion: no-preference) {
+  /* El logotipo se traza como una firma en la primera carga. */
+  .motion:not(.motion-nav) .masthead .logotipo { animation: firma 1.25s var(--ease-emerge) .15s both; }
+  /* Sello: al bajar, el bloque se recoge con esquinas redondeadas y la obra sube más lenta. */
+  [data-fx="sello"] { clip-path: inset(0 calc(var(--p, 0) * 3.5vw) 0 calc(var(--p, 0) * 3.5vw) round calc(var(--p, 0) * 36px)); }
+  [data-fx="sello"] .sello-texto { transform: translate3d(0, calc(var(--p, 0) * -90px), 0); opacity: calc(1 - var(--p, 0) * 1.4); }
+  [data-fx="sello"] .sello-obra-wrap { transform: translate3d(0, calc(var(--p, 0) * -150px), 0) scale(calc(1 + var(--p, 0) * .05)); }
+  /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
+  [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
+  /* Sala: al bajar hacia la ficha, la obra se aleja. */
+  [data-fx="salida"] .muro { transform: translate3d(0, calc(var(--p, 0) * 120px), 0) scale(calc(1 - var(--p, 0) * .1)); opacity: calc(1 - var(--p, 0) * .7); }
+  /* Tarjetas: se elevan al pasar el cursor. */
+  .work-card .paspartu { transition: transform .6s var(--ease-emerge), box-shadow .6s var(--ease-emerge); }
+  .work-card:hover .paspartu { transform: translate3d(0, -6px, 0); box-shadow: 0 22px 40px -24px rgb(28 23 20 / .45); }
+}
+@keyframes firma { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* Carril: la pista avanza en horizontal mientras se baja (escritorio); en móvil se desliza con el dedo. */
+.carril-fijo { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.pista { display: flex; gap: clamp(1rem, 2.5vw, 2rem); will-change: transform; }
+.pista > * { flex: 0 0 clamp(15rem, 26vw, 22rem); }
+@media (max-width: 767px) {
+  .carril-fijo { position: static; height: auto; }
+  .pista { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pista::-webkit-scrollbar { display: none; }
+  .pista > * { flex-basis: 78vw; scroll-snap-align: start; }
+}
+
 /* 3. Transiciones entre páginas */
 ::view-transition { pointer-events: none; }
 ::view-transition-group(site-header) { animation: none; z-index: 100; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
-::view-transition-group(.pieza) { animation-duration: 560ms; animation-timing-function: var(--ease-emerge); z-index: 50; }
-::view-transition-image-pair(.pieza) { animation-name: via-blur; animation-duration: 560ms; }
-::view-transition-old(.pagina) { animation: 150ms ease-in both vt-fade reverse; }
-::view-transition-new(.pagina) { animation: 380ms var(--ease-emerge) 70ms both vt-rise; }
-@keyframes via-blur { 35% { filter: blur(3px); } }
+::view-transition-group(.pieza) { animation-duration: 760ms; animation-timing-function: var(--ease-emerge); z-index: 50; }
+::view-transition-image-pair(.pieza) { animation-name: via-blur; animation-duration: 760ms; }
+/* La página que sale se aleja y se desenfoca; la que entra sube desde el desenfoque. */
+::view-transition-old(.pagina) { animation: 300ms cubic-bezier(.4, 0, 1, 1) both vt-out; }
+::view-transition-new(.pagina) { animation: 720ms var(--ease-emerge) 90ms both vt-in; }
+@keyframes via-blur { 35% { filter: blur(4px); } }
 @keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-out { to { opacity: 0; transform: scale(.975) translate3d(0, -14px, 0); filter: blur(8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translate3d(0, 48px, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes vt-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*), ::view-transition-image-pair(*) {

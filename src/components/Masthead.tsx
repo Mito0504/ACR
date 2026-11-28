@@ -44,7 +44,7 @@ export function Masthead() {
     <header ref={root} className="masthead sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md no-print">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="shrink-0 text-ink" aria-label="arte.cr, inicio">
-          <Logotipo className="h-[30px] w-auto text-ink" />
+          <Logotipo className="logotipo h-[30px] w-auto text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 lg:block">
           <ul className="flex items-center gap-5 font-sans text-[0.84rem]">
@@ -67,6 +67,7 @@ export function Masthead() {
             onClick={() => toggle("search")}
             aria-expanded={panel === "search"}
             aria-controls="panel-busqueda"
+            aria-label={panel === "search" ? "Cerrar búsqueda" : "Buscar"}
             className="inline-flex h-9 items-center gap-2 rounded-full px-3 font-sans text-[0.84rem] text-ink-2 hover:bg-paper-2 hover:text-ink"
           >
             {panel === "search" ? <X size={16} aria-hidden /> : <Search size={16} aria-hidden />}

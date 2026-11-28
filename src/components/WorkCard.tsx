@@ -20,7 +20,7 @@ export function WorkCard({ work, catalog, showAuthor = true, priority = false }:
     <article className="work-card group" data-reveal>
       <Link href={workHref(work)} className="block">
         <ViewTransition name={pieceTransition(work.id)} share="pieza" default="none">
-          <div className="paspartu aspect-[4/5]">
+          <div className="paspartu aspect-[4/5]" data-fx="entrada">
             {img ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -37,11 +37,11 @@ export function WorkCard({ work, catalog, showAuthor = true, priority = false }:
             )}
           </div>
         </ViewTransition>
-        <div className="mt-3 flex items-baseline justify-between gap-3 border-b border-rule pb-2">
-          <h3 className="min-w-0 font-display text-[1.3rem] italic leading-snug text-ink group-hover:text-accent-ink">{work.title}</h3>
-          <span className="shrink-0 font-sans text-[0.72rem] text-rojo-ink tnum">{work.year ?? "Sfch"}</span>
-        </div>
-        {showAuthor && <p className="cartela mt-1.5">{authorNames(catalog, work)}</p>}
+        <h3 className="mt-3 font-display text-[1.16rem] font-semibold italic leading-snug text-ink group-hover:text-rojo-ink">{work.title}</h3>
+        <p className="cartela mt-1 flex flex-wrap gap-x-2">
+          {showAuthor && <span className="text-ink-2">{authorNames(catalog, work)}</span>}
+          <span className="tnum text-rojo-ink">{work.year ?? "Sin fecha"}</span>
+        </p>
       </Link>
     </article>
   );

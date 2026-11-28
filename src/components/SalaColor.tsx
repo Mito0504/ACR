@@ -40,5 +40,5 @@ export function SalaColor({ src, children, className = "" }: { src?: string; chi
     };
     return () => { cancel = true; };
   }, [src]);
-  return <div ref={ref} className={`sala ${className}`}>{children}</div>;
+  return <div ref={ref} className={`sala ${className}`} data-fx="salida">{children}</div>;
 }

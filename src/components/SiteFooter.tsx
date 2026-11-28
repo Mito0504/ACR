@@ -11,10 +11,10 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-12 pt-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-6">
         <div>
           <Logotipo className="h-14 w-auto text-white" rombo="#ffffff" />
-          <p className="mt-5 max-w-sm font-serif text-[1.02rem] leading-relaxed text-white/90">{SITE.tagline}</p>
-          <p className="mt-4 font-sans text-sm text-white/85">
+          <p className="mt-5 max-w-sm font-serif text-[1.02rem] leading-relaxed text-white">{SITE.tagline}</p>
+          <p className="mt-4 font-sans text-sm text-white">
             Sitio hermano de{" "}
-            <a href={SITE.sister.url} className="underline underline-offset-2 hover:text-white">
+            <a href={SITE.sister.url} className="underline underline-offset-2">
               {SITE.sister.name}
             </a>
             , la historia de Costa Rica.
@@ -25,24 +25,24 @@ export function SiteFooter() {
           <ul className="space-y-1.5 font-sans text-[0.95rem]">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-white/85 hover:text-white">{n.label}</Link>
+                <Link href={n.href} className="text-white hover:underline underline-offset-4">{n.label}</Link>
               </li>
             ))}
-            <li><Link href="/busqueda-avanzada" className="text-white/85 hover:text-white">Búsqueda avanzada</Link></li>
+            <li><Link href="/busqueda-avanzada" className="text-white hover:underline underline-offset-4">Búsqueda avanzada</Link></li>
           </ul>
         </nav>
         <nav aria-label="Proyecto">
           <p className="mb-3 font-sans text-sm font-bold text-white">El proyecto</p>
           <ul className="space-y-1.5 font-sans text-[0.95rem]">
-            <li><Link href="/recorridos" className="text-white/85 hover:text-white">Recorridos</Link></li>
-            <li><Link href="/acerca-de-pincel" className="text-white/85 hover:text-white">Acerca de</Link></li>
-            <li><Link href="/creditos" className="text-white/85 hover:text-white">Créditos</Link></li>
-            <li><Link href="/contacto" className="text-white/85 hover:text-white">Contacto</Link></li>
+            <li><Link href="/recorridos" className="text-white hover:underline underline-offset-4">Recorridos</Link></li>
+            <li><Link href="/acerca-de-pincel" className="text-white hover:underline underline-offset-4">Acerca de</Link></li>
+            <li><Link href="/creditos" className="text-white hover:underline underline-offset-4">Créditos</Link></li>
+            <li><Link href="/contacto" className="text-white hover:underline underline-offset-4">Contacto</Link></li>
           </ul>
         </nav>
       </div>
       <div className="border-t border-white/25">
-        <p className="mx-auto max-w-[1280px] px-4 py-5 font-sans text-[0.78rem] text-white/80 md:px-6">
+        <p className="mx-auto max-w-[1280px] px-4 py-5 font-sans text-[0.85rem] text-white md:px-6">
           © {year} {SITE.owner}. Textos bajo{" "}
           <a href={SITE.licenseUrl} className="underline underline-offset-2" rel="license">CC BY 4.0</a>. Las imágenes conservan la licencia y el crédito indicados en cada ficha.
         </p>

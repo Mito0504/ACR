@@ -5,6 +5,7 @@ import { Masthead } from "@/components/Masthead";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Motion } from "@/components/Motion";
 import { ToTop } from "@/components/ToTop";
+import { ScrollFx } from "@/components/ScrollFx";
 import { themeScript } from "@/components/ThemeToggle";
 import { motionScript } from "@/lib/motion";
 import { SITE } from "@/lib/site";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <ToTop />
         <Motion />
+        <ScrollFx />
       </body>
     </html>
   );

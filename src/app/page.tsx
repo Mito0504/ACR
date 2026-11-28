@@ -6,7 +6,7 @@ import { publishedArticles } from "@/lib/articles";
 import { pieceTransition, step } from "@/lib/motion";
 import { Container } from "@/components/PageHeader";
 import { Decadas } from "@/components/Decadas";
-import { WorkGrid, authorNames } from "@/components/WorkCard";
+import { WorkCard, authorNames } from "@/components/WorkCard";
 import { ArticleCard } from "@/components/ArticleCard";
 
 export const revalidate = 60;
@@ -17,7 +17,7 @@ export default async function HomePage() {
   const leadWork = lead ? catalog.work(lead.cover ?? lead.works[0] ?? "") : undefined;
   const featured = leadWork ?? catalog.works.filter((w) => w.image && w.yearNum).sort((a, b) => (a.yearNum ?? 0) - (b.yearNum ?? 0))[0];
   const withImages = catalog.works.filter((w) => w.image && w.id !== featured?.id);
-  const selection = withImages.slice(0, 10);
+  const selection = withImages.slice(0, 14);
   const artists = [...catalog.artists].sort((a, b) => catalog.worksOf(b.id).length - catalog.worksOf(a.id).length).slice(0, 12);
 
 
@@ -25,15 +25,15 @@ export default async function HomePage() {
     <ViewTransition enter="pagina" exit="pagina" default="none">
       <div>
         {/* Sello: el bloque bermellón de la identidad, con la obra destacada a la derecha. */}
-        <section className="sello">
+        <section className="sello" data-fx="sello">
           <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-14 pt-12 md:px-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end lg:gap-14 lg:pt-16">
-            <div>
+            <div className="sello-texto">
               <h1 className="font-display text-[2.9rem] leading-[0.98] text-white md:text-[4.8rem] [overflow-wrap:anywhere]">
                 <span className="emerge"><span>La pinacoteca</span></span>
                 <span className="emerge" style={step(1)}><span>de Costa Rica,</span></span>
                 <span className="emerge" style={step(2)}><span className="italic">abierta a todos</span></span>
               </h1>
-              <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-sans text-[1.02rem] text-white/90" style={step(4)}>
+              <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-sans text-[1.02rem] text-white" style={step(4)}>
                 <p className="tnum">
                   {catalog.works.length.toLocaleString("es-CR")} obras · {catalog.artists.length.toLocaleString("es-CR")} artistas · {articles.length} ensayos
                 </p>
@@ -44,7 +44,7 @@ export default async function HomePage() {
               </div>
             </div>
             {featured && (
-              <Link href={lead ? `/revista/${lead.slug}` : workHref(featured)} className="group block">
+              <Link href={lead ? `/revista/${lead.slug}` : workHref(featured)} className="sello-obra-wrap group block">
                 <ViewTransition name={pieceTransition(featured.id)} share="pieza" default="none">
                   <div className="settle sello-obra">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,9 +54,9 @@ export default async function HomePage() {
                 <div className="rise mt-4 flex items-baseline justify-between gap-4 text-white" style={step(5)}>
                   <p className="min-w-0">
                     <span className="font-display text-[1.35rem] italic leading-tight">{featured.title}</span>
-                    <span className="block font-sans text-[0.92rem] text-white/85">{authorNames(catalog, featured)}{featured.year ? `, ${featured.year}` : ""}</span>
+                    <span className="block font-sans text-[0.92rem] text-white">{authorNames(catalog, featured)}{featured.year ? `, ${featured.year}` : ""}</span>
                   </p>
-                  <span className="shrink-0 font-sans text-[0.92rem] text-white/90 group-hover:underline">{lead ? "Leer el ensayo" : "Ver la ficha"} <ArrowUpRight size={14} className="inline" aria-hidden /></span>
+                  <span className="shrink-0 font-sans text-[0.92rem] text-white group-hover:underline">{lead ? "Leer el ensayo" : "Ver la ficha"} <ArrowUpRight size={14} className="inline" aria-hidden /></span>
                 </div>
               </Link>
             )}
@@ -64,6 +64,21 @@ export default async function HomePage() {
         </section>
 
       <Container>
+        {/* La colección en cifras: números que suben al aparecer. */}
+        <section className="grid grid-cols-2 gap-x-8 gap-y-10 border-b border-rule py-14 md:grid-cols-4" aria-label="La colección en cifras">
+          {[
+            [catalog.works.length, "obras catalogadas"],
+            [catalog.artists.length, "artistas"],
+            [catalog.techniques.filter((t) => t.count).length, "técnicas"],
+            [catalog.decades.length, "décadas de arte"],
+          ].map(([n, label]) => (
+            <div key={String(label)} data-reveal>
+              <p className="font-display text-[3.4rem] leading-none text-ink tnum md:text-[4.6rem]"><span data-cuenta={n}>{Number(n).toLocaleString("es-CR")}</span></p>
+              <p className="mt-2 font-sans text-[1.02rem] text-ink-2">{label}</p>
+            </div>
+          ))}
+        </section>
+
         <section id="decadas" className="scroll-mt-24 pt-12">
           <h2 className="section-head" data-reveal>Recorrer por década</h2>
           <div className="mt-6"><Decadas decades={catalog.decades} /></div>
@@ -110,18 +125,23 @@ export default async function HomePage() {
           </section>
         )}
 
-        {/* Obras */}
-        <section className="py-14">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="section-head" data-reveal>
-              Obras de la colección
-            </h2>
-            <Link href="/obras-por-titulo" className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline" data-reveal>
-              Ver el catálogo completo <ArrowUpRight size={12} className="inline" aria-hidden />
-            </Link>
-          </div>
-          <div className="mt-8">
-            <WorkGrid works={selection} catalog={catalog} />
+        {/* Obras: carril horizontal que avanza al bajar (en móvil, con el dedo). */}
+        <section data-fx="carril" className="relative mt-6" aria-labelledby="titulo-obras">
+          <div className="carril-fijo">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+              <h2 id="titulo-obras" className="section-head">Obras de la colección</h2>
+              <Link href="/obras-por-titulo" className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline">
+                Ver el catálogo completo <ArrowUpRight size={12} className="inline" aria-hidden />
+              </Link>
+            </div>
+            <div className="pista" data-pista>
+              {selection.map((w, i) => (
+                <div key={w.id}><WorkCard work={w} catalog={catalog} priority={i < 2} /></div>
+              ))}
+            </div>
+            <div className="mt-8 hidden h-[3px] bg-rule md:block" aria-hidden>
+              <div className="h-full origin-left bg-rojo" style={{ transform: "scaleX(var(--p, 0))" }} />
+            </div>
           </div>
         </section>
 
