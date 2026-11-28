@@ -1,39 +1,77 @@
 # arte.cr
 
-Pinacoteca digital y revista del arte costarricense. El catálogo se consulta por artista, título, año, técnica, tema y palabras clave. Las fichas enlazan a perfiles, exposiciones, artículos y fuentes. El sitio incluye una cronología por décadas, un visor de imágenes con zoom y un panel editorial.
+Pinacoteca digital y revista del arte costarricense. Es un rediseño de [PINCEL](http://www.artecostarica.cr) (Pinacoteca Costarricense Electrónica) y sitio hermano de [historia.cr](https://historia.cr): comparte con este su arquitectura (Next.js en Cloud Run, contenido en Cloud Storage, panel exclusivo del administrador), su tipografía editorial y su sistema de movimiento, con una identidad visual propia.
 
-## Desarrollo
+© Emiliano Céspedes-Pol. Textos bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); cada imagen conserva el crédito y la licencia de su ficha.
 
-Requiere Node.js 22.13 o posterior.
+## Qué incluye
 
-```sh
-npm ci
-npm run dev
-npm run check
-npm run build
+**Las funciones de PINCEL, con sus mismas direcciones** (los enlaces antiguos siguen funcionando, incluidas las variantes `/index.php/…` y los parámetros de sus formularios):
+
+| Sección | Dirección |
+| --- | --- |
+| Índice de artistas A–Z (y extranjeros) | `/artistas` |
+| Perfil y obras de un artista, paginadas | `/artistas/{artista}` |
+| Ficha de obra: autor, título, técnica y soporte, año, medidas, temática, otros datos, palabras clave, visor con zoom | `/artistas/{artista}/{obra}` |
+| Obras por título | `/obras-por-titulo?titulo=` |
+| Obras por año (cronología por décadas) | `/obras-por-anio?desde=&hasta=&orden=` |
+| Palabras clave | `/palabras-clave`, `/palabras-clave/{palabra}` |
+| Técnicas (árbol de dos niveles) | `/tecnicas`, `/tecnicas/{familia}/{variante}` |
+| Temáticas | `/tematicas`, `/tematicas/{tematica}` |
+| Búsqueda avanzada (artista, técnica, temática, palabras clave, años, título y texto libre) | `/busqueda-avanzada` |
+| Acerca de, créditos y contacto | `/acerca-de-pincel`, `/creditos`, `/contacto` |
+
+**Nuevo en arte.cr:**
+
+- **Revista** (`/revista`): ensayos sobre obras y artistas, como los artículos de historia.cr. Cada ensayo se vincula a obras y artistas del catálogo. Aparece en sus fichas, muestra una ficha técnica lateral e inserta fichas de obra en el texto con `{{obra:identificador}}`.
+- **Recorridos** (`/recorridos`): selecciones comentadas de obras.
+- **Panel** en `/Mito0504` (sin enlace público): escribir, publicar, despublicar y restaurar versiones de ensayos; importar el catálogo; leer los mensajes de contacto.
+- **Importador del catálogo** desde FileMaker o PINCEL (CSV o JSON), con revisión previa y respaldo automático.
+- Modo claro y **modo galería** (oscuro), obra al azar, mapa del sitio.
+
+## Diseño
+
+- **Paleta «Taller»**: lienzo crudo `#f7f3ec`, negro humo `#1f1a15`, verde veronés `#1d5c55` (enlaces y acciones) y siena tostada `#b4532a` (rótulos y años). Firma visual: un filete de cinco pigmentos (`Paleta`), en lugar del filete tricolor de historia.cr.
+- **Tipografía**: Instrument Serif para titulares y Source Serif 4 para la lectura larga (las de historia.cr), con DM Sans para la interfaz.
+- **Gramática de pinacoteca**: las obras se muestran en un *paspartú* y sus datos en una *cartela* o ficha técnica.
+- **Movimiento y desplazamiento**: es el mismo sistema que historia.cr (`src/components/Motion.tsx`, `src/app/globals.css`):
+  - titulares que emergen y entradas escalonadas;
+  - bloques que aparecen al desplazarse (`data-reveal`);
+  - la cabecera gana sombra al bajar;
+  - la imagen principal deriva al salir de la pantalla;
+  - las citas se llenan de tinta mientras se leen;
+  - barra de progreso de lectura e índice lateral que sigue la sección activa;
+  - transición compartida entre la miniatura y la imagen principal de la obra;
+  - botón para volver arriba.
+  
+  Propio de arte.cr: el paspartú se abre al entrar en pantalla y las barras de décadas crecen al cargar. Todo se desactiva con «reducir movimiento» y al imprimir.
+
+## Puesta en marcha
+
+```bash
+npm install
+cp .env.example .env.local   # ADMIN_USERNAME y ADMIN_PASSWORD para el panel
+npm run demo:cargar          # opcional: ensayos de ejemplo en content/ (solo desarrollo)
+npm run dev                  # http://localhost:3000
+npm test                     # pruebas del importador
+npm run build && npm start   # producción
 ```
 
-El servidor local escucha en `http://127.0.0.1:4173`. Para activar el panel autónomo, define una contraseña aleatoria de al menos 24 caracteres en `EDITORIAL_PASSWORD` en una copia de `.env.example` llamada `.env`. Si lo sirves detrás de un proxy HTTPS, fija `EDITORIAL_ORIGIN` con el origen público completo. SQLite conserva los artículos locales en `.local/editorial.sqlite` o en la ruta que indique `EDITORIAL_DB`.
+Sin `GCS_BUCKET_NAME`, el contenido editable (ensayos, revisiones, importaciones y mensajes) vive en `content/`, que git ignora. En producción vive en un bucket privado de Cloud Storage. El acceso pasa siempre por `src/lib/storage.ts`.
 
-## Panel editorial
+## Catálogo
 
-En `/editorial`, crea un artículo, vincúlalo a una obra o artista y edita el texto en Markdown. Puedes guardar un borrador, previsualizarlo y publicarlo cuando esté listo. Las referencias usan una línea por fuente con el formato `Título | https://...`. El historial permite cargar una versión anterior y guardarla de nuevo. El enlace permanente se mantiene al editar.
+`data/catalogo.json` contiene la selección documentada inicial, con fuentes y licencias. Las importaciones se guardan en el bucket (`catalogo/catalogo.json`) y se combinan con esa selección; los identificadores importados reemplazan a los de la base. Para revisar o convertir una exportación sin publicarla:
 
-El despliegue de Sites usa el inicio de sesión de ChatGPT y la variable de entorno `EDITORIAL_EMAIL` para autorizar la cuenta editora. `SITES_ORIGIN` debe contener el origen principal del sitio. El Worker usa la base D1 `DB` y las migraciones versionadas de `drizzle/`. El sitio y el entorno local tienen bases de datos independientes.
-
-## Catálogo y procedencia
-
-`data/catalog.json` incluye una selección inicial documentada. Las fichas citan al Teatro Nacional de Costa Rica, al Museo Nacional, al Repositorio Digital del CIICLA, a Wikimedia Commons y a otras fuentes según la pieza. Los archivos de `public/media/` usan las licencias consignadas en las fichas de origen. Las imágenes de terceros con licencia Creative Commons conservan la atribución, el enlace a la licencia y la indicación de los ajustes de formato o encuadre.
-
-La migración integral de Pincel requiere una exportación de sus registros y las referencias de imágenes que puedan incorporarse al nuevo sitio. El importador admite JSON en el mismo formato de `data/catalog.json`, con cualquiera de las listas `artists`, `works` y `exhibitions`. Los identificadores son permanentes. Cada obra incluye sus fuentes y puede asociar a uno o varios artistas. Las imágenes pueden ser archivos locales en `public/media/` o URLs HTTPS, con texto alternativo, crédito y licencia. Si una imagen aún no está disponible, puede omitirse la propiedad `image`.
-
-```sh
-npm run catalogo:importar -- exportacion.json --revisar
-npm run catalogo:importar -- exportacion.json
+```bash
+npm run catalogo:revisar -- exportacion.csv
+npm run catalogo:importar -- exportacion.csv salida.json
 ```
 
-La revisión detecta identificadores duplicados, asociaciones sin ficha y archivos de imagen faltantes. La importación agrega las fichas al catálogo versionado. Ejecuta `npm run check` y vuelve a compilar y desplegar para publicar las nuevas fichas. Los artículos que se guardan desde el panel viven en la base editorial y aparecen al guardar o publicar desde el sitio.
+Para publicarla, súbala en el panel (`/Mito0504/catalogo`): primero se revisa y después se aplica. Las columnas reconocidas están en `src/lib/catalog-import.ts`.
+
+Las imágenes de PINCEL llevan marca de agua y derechos de autor. Incorpórelas solo con permiso y consigne el crédito y la licencia en cada ficha.
 
 ## Despliegue
 
-`npm run build` genera `dist/server/index.js`, el módulo Worker para Sites. El artefacto también contiene el manifiesto y las migraciones. La rama `main` de ACR conserva el código fuente.
+Ver [`docs/despliegue.md`](docs/despliegue.md): Cloud Run, bucket, secretos y dominio `arte.cr` en NIC.cr.

@@ -1,20 +1,36 @@
 {
   "name": "arte-cr",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
-  "type": "module",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "node --env-file-if-exists=.env --watch scripts/serve.mjs",
-    "start": "node --env-file-if-exists=.env scripts/serve.mjs",
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/check-catalog.mjs",
-    "catalogo:importar": "node scripts/import-catalog.mjs"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "catalogo:revisar": "node --experimental-strip-types scripts/catalogo.mjs --revisar",
+    "catalogo:importar": "node --experimental-strip-types scripts/catalogo.mjs",
+    "demo:cargar": "node scripts/cargar-demo.mjs",
+    "deploy": "bash scripts/gcp/deploy-cloudrun.sh"
   },
   "dependencies": {
-    "marked": "^16.4.2"
+    "@google-cloud/storage": "^8.2.0",
+    "github-slugger": "^2.0.0",
+    "lucide-react": "^1.58.0",
+    "marked": "^16.4.2",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "esbuild": "^0.25.12"
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

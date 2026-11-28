@@ -1,0 +1,23 @@
+# Nada de secretos ni credenciales en el contexto de compilación.
+.env*
+!.env.example
+*.pem
+*.key
+**/*service-account*.json
+**/*credentials*.json
+# Dependencias y salidas (se regeneran dentro de la imagen).
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+# Datos locales y de ejemplo: nunca entran en la imagen.
+content
+datos-demo
+# Repositorio y herramientas.
+.git
+.github
+.claude
+tests
+*.log
+.DS_Store

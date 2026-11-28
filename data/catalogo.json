@@ -1,0 +1,1108 @@
+{
+ "version": 1,
+ "artists": [
+  {
+   "id": "aleardo-villa",
+   "name": "Aleardo Villa",
+   "sortName": "Villa, Aleardo",
+   "foreign": true,
+   "born": 1865,
+   "died": 1906,
+   "discipline": "Pintura e ilustración",
+   "bio": "Pintor e ilustrador italiano. Participó en la decoración del Teatro Nacional de Costa Rica a finales del siglo XIX. Su alegoría del comercio y la agricultura ocupa el cielo raso del segundo vestíbulo.",
+   "sources": [
+    {
+     "label": "Teatro Nacional de Costa Rica · ficha de El comercio y la agricultura de Costa Rica",
+     "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/137/el-comercio-y-la-agricultura-de-costa-rica"
+    },
+    {
+     "label": "Teatro Nacional de Costa Rica · Estampillas alusivas al Teatro Nacional",
+     "url": "https://www.teatronacional.go.cr/Galeria/detalle/31/estampillas-alusivas-al-teatro-nacional-de-costa-rica"
+    }
+   ]
+  },
+  {
+   "id": "emil-span",
+   "name": "Emil Span",
+   "sortName": "Span, Emil",
+   "foreign": true,
+   "born": 1869,
+   "died": 1944,
+   "discipline": "Pintura",
+   "bio": "Pintor alemán radicado en Costa Rica desde 1906. Pintó paisajes, retratos y motivos alegóricos. Las orquídeas ocupan un lugar destacado en el conjunto de su obra conservado por el Museo Nacional.",
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · El Ocaso",
+     "url": "https://www.museocostarica.go.cr/gmedia/pintura-el-ocaso-jpg/"
+    },
+    {
+     "label": "Floria Barrionuevo y María Enriqueta Guardia · Emil Span (inventario bibliográfico del MEP)",
+     "url": "https://www.mep.go.cr/sites/default/files/media/inventario_material_did%25C3%25A1ctico_artes_plasticas.pdf"
+    }
+   ]
+  },
+  {
+   "id": "tomas-povedano",
+   "name": "Tomás Povedano",
+   "sortName": "Povedano, Tomás",
+   "foreign": false,
+   "born": 1847,
+   "died": 1943,
+   "discipline": "Pintura y enseñanza",
+   "bio": "Pintor nacido en Lucena, España. Organizó la Escuela Nacional de Bellas Artes de Costa Rica en 1897. Su obra abarca retratos, escenas de costumbres y pinturas alegóricas para el Teatro Nacional.",
+   "sources": [
+    {
+     "label": "historia.cr · Tomás Povedano",
+     "url": "https://historia.cr/articulo/tomas-povedano"
+    },
+    {
+     "label": "Teatro Nacional · Inventario de la colección",
+     "url": "https://www.teatronacional.go.cr/Galeria/fichas/9/obra-artistica-del-teatro"
+    }
+   ],
+   "image": {
+    "url": "/media/autorretrato-povedano.webp",
+    "thumb": "/media/autorretrato-povedano-sm.webp",
+    "alt": "Hombre de cabello y barba blancos con traje oscuro, visto de medio cuerpo.",
+    "credit": "Tomás Povedano de Arcos · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg"
+   }
+  },
+  {
+   "id": "enrique-echandi",
+   "name": "Enrique Echandi",
+   "sortName": "Echandi, Enrique",
+   "foreign": false,
+   "born": 1866,
+   "died": 1959,
+   "discipline": "Pintura",
+   "bio": "Pintor costarricense que se formó en Alemania. Trabajó el retrato y el paisaje. En 1896 pintó su interpretación de la acción de Juan Santamaría en la batalla de Rivas.",
+   "sources": [
+    {
+     "label": "historia.cr · Enrique Echandi",
+     "url": "https://historia.cr/articulo/enrique-echandi"
+    },
+    {
+     "label": "Repositorio Digital del CIICLA · Quema del mesón",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/fa77d61b-eb12-4751-8040-607cf73d179a"
+    }
+   ]
+  },
+  {
+   "id": "juan-ramon-bonilla",
+   "name": "Juan Ramón Bonilla",
+   "sortName": "Bonilla, Juan Ramón",
+   "foreign": false,
+   "born": 1882,
+   "died": 1944,
+   "discipline": "Escultura",
+   "bio": "Escultor costarricense. El Teatro Nacional custodia Los héroes de la miseria, un grupo en mármol en el que la figura de una madre sostiene a su hijo.",
+   "sources": [
+    {
+     "label": "Teatro Nacional de Costa Rica · Los héroes de la miseria",
+     "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/100/los-heroes-de-la-miseria"
+    }
+   ],
+   "image": {
+    "url": "/media/ramon-bonilla.webp",
+    "thumb": "/media/ramon-bonilla-sm.webp",
+    "alt": "Retrato histórico de Juan Ramón Bonilla.",
+    "credit": "Autoría fotográfica sin identificar · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Juan_Ram%C3%B3n_Bonilla_%281909%29.jpg"
+   }
+  },
+  {
+   "id": "louis-robert-carrier-belleuse",
+   "name": "Louis-Robert Carrier-Belleuse",
+   "sortName": "Carrier-Belleuse, Louis-Robert",
+   "foreign": true,
+   "born": 1848,
+   "died": 1913,
+   "discipline": "Escultura",
+   "bio": "Escultor francés a quien se encomendó el Monumento Nacional de Costa Rica, un grupo alegórico sobre la Campaña Nacional de 1856 y 1857.",
+   "sources": [
+    {
+     "label": "Wikimedia Commons · ficha del Monumento Nacional",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_de_Costa_Rica.jpg"
+    },
+    {
+     "label": "Museo Nacional de Costa Rica · Identidad y memoria",
+     "url": "https://www.museocostarica.go.cr/exhibicion-virtual-bicentenario/identidad-y-memoria/"
+    }
+   ]
+  },
+  {
+   "id": "max-jimenez",
+   "name": "Max Jiménez",
+   "sortName": "Jiménez, Max",
+   "foreign": false,
+   "born": 1900,
+   "died": 1947,
+   "discipline": "Grabado, pintura y escultura",
+   "bio": "Artista y escritor costarricense. Trabajó la escultura, la pintura, la novela y el grabado. Ilustró con xilografías su libro El domador de pulgas, publicado en La Habana en 1936.",
+   "sources": [
+    {
+     "label": "SINABI · El domador de pulgas",
+     "url": "https://www.sinabi.go.cr/Biblioteca%20Digital/LIBROS%20COMPLETOS/Jimenez%20Max/El%20domador%20de%20pulgas.pdf"
+    },
+    {
+     "label": "SINABI · Cien novelas costarricenses",
+     "url": "https://sinabi.go.cr/exhibiciones/Cien%20novelas%20costarricenses/Resenas/Max%20Jimenez_El%20domador%20de%20pulgas.pdf"
+    }
+   ]
+  },
+  {
+   "id": "teodorico-quiros",
+   "name": "Teodorico Quirós",
+   "sortName": "Quirós, Teodorico",
+   "foreign": false,
+   "born": 1897,
+   "died": 1977,
+   "discipline": "Pintura y arquitectura",
+   "bio": "Arquitecto y pintor costarricense. Las casas de adobe y los paisajes del Valle Central son motivos recurrentes en su obra. Participó en la renovación plástica vinculada a la Nueva Sensibilidad.",
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · Paisaje rural",
+     "url": "https://www.museocostarica.go.cr/gmedia/paisaje-rural-jpg/"
+    },
+    {
+     "label": "historia.cr · Teodorico Quirós Alvarado",
+     "url": "https://historia.cr/articulo/teodorico-quiros-alvarado"
+    }
+   ]
+  },
+  {
+   "id": "margarita-bertheau",
+   "name": "Margarita Bertheau",
+   "sortName": "Bertheau, Margarita",
+   "foreign": false,
+   "born": 1913,
+   "died": 1975,
+   "discipline": "Acuarela y pintura mural",
+   "bio": "Pintora, bailarina y docente costarricense. La acuarela fue central en su obra. Colaboró con Francisco Amighetti en La agricultura y también trabajó en escenografía y vestuario.",
+   "sources": [
+    {
+     "label": "historia.cr · Margarita Bertheau",
+     "url": "https://historia.cr/articulo/margarita-bertheau"
+    },
+    {
+     "label": "historia.cr · Francisco Amighetti",
+     "url": "https://historia.cr/articulo/francisco-amighetti"
+    }
+   ]
+  },
+  {
+   "id": "francisco-amighetti",
+   "name": "Francisco Amighetti",
+   "sortName": "Amighetti, Francisco",
+   "foreign": false,
+   "born": 1907,
+   "died": 1998,
+   "discipline": "Grabado y pintura mural",
+   "bio": "Artista costarricense que trabajó la xilografía, la ilustración de libros y la pintura mural. Formó parte de la generación que renovó las artes plásticas del país en los años treinta.",
+   "sources": [
+    {
+     "label": "historia.cr · Francisco Amighetti",
+     "url": "https://historia.cr/articulo/francisco-amighetti"
+    },
+    {
+     "label": "Sibdi · Museo de la Universidad de Costa Rica, Local/Universal",
+     "url": "https://www.museo.ucr.ac.cr/localuniversal.html"
+    }
+   ]
+  },
+  {
+   "id": "lucio-ranucci",
+   "name": "Lucio Ranucci",
+   "sortName": "Ranucci, Lucio",
+   "foreign": true,
+   "discipline": "Pintura mural",
+   "bio": "Artista de origen italiano que trabajó en Costa Rica. Realizó el mural La Segunda República para el aeropuerto Juan Santamaría.",
+   "sources": [
+    {
+     "label": "Repositorio Digital del CIICLA · La Segunda República",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/98d38bd3-e8ae-445d-b6e1-c9f41194e83c"
+    }
+   ]
+  },
+  {
+   "id": "rafa-fernandez",
+   "name": "Rafa Fernández",
+   "sortName": "Fernández, Rafa",
+   "foreign": false,
+   "born": 1935,
+   "died": 2018,
+   "discipline": "Pintura",
+   "bio": "Pintor costarricense cuyo nombre completo fue Rafael Ángel Fernández Piedra. La ficha de Patria documenta una edición impresa a partir del boceto para un mural del Club Unión.",
+   "sources": [
+    {
+     "label": "Repositorio Digital del CIICLA · Patria",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/02ad4d96-5688-487e-b569-7cea408ece68"
+    }
+   ]
+  },
+  {
+   "id": "manuel-de-la-cruz-gonzalez",
+   "name": "Manuel de la Cruz González",
+   "sortName": "González, Manuel de la Cruz",
+   "foreign": false,
+   "born": 1909,
+   "died": 1986,
+   "discipline": "Pintura y grabado",
+   "bio": "Pintor, grabador y escritor costarricense. Su producción abarcó el paisaje y la abstracción geométrica, con una etapa de experimentación con laca sobre madera.",
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · Manuel de la Cruz González",
+     "url": "https://www.museocostarica.go.cr/nuestro-trabajo/investigaciones/historia-de-costa-rica/manuel-de-la-cruz-gonzalez/"
+    }
+   ]
+  }
+ ],
+ "works": [
+  {
+   "id": "alegoria-del-cafe-y-el-banano",
+   "title": "Alegoría del café y el banano",
+   "artists": [
+    "aleardo-villa"
+   ],
+   "technique": "mural",
+   "year": "1897",
+   "yearNum": 1897,
+   "dimensions": "Aproximadamente 3 × 7 m",
+   "theme": "costumbrista",
+   "keywords": [
+    "Café",
+    "Banano",
+    "Teatro Nacional",
+    "Ferrocarril",
+    "Trabajo y comercio",
+    "Alegoría"
+   ],
+   "collection": "Teatro Nacional de Costa Rica, segundo vestíbulo",
+   "description": "La pintura, catalogada por el Teatro Nacional como El comercio y la agricultura de Costa Rica, reúne trabajadores, productos agrícolas y medios de transporte en un mismo paisaje.",
+   "image": {
+    "url": "/media/alegoria-cafe.webp",
+    "thumb": "/media/alegoria-cafe-sm.webp",
+    "alt": "Trabajadoras y trabajadores entre cafetos, bananos y un tren junto a la costa.",
+    "credit": "Aleardo Villa · Teatro Nacional de Costa Rica vía Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alegor%C3%ADa_al_caf%C3%A9_y_al_banano.jpg"
+   },
+   "sources": [
+    {
+     "label": "Teatro Nacional de Costa Rica · ficha de El comercio y la agricultura de Costa Rica",
+     "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/137/el-comercio-y-la-agricultura-de-costa-rica"
+    },
+    {
+     "label": "Teatro Nacional de Costa Rica · Estampillas alusivas al Teatro Nacional",
+     "url": "https://www.teatronacional.go.cr/Galeria/detalle/31/estampillas-alusivas-al-teatro-nacional-de-costa-rica"
+    }
+   ]
+  },
+  {
+   "id": "paisaje-de-guanacaste",
+   "title": "Paisaje de Guanacaste",
+   "artists": [
+    "emil-span"
+   ],
+   "technique": "pintura/oleo",
+   "year": "ca. 1925",
+   "yearNum": 1925,
+   "theme": "paisaje",
+   "keywords": [
+    "Guanacaste",
+    "Costa",
+    "Árboles"
+   ],
+   "description": "Ramas oscuras enmarcan una vista abierta de la costa de Guanacaste.",
+   "image": {
+    "url": "/media/guanacaste-span.webp",
+    "thumb": "/media/guanacaste-span-sm.webp",
+    "alt": "Vista de la costa bajo las ramas de un árbol, con el mar al fondo.",
+    "credit": "Emil Span · Floria Barrionuevo y María Enriqueta Guardia, vía Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Guanacaste.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Guanacaste.jpg"
+    }
+   ]
+  },
+  {
+   "id": "domingueando",
+   "title": "Domingueando",
+   "artists": [
+    "tomas-povedano"
+   ],
+   "technique": "pintura/oleo",
+   "year": "Anterior a 1943",
+   "theme": "costumbrista",
+   "keywords": [
+    "Camino",
+    "Escena rural",
+    "Vida cotidiana"
+   ],
+   "collection": "Museo de Arte Costarricense",
+   "description": "Una persona con sombrero camina delante de una pequeña comitiva. La luz del camino se abre entre la vegetación.",
+   "image": {
+    "url": "/media/domingueando.webp",
+    "thumb": "/media/domingueando-sm.webp",
+    "alt": "Figuras que avanzan por un camino de tierra rodeado de vegetación.",
+    "credit": "Tomás Povedano · foto de Rodrigo Fernández, adaptada a WebP (las miniaturas pueden estar recortadas)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_de_Arcos%2C_Tomas_-_Domingueando_-fRF.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Povedano_de_Arcos%2C_Tomas_-_Domingueando_-fRF.jpg"
+    }
+   ]
+  },
+  {
+   "id": "la-quema-del-meson",
+   "title": "La quema del mesón",
+   "artists": [
+    "enrique-echandi"
+   ],
+   "technique": "pintura/oleo",
+   "support": "sobre tela",
+   "year": "1896",
+   "yearNum": 1896,
+   "dimensions": "193 × 251 cm",
+   "theme": "historico",
+   "keywords": [
+    "Juan Santamaría",
+    "Campaña Nacional",
+    "Rivas",
+    "Antorcha",
+    "Historia y memoria"
+   ],
+   "collection": "Museo Histórico Cultural Juan Santamaría",
+   "description": "Echandi representa a Juan Santamaría acercando una antorcha al edificio durante la batalla de Rivas. La escena concentra la acción en el umbral del mesón.",
+   "image": {
+    "url": "/media/quema-meson.webp",
+    "thumb": "/media/quema-meson-sm.webp",
+    "alt": "Juan Santamaría alza una antorcha ante la entrada del mesón.",
+    "credit": "Enrique Echandi · reproducción vía Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Quemameson.JPG"
+   },
+   "sources": [
+    {
+     "label": "Repositorio Digital del CIICLA · Quema del mesón",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/fa77d61b-eb12-4751-8040-607cf73d179a"
+    },
+    {
+     "label": "historia.cr · Enrique Echandi",
+     "url": "https://historia.cr/articulo/enrique-echandi"
+    }
+   ]
+  },
+  {
+   "id": "paisaje-de-puntarenas",
+   "title": "Paisaje de Puntarenas",
+   "artists": [
+    "emil-span"
+   ],
+   "technique": "pintura/oleo",
+   "year": "Sfch",
+   "dimensions": "21,5 × 33,8 cm",
+   "theme": "paisaje",
+   "keywords": [
+    "Puntarenas",
+    "Costa",
+    "Mar"
+   ],
+   "description": "Frente a una franja de arena, el mar verde azulado separa la orilla de una cadena montañosa.",
+   "image": {
+    "url": "/media/puntarenas-span.webp",
+    "thumb": "/media/puntarenas-span-sm.webp",
+    "alt": "Una playa vacía frente al mar verde y las montañas azules de Puntarenas.",
+    "credit": "Emil Span · Floria Barrionuevo y María Enriqueta Guardia, vía Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Puntarenas_21.5x33.8.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Puntarenas_21.5x33.8.jpg"
+    }
+   ]
+  },
+  {
+   "id": "casa-campesina",
+   "title": "Casa campesina",
+   "artists": [
+    "tomas-povedano"
+   ],
+   "technique": "pintura/oleo",
+   "year": "Anterior a 1943",
+   "dimensions": "24 × 18 cm",
+   "theme": "paisaje",
+   "keywords": [
+    "Casa",
+    "Campo",
+    "Vegetación",
+    "Vida cotidiana"
+   ],
+   "description": "Una casa de madera aparece entre palmas y plantas altas. La vegetación ocupa buena parte de la composición.",
+   "image": {
+    "url": "/media/casa-campesina.webp",
+    "thumb": "/media/casa-campesina-sm.webp",
+    "alt": "Casa de madera entre palmas y plantas altas.",
+    "credit": "Tomás Povedano · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Casa_campesina_-ol_24x18.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Povedano_-_Casa_campesina_-ol_24x18.jpg"
+    }
+   ]
+  },
+  {
+   "id": "paisaje-emil-span",
+   "title": "Paisaje",
+   "artists": [
+    "emil-span"
+   ],
+   "technique": "pintura/oleo",
+   "year": "Anterior a 1944",
+   "theme": "paisaje",
+   "keywords": [
+    "Campo",
+    "Camino",
+    "Montañas"
+   ],
+   "collection": "Museo de Arte Costarricense",
+   "description": "El color y las curvas del camino conducen la mirada desde el primer plano hacia las laderas.",
+   "image": {
+    "url": "/media/paisaje-span.webp",
+    "thumb": "/media/paisaje-span-sm.webp",
+    "alt": "Camino sinuoso y casas al pie de laderas cubiertas de árboles.",
+    "credit": "Emil Span · foto de Rodrigo Fernández, adaptada a WebP (las miniaturas pueden estar recortadas)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_-fRF.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_-fRF.jpg"
+    }
+   ]
+  },
+  {
+   "id": "paisaje-tomas-povedano",
+   "title": "Paisaje en acuarela",
+   "artists": [
+    "tomas-povedano"
+   ],
+   "technique": "pintura/acuarela",
+   "year": "Anterior a 1943",
+   "dimensions": "24 × 35 cm",
+   "theme": "paisaje",
+   "keywords": [
+    "Acuarela",
+    "Agua",
+    "Montañas"
+   ],
+   "description": "Una acuarela con árboles y un curso de agua. Las manchas transparentes del cielo dan amplitud a la vista.",
+   "image": {
+    "url": "/media/paisaje-povedano.webp",
+    "thumb": "/media/paisaje-povedano-sm.webp",
+    "alt": "Paisaje en acuarela con árboles, agua y montañas a lo lejos.",
+    "credit": "Tomás Povedano · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Paisaje-_ac_24x35.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Povedano_-_Paisaje-_ac_24x35.jpg"
+    }
+   ]
+  },
+  {
+   "id": "autorretrato-de-tomas-povedano",
+   "title": "Autorretrato",
+   "artists": [
+    "tomas-povedano"
+   ],
+   "technique": "pintura/oleo",
+   "year": "1942",
+   "yearNum": 1942,
+   "theme": "retrato",
+   "keywords": [
+    "Autorretrato",
+    "Escuela de Bellas Artes"
+   ],
+   "description": "Povedano se representa de medio cuerpo, con traje oscuro, sobre un fondo de tonos apagados.",
+   "image": {
+    "url": "/media/autorretrato-povedano.webp",
+    "thumb": "/media/autorretrato-povedano-sm.webp",
+    "alt": "Hombre de cabello y barba blancos con traje oscuro, visto de medio cuerpo.",
+    "credit": "Tomás Povedano de Arcos · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg"
+   },
+   "sources": [
+    {
+     "label": "Ficha de Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg"
+    }
+   ]
+  },
+  {
+   "id": "el-ocaso",
+   "title": "El Ocaso",
+   "artists": [
+    "emil-span"
+   ],
+   "technique": "pintura/oleo",
+   "year": "Sfch",
+   "theme": "alegorico",
+   "keywords": [
+    "Mitología",
+    "Atardecer",
+    "Alegoría"
+   ],
+   "collection": "Museo Nacional de Costa Rica",
+   "description": "El Museo Nacional describe una alegoría que reúne figuras de la mitología griega con un atardecer tropical.",
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · El Ocaso",
+     "url": "https://www.museocostarica.go.cr/gmedia/pintura-el-ocaso-jpg/"
+    }
+   ]
+  },
+  {
+   "id": "los-heroes-de-la-miseria",
+   "title": "Los héroes de la miseria",
+   "artists": [
+    "juan-ramon-bonilla"
+   ],
+   "technique": "escultura/marmol",
+   "year": "ca. 1907",
+   "yearNum": 1907,
+   "theme": "costumbrista",
+   "keywords": [
+    "Maternidad",
+    "Teatro Nacional",
+    "Pobreza",
+    "Vida cotidiana"
+   ],
+   "collection": "Teatro Nacional de Costa Rica",
+   "description": "Una figura sentada sostiene a su hijo. La obra forma parte del conjunto escultórico del Teatro Nacional.",
+   "image": {
+    "url": "/media/heroes-miseria.webp",
+    "thumb": "/media/heroes-miseria-sm.webp",
+    "alt": "Grupo de mármol: una madre sentada sostiene a su hijo.",
+    "credit": "Juan Ramón Bonilla · foto de Andre S. Ribeiro, adaptada a WebP (las miniaturas pueden estar recortadas)",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Los_h%C3%A9roes_de_la_miseria._JRBonilla._CR.jpg"
+   },
+   "sources": [
+    {
+     "label": "Teatro Nacional de Costa Rica · Los héroes de la miseria",
+     "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/100/los-heroes-de-la-miseria"
+    },
+    {
+     "label": "Wikimedia Commons · ficha y fotografía",
+     "url": "https://commons.wikimedia.org/wiki/File:Los_h%C3%A9roes_de_la_miseria._JRBonilla._CR.jpg"
+    }
+   ]
+  },
+  {
+   "id": "monumento-nacional",
+   "title": "Monumento Nacional de Costa Rica",
+   "artists": [
+    "louis-robert-carrier-belleuse"
+   ],
+   "technique": "escultura/bronce",
+   "year": "1895",
+   "yearNum": 1895,
+   "theme": "historico",
+   "keywords": [
+    "Campaña Nacional",
+    "Parque Nacional",
+    "Monumento",
+    "Historia y memoria",
+    "Alegoría"
+   ],
+   "collection": "Parque Nacional, San José",
+   "description": "En este grupo escultórico, figuras femeninas alegóricas representan a las repúblicas centroamericanas en la Campaña Nacional. El monumento se inauguró en 1895.",
+   "image": {
+    "url": "/media/monumento-nacional.webp",
+    "thumb": "/media/monumento-nacional-sm.webp",
+    "alt": "Grupo escultórico de bronce del Monumento Nacional sobre su pedestal.",
+    "credit": "Louis-Robert Carrier-Belleuse · foto de Jake Park, adaptada a WebP",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_de_Costa_Rica.jpg"
+   },
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · Identidad y memoria",
+     "url": "https://www.museocostarica.go.cr/exhibicion-virtual-bicentenario/identidad-y-memoria/"
+    },
+    {
+     "label": "Wikimedia Commons · ficha y fotografía",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_de_Costa_Rica.jpg"
+    }
+   ]
+  },
+  {
+   "id": "el-domador-de-pulgas-xilografia",
+   "title": "El domador de pulgas (xilografía)",
+   "artists": [
+    "max-jimenez"
+   ],
+   "technique": "grabado/xilografia",
+   "year": "1936",
+   "yearNum": 1936,
+   "theme": "composicion-con-figura",
+   "keywords": [
+    "Libro ilustrado",
+    "Madera",
+    "La Habana",
+    "Literatura"
+   ],
+   "description": "Xilografía con la que Max Jiménez abre el primer capítulo de su novela El domador de pulgas, publicada en La Habana.",
+   "image": {
+    "url": "/media/domador-pulgas.webp",
+    "thumb": "/media/domador-pulgas-sm.webp",
+    "alt": "Xilografía de trazos negros gruesos con una figura en primer plano.",
+    "credit": "Max Jiménez · Wikimedia Commons",
+    "license": "Dominio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:El_domador_de_pulgas_%28Madera%29.png"
+   },
+   "sources": [
+    {
+     "label": "SINABI · El domador de pulgas",
+     "url": "https://www.sinabi.go.cr/Biblioteca%20Digital/LIBROS%20COMPLETOS/Jimenez%20Max/El%20domador%20de%20pulgas.pdf"
+    },
+    {
+     "label": "Wikimedia Commons · ficha de la xilografía",
+     "url": "https://commons.wikimedia.org/wiki/File:El_domador_de_pulgas_%28Madera%29.png"
+    }
+   ]
+  },
+  {
+   "id": "paisaje-rural",
+   "title": "Paisaje rural",
+   "artists": [
+    "teodorico-quiros"
+   ],
+   "technique": "pintura/oleo",
+   "year": "1948",
+   "yearNum": 1948,
+   "theme": "paisaje",
+   "keywords": [
+    "Casa de adobe",
+    "Campo",
+    "Valle Central",
+    "Vida cotidiana"
+   ],
+   "collection": "Museo Nacional de Costa Rica",
+   "description": "El Museo Nacional conserva este óleo de Quirós, pintor que volvió una y otra vez sobre la arquitectura rural costarricense.",
+   "sources": [
+    {
+     "label": "Museo Nacional de Costa Rica · Paisaje rural",
+     "url": "https://www.museocostarica.go.cr/gmedia/paisaje-rural-jpg/"
+    }
+   ]
+  },
+  {
+   "id": "la-agricultura",
+   "title": "La agricultura",
+   "artists": [
+    "francisco-amighetti",
+    "margarita-bertheau"
+   ],
+   "technique": "mural/fresco",
+   "year": "1948",
+   "yearNum": 1948,
+   "theme": "costumbrista",
+   "keywords": [
+    "Campo",
+    "Muralismo",
+    "Casa Presidencial",
+    "Trabajo y comercio",
+    "Vida cotidiana"
+   ],
+   "collection": "Museo de Arte Costarricense",
+   "description": "Francisco Amighetti y Margarita Bertheau pintaron este mural para la Casa Presidencial. La escena del trabajo campesino incorpora un episodio de violencia a distancia.",
+   "sources": [
+    {
+     "label": "historia.cr · Francisco Amighetti",
+     "url": "https://historia.cr/articulo/francisco-amighetti"
+    },
+    {
+     "label": "historia.cr · Margarita Bertheau",
+     "url": "https://historia.cr/articulo/margarita-bertheau"
+    }
+   ]
+  },
+  {
+   "id": "la-segunda-republica",
+   "title": "La Segunda República",
+   "artists": [
+    "lucio-ranucci"
+   ],
+   "technique": "mural",
+   "year": "1954",
+   "yearNum": 1954,
+   "theme": "historico",
+   "keywords": [
+    "Aeropuerto Juan Santamaría",
+    "Segunda República",
+    "Muralismo",
+    "Historia y memoria"
+   ],
+   "description": "Mural realizado para el aeropuerto Juan Santamaría. El repositorio del CIICLA conserva una ficha con el detalle de los guerrilleros y próceres.",
+   "sources": [
+    {
+     "label": "Repositorio Digital del CIICLA · La Segunda República",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/98d38bd3-e8ae-445d-b6e1-c9f41194e83c"
+    }
+   ]
+  },
+  {
+   "id": "patria",
+   "title": "Patria",
+   "artists": [
+    "rafa-fernandez"
+   ],
+   "technique": "pintura/digital",
+   "support": "impresión sobre tela",
+   "year": "Sfch",
+   "theme": "alegorico",
+   "keywords": [
+    "Club Unión",
+    "Bandera",
+    "Boceto",
+    "Alegoría"
+   ],
+   "description": "La edición en tela procede del boceto preparado por Fernández para un mural del Club Unión.",
+   "sources": [
+    {
+     "label": "Repositorio Digital del CIICLA · Patria",
+     "url": "https://repositorio.ciicla.ucr.ac.cr/items/02ad4d96-5688-487e-b569-7cea408ece68"
+    }
+   ]
+  }
+ ],
+ "techniques": [
+  {
+   "slug": "arquitectura",
+   "name": "Arquitectura"
+  },
+  {
+   "slug": "ceramica",
+   "name": "Cerámica"
+  },
+  {
+   "slug": "dibujo",
+   "name": "Dibujo",
+   "children": [
+    {
+     "slug": "carboncillo",
+     "name": "Carboncillo"
+    },
+    {
+     "slug": "grafito",
+     "name": "Grafito"
+    },
+    {
+     "slug": "tinta",
+     "name": "Tinta"
+    },
+    {
+     "slug": "otros",
+     "name": "Otros"
+    }
+   ]
+  },
+  {
+   "slug": "escultura",
+   "name": "Escultura",
+   "children": [
+    {
+     "slug": "bronce",
+     "name": "Bronce"
+    },
+    {
+     "slug": "madera",
+     "name": "Madera"
+    },
+    {
+     "slug": "marmol",
+     "name": "Mármol"
+    },
+    {
+     "slug": "piedra",
+     "name": "Piedra"
+    },
+    {
+     "slug": "otros",
+     "name": "Otros"
+    }
+   ]
+  },
+  {
+   "slug": "fotografia",
+   "name": "Fotografía"
+  },
+  {
+   "slug": "grabado",
+   "name": "Grabado",
+   "children": [
+    {
+     "slug": "aguafuerte",
+     "name": "Aguafuerte"
+    },
+    {
+     "slug": "litografia",
+     "name": "Litografía"
+    },
+    {
+     "slug": "serigrafia",
+     "name": "Serigrafía"
+    },
+    {
+     "slug": "xilografia",
+     "name": "Xilografía"
+    },
+    {
+     "slug": "otros",
+     "name": "Otros"
+    }
+   ]
+  },
+  {
+   "slug": "mural",
+   "name": "Mural",
+   "children": [
+    {
+     "slug": "fresco",
+     "name": "Fresco"
+    }
+   ]
+  },
+  {
+   "slug": "orfebreria",
+   "name": "Orfebrería"
+  },
+  {
+   "slug": "pintura",
+   "name": "Pintura",
+   "children": [
+    {
+     "slug": "acrilico",
+     "name": "Acrílico"
+    },
+    {
+     "slug": "acuarela",
+     "name": "Acuarela"
+    },
+    {
+     "slug": "collage",
+     "name": "Collage"
+    },
+    {
+     "slug": "digital",
+     "name": "Digital"
+    },
+    {
+     "slug": "mixta",
+     "name": "Mixta"
+    },
+    {
+     "slug": "oleo",
+     "name": "Óleo"
+    },
+    {
+     "slug": "otros",
+     "name": "Otros"
+    },
+    {
+     "slug": "pastel",
+     "name": "Pastel"
+    },
+    {
+     "slug": "tempera",
+     "name": "Témpera"
+    }
+   ]
+  },
+  {
+   "slug": "textil",
+   "name": "Textil"
+  },
+  {
+   "slug": "vitral",
+   "name": "Vitral"
+  },
+  {
+   "slug": "otros",
+   "name": "Otros"
+  }
+ ],
+ "themes": [
+  {
+   "slug": "abstracto",
+   "name": "Abstracto"
+  },
+  {
+   "slug": "alegorico",
+   "name": "Alegórico"
+  },
+  {
+   "slug": "animales",
+   "name": "Animales"
+  },
+  {
+   "slug": "arquitectura",
+   "name": "Arquitectura"
+  },
+  {
+   "slug": "bodegon",
+   "name": "Bodegón"
+  },
+  {
+   "slug": "composicion-con-figura",
+   "name": "Composición con figura"
+  },
+  {
+   "slug": "costumbrista",
+   "name": "Costumbrista"
+  },
+  {
+   "slug": "desnudo",
+   "name": "Desnudo"
+  },
+  {
+   "slug": "escena-urbana",
+   "name": "Escena urbana"
+  },
+  {
+   "slug": "fantastico",
+   "name": "Fantástico"
+  },
+  {
+   "slug": "figura-humana",
+   "name": "Figura humana"
+  },
+  {
+   "slug": "floral",
+   "name": "Floral"
+  },
+  {
+   "slug": "historico",
+   "name": "Histórico"
+  },
+  {
+   "slug": "interior",
+   "name": "Interior"
+  },
+  {
+   "slug": "marina",
+   "name": "Marina"
+  },
+  {
+   "slug": "mitologico",
+   "name": "Mitológico"
+  },
+  {
+   "slug": "paisaje",
+   "name": "Paisaje"
+  },
+  {
+   "slug": "religioso",
+   "name": "Religioso"
+  },
+  {
+   "slug": "retrato",
+   "name": "Retrato"
+  },
+  {
+   "slug": "autorretrato",
+   "name": "Autorretrato"
+  },
+  {
+   "slug": "social",
+   "name": "Social"
+  },
+  {
+   "slug": "geometrico",
+   "name": "Geométrico"
+  },
+  {
+   "slug": "naturaleza",
+   "name": "Naturaleza"
+  },
+  {
+   "slug": "retrato-de-grupo",
+   "name": "Retrato de grupo"
+  },
+  {
+   "slug": "otros",
+   "name": "Otros"
+  }
+ ],
+ "recorridos": [
+  {
+   "id": "paisajes-de-costa-rica",
+   "title": "Paisajes de Costa Rica",
+   "summary": "Del Valle Central a las costas del Pacífico, una mirada a los caminos, casas y horizontes de la pintura costarricense.",
+   "text": [
+    "En las obras de esta selección, un camino o una rama en primer plano invita a entrar en el paisaje. Emil Span desplaza la mirada desde la ladera hasta el litoral. Tomás Povedano presta atención a los edificios y a la vida que transcurre alrededor de ellos.",
+    "Compara Casa campesina con Paisaje rural. Las dos fichas permiten seguir dos formas de incluir la arquitectura rural en una pintura. En las vistas de Guanacaste y Puntarenas, en cambio, el mar organiza la composición."
+   ],
+   "works": [
+    "paisaje-de-guanacaste",
+    "paisaje-de-puntarenas",
+    "casa-campesina",
+    "paisaje-emil-span",
+    "paisaje-rural",
+    "paisaje-tomas-povedano"
+   ],
+   "cover": "paisaje-de-guanacaste"
+  },
+  {
+   "id": "escenas-de-la-memoria",
+   "title": "Escenas de la memoria",
+   "summary": "Mural, lienzo y escultura en la construcción de imágenes públicas de Costa Rica.",
+   "text": [
+    "Una alegoría en el Teatro Nacional, una escena de la batalla de Rivas y un grupo escultórico en el Parque Nacional ofrecen maneras distintas de representar una historia compartida.",
+    "Fíjate en la escala, el lugar donde se muestra cada pieza y el papel que sus autores dieron a las figuras. Esas decisiones cambian según se mire una obra en el techo de un vestíbulo, en una sala o en un parque."
+   ],
+   "works": [
+    "alegoria-del-cafe-y-el-banano",
+    "la-quema-del-meson",
+    "monumento-nacional",
+    "la-segunda-republica"
+   ],
+   "cover": "alegoria-del-cafe-y-el-banano"
+  }
+ ]
+}
