@@ -4,13 +4,16 @@
 #
 #   scripts/gcp/deploy-cloudrun.sh --project <proyecto> [--region us-central1] \
 #     [--service acr] [--bucket <proyecto>-arte-cr] [--site-url https://arte.cr] \
-#     [--domain arte.cr] [--dry-run]
+#     [--domain arte.cr] [--tag revision] [--dry-run]
+#
+# Con --tag, la versión nueva se despliega sin tráfico en https://<tag>---<servicio>…run.app
+# (la URL principal sigue sirviendo la revisión anterior hasta mover el tráfico).
 #
 # Es idempotente: crea solo lo que falta. Nunca borra ni sobrescribe contenido
 # ni secretos existentes. Con --dry-run muestra los comandos sin ejecutarlos.
 set -euo pipefail
 
-PROJECT="" REGION="us-central1" SERVICE="acr" BUCKET="" SITE_URL="" DOMAIN="" DRY=0
+PROJECT="" REGION="us-central1" SERVICE="acr" BUCKET="" SITE_URL="" DOMAIN="" TAG="" DRY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --project) PROJECT="$2"; shift 2 ;;
@@ -19,6 +22,7 @@ while [[ $# -gt 0 ]]; do
     --bucket) BUCKET="$2"; shift 2 ;;
     --site-url) SITE_URL="$2"; shift 2 ;;
     --domain) DOMAIN="$2"; shift 2 ;;
+    --tag) TAG="$2"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     *) echo "Opción desconocida: $1" >&2; exit 2 ;;
   esac
@@ -27,7 +31,7 @@ done
 BUCKET="${BUCKET:-${PROJECT}-arte-cr}"
 SA="${SERVICE}-run@${PROJECT}.iam.gserviceaccount.com"
 
-run() { if [[ $DRY == 1 ]]; then printf '+ %q ' "$@"; echo; else "$@"; fi; }
+run() { if [[ $DRY == 1 ]]; then printf '+'; printf ' %q' "$@"; echo; else "$@"; fi; }
 exists() { [[ $DRY == 1 ]] && return 1; "$@" >/dev/null 2>&1; }
 
 echo "== Proyecto $PROJECT · región $REGION · servicio $SERVICE · bucket gs://$BUCKET"
@@ -66,14 +70,19 @@ for name in ARTE_ADMIN_USERNAME ARTE_ADMIN_PASSWORD ARTE_SESSION_SECRET; do
 done
 
 echo "== 5. Compilación (Cloud Build) y despliegue"
+TRAFFIC=()
+[[ -n "$TAG" ]] && TRAFFIC=(--no-traffic --tag "$TAG")
 ENV_VARS="GCS_BUCKET_NAME=$BUCKET"
 [[ -n "$SITE_URL" ]] && ENV_VARS="$ENV_VARS,SITE_URL=$SITE_URL"
 run gcloud run deploy "$SERVICE" --source . --project "$PROJECT" --region "$REGION" \
   --service-account "$SA" --allow-unauthenticated --memory 512Mi --cpu 1 --min-instances 0 --max-instances 4 \
   --set-env-vars "$ENV_VARS" \
-  --set-secrets "ADMIN_USERNAME=ARTE_ADMIN_USERNAME:latest,ADMIN_PASSWORD=ARTE_ADMIN_PASSWORD:latest,SESSION_SECRET=ARTE_SESSION_SECRET:latest"
+  --set-secrets "ADMIN_USERNAME=ARTE_ADMIN_USERNAME:latest,ADMIN_PASSWORD=ARTE_ADMIN_PASSWORD:latest,SESSION_SECRET=ARTE_SESSION_SECRET:latest" \
+  "${TRAFFIC[@]}"
 
-URL="$( [[ $DRY == 1 ]] && echo "https://$SERVICE-…run.app" || gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format 'value(status.url)')"
+if [[ $DRY == 1 ]]; then URL="https://$SERVICE-…run.app"
+elif [[ -n "$TAG" ]]; then URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format json | python3 -c 'import json,sys;t=sys.argv[1];print(next(x["url"] for x in json.load(sys.stdin)["status"]["traffic"] if x.get("tag")==t))' "$TAG")"
+else URL="$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT" --format 'value(status.url)')"; fi
 echo "== Servicio: $URL"
 if [[ $DRY == 0 ]]; then curl -fsS "$URL/api/salud" && echo; fi
 
