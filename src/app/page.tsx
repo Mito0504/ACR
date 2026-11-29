@@ -140,7 +140,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-8 hidden h-[3px] bg-rule md:block" aria-hidden>
-              <div className="h-full origin-left bg-rojo" style={{ transform: "scaleX(var(--p, 0))" }} />
+              <div className="h-full origin-left bg-azul" style={{ transform: "scaleX(var(--p, 0))" }} />
             </div>
           </div>
         </section>

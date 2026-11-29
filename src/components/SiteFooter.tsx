@@ -7,7 +7,7 @@ import { Logotipo } from "./Logotipo";
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 bg-rojo text-white no-print">
+    <footer className="mt-24 bg-azul text-white no-print">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-12 pt-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-6">
         <div>
           <Logotipo className="h-14 w-auto text-white" rombo="#ffffff" />
