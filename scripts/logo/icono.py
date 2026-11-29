@@ -35,7 +35,8 @@ def icono(placa=True):
     vb = "-34 -34 73 69"
     if placa:
         partes.append(f'<rect x="-34" y="-34" width="73" height="69" fill="{PLACA}"/>')
-    partes.append(f'<rect x="-31.5" y="-31.5" width="68" height="64" fill="none" stroke="{BLANCO}" stroke-width="2.2"/>')
+    # Marco abierto, como en el original: el borde superior llega hasta la concha y la esquina superior derecha queda libre.
+    partes.append(f'<path d="M0 -31.5 L-31.5 -31.5 L-31.5 32.5 L36.5 32.5 L36.5 -31.5" fill="none" stroke="{BLANCO}" stroke-width="2.2" stroke-linejoin="miter"/>')
     partes.append(f'<path d="{concha}" fill="{AZUL}" stroke="{BLANCO}" stroke-width="2.6" stroke-linejoin="round"/>')
     # Puntas de la estrella sobre la vuelta interior (lado derecho e inferior), mitad blanca y mitad roja.
     for deg in (-48, -8, 32, 72):
