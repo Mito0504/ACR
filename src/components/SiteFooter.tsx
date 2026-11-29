@@ -3,14 +3,14 @@ import { SITE } from "@/lib/site";
 import { NAV } from "@/lib/nav";
 import { Logotipo } from "./Logotipo";
 
-/** Pie en bloque bermellón: el sello de la identidad, con el logotipo en blanco. */
+/** Pie en bloque azul PINCEL, con el logotipo en blanco. */
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-24 bg-azul text-white no-print">
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-12 pt-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-6">
         <div>
-          <Logotipo className="h-14 w-auto text-white" rombo="#ffffff" />
+          <Logotipo tamano="grande" punto="#ffffff" className="text-white" />
           <p className="mt-5 max-w-sm font-serif text-[1.02rem] leading-relaxed text-white">{SITE.tagline}</p>
           <p className="mt-4 font-sans text-sm text-white">
             Sitio hermano de{" "}

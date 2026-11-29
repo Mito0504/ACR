@@ -6,6 +6,7 @@
 /* Tokens: blanco de muro, tinta y bermellón                            */
 /* ------------------------------------------------------------------ */
 :root {
+  --cabecera: 4rem;
   /*
    * Paleta de PINCEL (logo de la Pinacoteca Costarricense Electrónica):
    *   Azul PINCEL  #2D71C1  bloques: sello, pie, acciones (blanco encima 4,95:1)
@@ -280,7 +281,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 }
 
 /* Índice alfabético fijo bajo la cabecera. */
-.az-bar { position: sticky; top: 4rem; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
+.az-bar { position: sticky; top: var(--cabecera, 4rem); z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
 .az-bar a[aria-disabled="true"] { color: var(--rule); pointer-events: none; }
 .az-bar a:not([aria-disabled="true"]):hover { background: var(--azul); color: #fff; }
 
@@ -569,3 +570,5 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   .wiki-content { font-size: 11pt; }
   :where([data-reveal], .wiki-content > h2, .wiki-content > figure) { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+@media (min-width: 640px) { :root { --cabecera: 4.5rem; } }

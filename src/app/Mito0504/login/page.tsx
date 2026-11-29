@@ -10,7 +10,7 @@ export default async function Login() {
   if (await isAdmin()) redirect(SITE.panel);
   return (
     <div className="mx-auto max-w-sm py-16">
-      <Logotipo className="h-12 w-auto text-ink" />
+      <Logotipo className="text-ink" />
       <h1 className="mt-6 font-display text-3xl">Panel editorial</h1>
       {adminConfigured() ? (
         <LoginForm />

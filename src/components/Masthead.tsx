@@ -42,9 +42,9 @@ export function Masthead() {
 
   return (
     <header ref={root} className="masthead sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md no-print">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-4 md:px-6">
+      <div className="mx-auto flex h-16 max-w-[1280px] sm:h-[72px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="shrink-0 text-ink" aria-label="arte.cr, inicio">
-          <Logotipo className="logotipo h-[30px] w-auto text-ink" />
+          <Logotipo subtitulo="sm" className="text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 lg:block">
           <ul className="flex items-center gap-5 font-sans text-[0.84rem]">
