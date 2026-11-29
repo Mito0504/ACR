@@ -33,7 +33,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 hover:bg-paper-2 hover:text-ink"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-2 hover:bg-paper-2 hover:text-ink"
       aria-label={dark ? "Activar modo claro" : "Activar modo galería (oscuro)"}
       title={dark ? "Modo claro" : "Modo galería"}
     >
@@ -43,6 +43,6 @@ export function ThemeToggle() {
   );
 }
 
-const BAR = { light: "#ffffff", dark: "#141110" };
+const BAR = { light: "#ffffff", dark: "#111419" };
 
 export const themeScript = `(function(){try{var d=document.documentElement,q=matchMedia('${DARK_QUERY}'),k='${OVERRIDE_KEY}';var a=function(){var t=null;try{t=sessionStorage.getItem(k)}catch(e){}d.classList.toggle('dark',t==='oscuro'||t==='claro'?t==='oscuro':q.matches)};a();var c=function(){try{sessionStorage.removeItem(k)}catch(e){}a()};q.addEventListener?q.addEventListener('change',c):q.addListener(c);var s=function(){var m=document.querySelectorAll('meta[name="theme-color"]'),v=d.classList.contains('dark')?'${BAR.dark}':'${BAR.light}';for(var i=0;i<m.length;i++)if(m[i].getAttribute('content')!==v)m[i].setAttribute('content',v)};s();new MutationObserver(s).observe(d,{attributes:true,attributeFilter:['class']});document.addEventListener('DOMContentLoaded',s)}catch(e){}})()`;

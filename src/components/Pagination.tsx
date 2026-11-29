@@ -53,7 +53,7 @@ export function Pagination({ pages, current, base, params }: { pages: number; cu
           <Link
             href={href(p)}
             aria-current={p === current ? "page" : undefined}
-            className="inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 tnum text-ink-2 hover:bg-paper-2 aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+            className="inline-flex h-9 min-w-9 items-center justify-center rounded-[2px] px-2 tnum text-ink-2 hover:bg-paper-2 aria-[current=page]:bg-ink aria-[current=page]:text-paper"
           >
             {p + 1}
           </Link>

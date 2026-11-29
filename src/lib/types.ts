@@ -7,6 +7,9 @@ export interface ImageRef {
   url: string;
   thumb?: string;
   alt: string;
+  /** Medidas en píxeles de la imagen principal: dan la proporción sin recortar. */
+  width?: number;
+  height?: number;
   credit?: string;
   license?: string;
   licenseUrl?: string;

@@ -48,7 +48,7 @@ export default async function Ensayo({ params, searchParams }: Props) {
       <ViewTransition enter="pagina" exit="pagina" default="none">
         <article id="top" className="mx-auto max-w-[1280px] px-4 pt-10 md:px-6 md:pt-14">
           {preview && article.status !== "publicado" && (
-            <p className="mb-6 rounded-md border border-rojo bg-paper-2 px-4 py-2 text-center font-sans text-sm text-rojo-ink">Vista previa de un borrador: no es visible para el público.</p>
+            <p className="mb-6 rounded-[2px] border border-rojo bg-paper-2 px-4 py-2 text-center font-sans text-sm text-rojo-ink">Vista previa de un borrador: no es visible para el público.</p>
           )}
           <header className="relative mx-auto max-w-3xl text-center">
             <p className="rise kicker text-rojo-ink" style={step(0)}>{article.kicker ?? "Ensayo"}</p>

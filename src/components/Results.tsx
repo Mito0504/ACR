@@ -25,7 +25,7 @@ export function SearchForm({ action, fields, values, catalog, submit = "Buscar" 
   const has = (f: Field) => fields.includes(f);
   const v = (k: string) => (values[k] === undefined ? "" : String(values[k]));
   return (
-    <form action={action} method="get" className="mt-8 grid gap-4 rounded-md border border-rule bg-card p-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+    <form action={action} method="get" className="mt-8 grid gap-4 rounded-[2px] border border-rule bg-card p-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
       {has("q") && (
         <label className="sm:col-span-2 lg:col-span-4">
           <span className="label">Buscar en todo</span>

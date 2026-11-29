@@ -7,13 +7,17 @@
 /* ------------------------------------------------------------------ */
 :root {
   --cabecera: 4rem;
+  /* Radio único de esquinas en todo el sitio. */
+  --radio: 2px;
   /* Azul noche de la barra de PINCEL: fondo del pie, donde el ícono conserva su azul. */
   --noche: #0e334c;
   /*
    * Paleta de PINCEL (logo de la Pinacoteca Costarricense Electrónica):
-   *   Azul PINCEL  #2D71C1  bloques: sello, pie, acciones (blanco encima 4,95:1)
-   *   Rojo PINCEL  #ED1C24  acento: rombo, barras, años grandes
-   *   Rojo texto   #C8141B  rojo para texto pequeño sobre blanco (5,88:1)
+   *   Azul noche   #0E334C  el único bloque de color: pie y botones (blanco 13,2:1)
+   *   Azul PINCEL  #016DB6  enlaces y acentos azules (blanco encima 5,43:1)
+   *   Rojo PINCEL  #E10613  acento: punto, barras, años grandes (4,96:1)
+   * Tomados del logo original de PINCEL. Un solo radio (2px) en todo: nada
+   * flota en burbujas ni en píldoras.
    * Neutros fríos, teñidos hacia el azul (tono ~215°). Rojo y azul nunca se
    * tocan (1,13:1): sobre azul, el acento va en blanco. 60-30-10: blanco,
    * tinta y azul, rojo de acento. El resto del color lo ponen las obras.
@@ -27,16 +31,16 @@
   --muted: #5d6878;
   --rule: #dde4ee;
   --rule-strong: #141820;
-  --azul: #2d71c1;
-  --azul-ink: #2463ad;
-  --azul-soft: #e6effa;
-  --rojo: #ed1c24;
-  --rojo-ink: #c8141b;
+  --azul: #016db6;
+  --azul-ink: #015a97;
+  --azul-soft: #e5f0f8;
+  --rojo: #e10613;
+  --rojo-ink: #c00510;
   --rojo-soft: #fde8e9;
-  --accent: #2463ad;
-  --accent-ink: #1d5394;
-  --accent-soft: #e6effa;
-  --link: #2463ad;
+  --accent: #015a97;
+  --accent-ink: #014a7c;
+  --accent-soft: #e5f0f8;
+  --link: #015a97;
   --on-accent: #ffffff;
   --sala: #15181d;
   --shadow: 0 1px 2px rgb(20 24 32 / 0.06), 0 16px 36px -18px rgb(20 24 32 / 0.32);
@@ -54,16 +58,16 @@
   --muted: #98a3b3;
   --rule: #2b323d;
   --rule-strong: #eef2f7;
-  --azul: #2d71c1;
-  --azul-ink: #7fb0ea;
-  --azul-soft: #17263a;
-  --rojo: #ed1c24;
-  --rojo-ink: #ff6b70;
+  --azul: #016db6;
+  --azul-ink: #5fa8e6;
+  --azul-soft: #0f2536;
+  --rojo: #e10613;
+  --rojo-ink: #ff5a61;
   --rojo-soft: #3a1618;
-  --accent: #7fb0ea;
-  --accent-ink: #9cc3f0;
-  --accent-soft: #17263a;
-  --link: #9cc3f0;
+  --accent: #5fa8e6;
+  --accent-ink: #8cc0ee;
+  --accent-soft: #0f2536;
+  --link: #8cc0ee;
   --on-accent: #111419;
   --sala: #0c0e11;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 18px 44px -14px rgb(0 0 0 / 0.75);
@@ -113,6 +117,9 @@ html {
   }
 }
 body {
+  /* Piazzolla (con «locl» en español) y Alegreya Sans (con «liga») unen los
+     números romanos con una barra (XIX): se desactivan esas dos sustituciones. */
+  font-feature-settings: "locl" 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -178,7 +185,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   align-items: center;
   gap: 0.35rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -198,7 +205,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   justify-content: center;
   gap: 0.4rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   padding: 0.45rem 0.95rem;
@@ -210,15 +217,16 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 }
 .btn:hover { border-color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: var(--azul); border-color: var(--azul); color: #fff; font-weight: 700; }
-.btn-primary:hover { background: #2463ad; border-color: #2463ad; }
+.btn-primary { background: var(--noche); border-color: var(--noche); color: #fff; font-weight: 700; }
+.btn-primary:hover { background: var(--azul-ink); border-color: var(--azul-ink); }
+.dark .btn-primary { border-color: color-mix(in srgb, #fff 22%, transparent); }
 .btn-danger { border-color: var(--rojo-ink); color: var(--rojo-ink); }
 .btn-danger:hover { background: var(--rojo-ink); color: #fff; }
 
 .field {
   width: 100%;
   border: 1px solid var(--rule);
-  border-radius: 0.35rem;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   padding: 0.5rem 0.65rem;
@@ -237,30 +245,54 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 .link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .link:hover { text-decoration-thickness: 2px; }
 
+/* Sans sin la ligadura de números romanos (ver «body»). */
+:is(.font-sans, .btn, .chip, .kicker, .cartela, .label, .field, input, textarea, select, button, .portada-pie, .portada-lateral, .portada[data-estilo="sans"] .portada-titulo) { font-feature-settings: "locl" 0, "liga" 0; }
+
 /* ------------------------------------------------------------------ */
 /* Paspartú y cartela: la gramática visual de la pinacoteca             */
 /* ------------------------------------------------------------------ */
-/* Marco claro alrededor de la obra, como en una sala de exposición. */
+/* La obra sola sobre el papel, sin marco ni sombra: apoyada en la línea de
+   base de su caja para que las cartelas queden alineadas. Un filo de 1px
+   delimita las obras claras. */
 .paspartu {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   overflow: hidden;
-  background: var(--paper-2);
-  padding: clamp(0.6rem, 4%, 1.4rem);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
 }
 @layer components {
   :where(.paspartu) img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 22px -12px rgb(0 0 0 / .45);
+    outline: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+    outline-offset: -1px;
     transition: transform .7s var(--ease-emerge);
   }
 }
-.dark .paspartu { background: #221d18; }
 a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025); }
+
+/* Imágenes editoriales (ensayos, recorridos): llenan su marco. */
+.cubre img { width: 100%; height: 100%; object-fit: cover; }
+/* Obra sin imagen: un plano neutro con el aviso, del mismo tamaño que una obra. */
+.paspartu:not(:has(img)) { align-items: center; background: var(--paper-2); }
+/* Obras en su proporción real. */
+.obra-marco { aspect-ratio: var(--r, .8); }
+.obra-marco img { width: 100%; height: 100%; }
+/* Filas justificadas: cada fila tiene una sola altura y cada obra el ancho que
+   le da su proporción, sin huecos ni recortes (como en los grandes museos en línea). */
+.work-grid { --fila: 9.5rem; display: flex; flex-wrap: wrap; gap: 2.25rem .9rem; }
+.work-grid > * { flex: calc(var(--r, .8) * 100) 1 calc(var(--r, .8) * var(--fila)); min-width: 0; max-width: calc(var(--r, .8) * var(--fila) * 1.9); }
+.work-grid::after { content: ""; flex: 9999 1 0; }
+@media (min-width: 640px) { .work-grid { --fila: 13rem; gap: 2.75rem 1.25rem; } }
+/* En móvil, dos columnas tipo mampostería: la misma idea (proporción real, sin huecos) en poco ancho. */
+@media (max-width: 639px) {
+  .work-grid { display: block; columns: 2; column-gap: .9rem; }
+  .work-grid > * { break-inside: avoid; margin-bottom: 1.9rem; max-width: none; }
+  .work-grid::after { display: none; }
+}
+@media (min-width: 1024px) { .work-grid { --fila: 15rem; } }
 
 /* Cartela de museo: datos de la obra en sans pequeña, alineados. */
 .cartela {
@@ -378,12 +410,6 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* ------------------------------------------------------------------ */
 /* Sello bermellón de la portada y modo sala de la ficha de obra        */
 /* ------------------------------------------------------------------ */
-.sello { background: var(--azul); color: #fff; }
-.sello-obra { display: grid; place-items: center; max-height: 58vh; overflow: hidden; }
-.sello-obra-wrap { will-change: transform; }
-.sello-obra img { max-height: 58vh; max-width: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .2)) drop-shadow(0 24px 30px rgb(8 30 70 / .5)); }
-.sello-btn { display: inline-flex; align-items: center; gap: .4rem; background: #fff; color: #1c1714; font-weight: 700; padding: .55rem 1.1rem; border-radius: 999px; transition: transform .3s var(--ease-emerge), background .2s; }
-.sello-btn:hover { transform: translateY(-1px); background: #eef4fc; }
 
 /* Sala: el muro oscuro de la ficha toma un matiz profundo de la propia obra (SalaColor). */
 .sala { --sala-tono: var(--sala); background: var(--sala-tono); color: #f3eee9; transition: background-color 900ms var(--ease-emerge); }
@@ -498,48 +524,76 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
       animation-timeline: view();
       animation-range: entry 40% cover 55%;
     }
-    /* Propio de arte.cr: el paspartú de las fichas se abre al entrar en pantalla. */
-    .work-grid .paspartu {
-      animation: passe-open auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
   }
 }
 @keyframes masthead-lift { to { box-shadow: 0 10px 30px -18px rgb(31 26 21 / .4); } }
 @keyframes hero-drift { to { transform: translate3d(0, 5%, 0) scale(1.12); } }
 @keyframes ink-fill { to { background-position: 0 0; } }
-@keyframes passe-open { from { padding: 0; } }
 
 /* 2c. Movimiento ligado al desplazamiento (components/ScrollFx: escribe --p de 0 a 1) */
 .masthead { transition: transform 460ms var(--ease-emerge); will-change: transform; }
-.masthead[data-oculta] { transform: translate3d(0, -100%, 0); }
+.masthead[data-oculta] { transform: translate3d(0, -100%, 0); box-shadow: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   /* El logotipo se traza como una firma en la primera carga. */
   .motion:not(.motion-nav) .masthead .logotipo { animation: firma 1.25s var(--ease-emerge) .15s both; }
-  /* Sello: al bajar, el bloque se recoge con esquinas redondeadas y la obra sube más lenta. */
-  [data-fx="sello"] { clip-path: inset(0 calc(var(--p, 0) * 3.5vw) 0 calc(var(--p, 0) * 3.5vw) round calc(var(--p, 0) * 36px)); }
-  [data-fx="sello"] .sello-texto { transform: translate3d(0, calc(var(--p, 0) * -90px), 0); opacity: calc(1 - var(--p, 0) * 1.4); }
-  [data-fx="sello"] .sello-obra-wrap { transform: translate3d(0, calc(var(--p, 0) * -150px), 0) scale(calc(1 + var(--p, 0) * .05)); }
   /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
   [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
+  /* Portada: al bajar, la imagen se queda atrás y el texto se va. */
+  .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
+  .portada[data-fx="salida"] .portada-texto { transform: translate3d(0, calc(var(--p, 0) * -50px), 0); opacity: calc(1 - var(--p, 0) * 1.2); }
   /* Sala: al bajar hacia la ficha, la obra se aleja. */
   [data-fx="salida"] .muro { transform: translate3d(0, calc(var(--p, 0) * 120px), 0) scale(calc(1 - var(--p, 0) * .1)); opacity: calc(1 - var(--p, 0) * .7); }
   /* Tarjetas: se elevan al pasar el cursor. */
-  .work-card .paspartu { transition: transform .6s var(--ease-emerge), box-shadow .6s var(--ease-emerge); }
-  .work-card:hover .paspartu { transform: translate3d(0, -6px, 0); box-shadow: 0 22px 40px -24px rgb(28 23 20 / .45); }
 }
 @keyframes firma { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ------------------------------------------------------------------ */
+/* Portada: la obra a sangre, fundida con el papel del lado del texto    */
+/* ------------------------------------------------------------------ */
+.portada { --fondo: var(--paper); position: relative; isolation: isolate; overflow: hidden; background: var(--fondo); color: var(--ink); }
+.portada[data-tono="oscuro"] { --fondo: #0b0f14; color: #fff; }
+.portada-imagen { position: absolute; inset: 0 0 0 28%; z-index: -2; overflow: hidden; }
+.portada[data-tono="oscuro"] .portada-imagen { inset: 0; }
+.portada-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.portada-velo { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--fondo) 0%, var(--fondo) 34%, color-mix(in srgb, var(--fondo) 88%, transparent) 44%, color-mix(in srgb, var(--fondo) 45%, transparent) 56%, transparent 72%); }
+.portada[data-tono="oscuro"] .portada-velo {
+  background: linear-gradient(90deg, rgb(11 15 20 / .92) 0%, rgb(11 15 20 / .78) 34%, rgb(11 15 20 / .25) 60%, transparent 78%); }
+.portada-cuerpo { display: flex; align-items: center; min-height: min(86vh, 880px); }
+.portada-texto { display: flex; gap: 1.5rem; max-width: 42rem; padding: 4.5rem 0; }
+.portada-lateral { writing-mode: vertical-rl; font-family: var(--font-sans); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .6rem; }
+.portada-titulo { font-family: var(--font-display); font-size: clamp(2.9rem, 6.4vw, 5.8rem); line-height: .98; word-spacing: .04em; overflow-wrap: anywhere; }
+.portada[data-estilo="sans"] .portada-titulo { font-family: var(--font-sans); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; font-size: clamp(2.6rem, 5.8vw, 5.2rem); }
+.portada-sub { margin-top: 1.1rem; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--rojo-ink); }
+.portada-bajada { margin-top: .9rem; max-width: 32rem; font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.55; color: var(--ink-2); }
+.portada-pie { margin-top: 2.4rem; display: grid; gap: .35rem; font-family: var(--font-sans); font-size: .9rem; color: var(--muted); }
+.portada-enlace { color: inherit; }
+.portada[data-tono="oscuro"] :is(.portada-bajada, .portada-pie, .portada-lateral) { color: #dbe3ec; }
+.portada[data-tono="oscuro"] .portada-sub { color: #ff7a80; }
+.portada[data-tono="oscuro"] .btn-primary { background: #fff; border-color: #fff; color: #0b0f14; }
+@media (max-width: 767px) {
+  .portada-imagen, .portada[data-tono="oscuro"] .portada-imagen { position: relative; inset: auto; height: 58vh; min-height: 20rem; }
+  .portada-velo, .portada[data-tono="oscuro"] .portada-velo { inset: 0 0 auto 0; height: 58vh; min-height: 20rem;
+    background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--fondo) 70%, transparent) 78%, var(--fondo) 100%); }
+  .portada-cuerpo { min-height: 0; margin-top: -4.5rem; position: relative; }
+  .portada-texto { padding: 0 0 3rem; }
+  .portada-lateral { display: none; }
+}
 
 /* Carril: la pista avanza en horizontal mientras se baja (escritorio); en móvil se desliza con el dedo. */
 .carril-fijo { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .pista { display: flex; gap: clamp(1rem, 2.5vw, 2rem); will-change: transform; }
-.pista > * { flex: 0 0 clamp(15rem, 26vw, 22rem); }
+.pista { --alto: clamp(15rem, 46vh, 26rem); }
+/* En el carril todas las obras tienen la misma altura y su ancho natural; solo
+   las muy apaisadas se recortan un poco para no pasar del ancho de la pantalla. */
+.pista > * { flex: 0 0 auto; width: min(calc(var(--r, .8) * var(--alto)), 86vw, 46rem); }
+.pista .obra-marco { aspect-ratio: auto; height: var(--alto); }
+.pista .obra-marco img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 767px) {
   .carril-fijo { position: static; height: auto; }
   .pista { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .pista::-webkit-scrollbar { display: none; }
-  .pista > * { flex-basis: 78vw; scroll-snap-align: start; }
+  .pista > * { scroll-snap-align: start; }
 }
 
 /* 3. Transiciones entre páginas */
@@ -575,3 +629,4 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 }
 
 @media (min-width: 640px) { :root { --cabecera: 4.5rem; } }
+.dark footer.bg-noche { border-top: 1px solid var(--rule); }

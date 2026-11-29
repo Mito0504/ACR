@@ -6,7 +6,7 @@ import { sendMessage, type ContactState } from "@/lib/contact";
 export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, {});
   if (state.ok) {
-    return <p className="rounded-md border border-accent bg-accent-soft px-5 py-4 font-serif text-lg text-ink" role="status">Gracias. Recibimos su mensaje.</p>;
+    return <p className="rounded-[2px] border border-accent bg-accent-soft px-5 py-4 font-serif text-lg text-ink" role="status">Gracias. Recibimos su mensaje.</p>;
   }
   return (
     <form action={action} className="grid max-w-2xl gap-4" data-reveal>

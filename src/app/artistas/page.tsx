@@ -22,7 +22,7 @@ export default async function ArtistasPage() {
           <ul className="flex flex-wrap gap-x-1 font-sans text-sm">
             {letters.map((l) => (
               <li key={l}>
-                <a href={`#${l}`} aria-disabled={!present.has(l)} className="inline-flex h-8 min-w-8 items-center justify-center rounded-full px-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
+                <a href={`#${l}`} aria-disabled={!present.has(l)} className="inline-flex h-8 min-w-8 items-center justify-center rounded-[2px] px-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
                   {l === "Extranjeros" ? "Extranjeros" : l}
                 </a>
               </li>

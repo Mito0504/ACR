@@ -16,12 +16,12 @@ export function Decadas({ decades, active }: { decades: { decade: number; count:
           key={d.decade}
           href={`/obras-por-anio?desde=${d.decade}&hasta=${d.decade + 9}&orden=anio-asc`}
           aria-current={active === d.decade ? "true" : undefined}
-          className="group flex w-[4.25rem] flex-col items-stretch gap-2 rounded-sm px-1 pt-2 hover:bg-paper-2"
+          className="group flex w-[4.25rem] flex-col items-stretch gap-2 rounded-[2px] px-1 pt-2 hover:bg-paper-2"
           title={`${d.decade}–${d.decade + 9}: ${d.count} ${d.count === 1 ? "obra" : "obras"}`}
         >
           <span className="flex h-20 items-end">
             <span
-              className="decada-bar w-full rounded-t-[2px] bg-ink/80 transition-colors group-hover:bg-rojo group-aria-[current=true]:bg-rojo"
+              className="decada-bar w-full rounded-[2px] bg-ink/80 transition-colors group-hover:bg-rojo group-aria-[current=true]:bg-rojo"
               style={{ height: `${Math.max(8, (d.count / max) * 100)}%`, ...step(i) }}
             />
           </span>

@@ -19,7 +19,7 @@ export default async function Recorridos() {
             return (
               <Link key={r.id} href={`/recorridos/${r.id}`} className="group block" data-reveal>
                 {cover?.image && (
-                  <div className="paspartu aspect-[16/10]">
+                  <div className="paspartu cubre aspect-[16/10]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={cover.image.url} alt={cover.image.alt} loading="lazy" />
                   </div>

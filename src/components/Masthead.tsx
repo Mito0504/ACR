@@ -68,7 +68,7 @@ export function Masthead() {
             aria-expanded={panel === "search"}
             aria-controls="panel-busqueda"
             aria-label={panel === "search" ? "Cerrar búsqueda" : "Buscar"}
-            className="inline-flex h-9 items-center gap-2 rounded-full px-3 font-sans text-[0.84rem] text-ink-2 hover:bg-paper-2 hover:text-ink"
+            className="inline-flex h-9 items-center gap-2 rounded-[2px] px-3 font-sans text-[0.84rem] text-ink-2 hover:bg-paper-2 hover:text-ink"
           >
             {panel === "search" ? <X size={16} aria-hidden /> : <Search size={16} aria-hidden />}
             <span className="hidden sm:inline">Buscar</span>
@@ -80,7 +80,7 @@ export function Masthead() {
             aria-expanded={panel === "menu"}
             aria-controls="panel-menu"
             aria-label={panel === "menu" ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 hover:bg-paper-2 hover:text-ink lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-2 hover:bg-paper-2 hover:text-ink lg:hidden"
           >
             {panel === "menu" ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>

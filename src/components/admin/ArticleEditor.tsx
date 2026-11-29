@@ -27,7 +27,7 @@ function Picker({ name, label, options, value, onChange }: { name: string; label
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar para agregar…" className="field mt-2" aria-label={`Buscar ${label.toLowerCase()}`} />
       {matches.length > 0 && (
-        <ul className="mt-1 max-h-56 overflow-auto rounded-md border border-rule bg-card font-sans text-sm shadow-card">
+        <ul className="mt-1 max-h-56 overflow-auto rounded-[2px] border border-rule bg-card font-sans text-sm shadow-card">
           {matches.map((o) => (
             <li key={o.id}>
               <button type="button" className="block w-full px-3 py-2 text-left hover:bg-paper-2" onClick={() => { onChange([...value, o.id]); setQ(""); }}>{o.label}</button>

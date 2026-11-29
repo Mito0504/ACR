@@ -112,11 +112,15 @@ export function ScrollFx() {
     update();
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onResize);
+    // Las obras del carril tienen ancho natural: al cargar cada imagen cambia el recorrido.
+    const ro = new ResizeObserver(() => onResize());
+    for (const rail of rails) rail.querySelectorAll("[data-pista] > *").forEach((n) => ro.observe(n));
     const fonts = document.fonts?.ready.then(() => onResize());
     void fonts;
     return () => {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onResize);
+      ro.disconnect();
       cancelAnimationFrame(frame);
       io.disconnect();
       masthead?.removeAttribute("data-oculta");

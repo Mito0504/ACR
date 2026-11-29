@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
   // Servidor autónomo para el contenedor de Cloud Run (Dockerfile).
   output: "standalone",
   poweredByHeader: false,
-  serverExternalPackages: ["@google-cloud/storage"],
+  serverExternalPackages: ["@google-cloud/storage", "sharp"],
+  // La imagen de portada se sube desde el panel (hasta 12 MB).
+  experimental: { serverActions: { bodySizeLimit: "13mb" } },
   // Los datos locales nunca viajan con el servidor.
   outputFileTracingExcludes: { "*": ["./content/**"] },
   expireTime: 300,

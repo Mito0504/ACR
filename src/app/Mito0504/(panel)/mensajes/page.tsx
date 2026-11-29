@@ -12,7 +12,7 @@ export default async function Mensajes() {
       <h1 className="font-display text-4xl">Mensajes</h1>
       <ul className="mt-6 grid gap-4">
         {messages.map(({ key, m }) => (
-          <li key={key} className="rounded-md border border-rule bg-card p-4">
+          <li key={key} className="rounded-[2px] border border-rule bg-card p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2 font-sans text-sm">
               <p><strong>{m!.name}</strong> · <a href={`mailto:${m!.email}`} className="link">{m!.email}</a></p>
               <time className="text-muted tnum">{formatDate(m!.at)}</time>

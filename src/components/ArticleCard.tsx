@@ -15,7 +15,7 @@ export function ArticleCard({ article, catalog }: { article: Article; catalog: C
       </p>
       <Link href={`/revista/${article.slug}`} className="mt-4 block">
         {cover?.image && (
-          <div className="paspartu aspect-[4/3]">
+          <div className="paspartu cubre aspect-[4/3]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cover.image.thumb ?? cover.image.url} alt={cover.image.alt} loading="lazy" decoding="async" />
           </div>

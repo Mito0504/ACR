@@ -7,7 +7,7 @@ export function ImportForm() {
   const [state, action, pending] = useActionState<ImportState, FormData>(importCatalogAction, {});
   const r = state.report;
   return (
-    <form action={action} className="mt-6 grid max-w-2xl gap-4 rounded-md border border-rule bg-card p-5">
+    <form action={action} className="mt-6 grid max-w-2xl gap-4 rounded-[2px] border border-rule bg-card p-5">
       <label><span className="label">Archivo</span><input type="file" name="archivo" accept=".json,.csv,text/csv,application/json" required className="field" /></label>
       <div className="flex flex-wrap gap-2">
         <button name="modo" value="revisar" className="btn" disabled={pending}>Revisar</button>

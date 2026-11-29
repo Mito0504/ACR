@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ArrowUpRight, Shuffle } from "lucide-react";
-import { getCatalog, artistHref, lifeSpan, techniqueHref, themeHref, workHref } from "@/lib/catalog";
+import { ArrowUpRight } from "lucide-react";
+import { getCatalog, artistHref, lifeSpan, techniqueHref, themeHref } from "@/lib/catalog";
 import { publishedArticles } from "@/lib/articles";
-import { pieceTransition, step } from "@/lib/motion";
 import { Container } from "@/components/PageHeader";
 import { Decadas } from "@/components/Decadas";
-import { WorkCard, authorNames } from "@/components/WorkCard";
+import { WorkCard } from "@/components/WorkCard";
 import { ArticleCard } from "@/components/ArticleCard";
+import { Portada } from "@/components/Portada";
+import { getPortada } from "@/lib/portada";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [catalog, articles] = await Promise.all([getCatalog(), publishedArticles()]);
+  const [catalog, articles, portada] = await Promise.all([getCatalog(), publishedArticles(), getPortada()]);
   const lead = articles[0];
   const leadWork = lead ? catalog.work(lead.cover ?? lead.works[0] ?? "") : undefined;
   const featured = leadWork ?? catalog.works.filter((w) => w.image && w.yearNum).sort((a, b) => (a.yearNum ?? 0) - (b.yearNum ?? 0))[0];
@@ -24,44 +25,11 @@ export default async function HomePage() {
   return (
     <ViewTransition enter="pagina" exit="pagina" default="none">
       <div>
-        {/* Sello: el bloque bermellón de la identidad, con la obra destacada a la derecha. */}
-        <section className="sello" data-fx="sello">
-          <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-14 pt-12 md:px-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-end lg:gap-14 lg:pt-16">
-            <div className="sello-texto">
-              <h1 className="font-display text-[2.9rem] leading-[0.98] text-white md:text-[4.8rem] [overflow-wrap:anywhere]">
-                <span className="emerge"><span>La pinacoteca</span></span>
-                <span className="emerge" style={step(1)}><span>de Costa Rica,</span></span>
-                <span className="emerge" style={step(2)}><span className="italic">abierta a todos</span></span>
-              </h1>
-              <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-sans text-[1.02rem] text-white" style={step(4)}>
-                <p className="tnum">
-                  {catalog.works.length.toLocaleString("es-CR")} obras · {catalog.artists.length.toLocaleString("es-CR")} artistas · {articles.length} ensayos
-                </p>
-                <Link href="/obras-por-titulo" className="sello-btn">Ver la colección</Link>
-                <Link href="/azar" prefetch={false} className="inline-flex items-center gap-1.5 text-white underline-offset-4 hover:underline">
-                  <Shuffle size={15} aria-hidden /> Una obra al azar
-                </Link>
-              </div>
-            </div>
-            {featured && (
-              <Link href={lead ? `/revista/${lead.slug}` : workHref(featured)} className="sello-obra-wrap group block">
-                <ViewTransition name={pieceTransition(featured.id)} share="pieza" default="none">
-                  <div className="settle sello-obra">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={featured.image!.url} alt={featured.image!.alt} fetchPriority="high" />
-                  </div>
-                </ViewTransition>
-                <div className="rise mt-4 flex items-baseline justify-between gap-4 text-white" style={step(5)}>
-                  <p className="min-w-0">
-                    <span className="font-display text-[1.35rem] italic leading-tight">{featured.title}</span>
-                    <span className="block font-sans text-[0.92rem] text-white">{authorNames(catalog, featured)}{featured.year ? `, ${featured.year}` : ""}</span>
-                  </p>
-                  <span className="shrink-0 font-sans text-[0.92rem] text-white group-hover:underline">{lead ? "Leer el ensayo" : "Ver la ficha"} <ArrowUpRight size={14} className="inline" aria-hidden /></span>
-                </div>
-              </Link>
-            )}
-          </div>
-        </section>
+        <Portada
+          config={portada.imagen || (portada.obra && catalog.work(portada.obra)) ? portada : { ...portada, obra: featured?.id }}
+          catalog={catalog}
+          cifras={`${catalog.works.length.toLocaleString("es-CR")} obras · ${catalog.artists.length.toLocaleString("es-CR")} artistas · ${articles.length} ensayos`}
+        />
 
       <Container>
         {/* La colección en cifras: números que suben al aparecer. */}
@@ -98,7 +66,7 @@ export default async function HomePage() {
               <p className="mt-4 font-serif text-[1.06rem] leading-relaxed text-ink-2" data-reveal>{lead.summary}</p>
               <Link data-reveal href={`/revista/${lead.slug}`} className="btn btn-primary mt-6">Leer el ensayo</Link>
             </div>
-            <div className="hero-frame paspartu aspect-[4/3]" data-reveal>
+            <div className="hero-frame paspartu cubre aspect-[4/3]" data-reveal>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={featured.image!.url} alt="" loading="lazy" />
             </div>
@@ -136,7 +104,7 @@ export default async function HomePage() {
             </div>
             <div className="pista" data-pista>
               {selection.map((w, i) => (
-                <div key={w.id}><WorkCard work={w} catalog={catalog} priority={i < 2} /></div>
+                <WorkCard key={w.id} work={w} catalog={catalog} priority={i < 2} />
               ))}
             </div>
             <div className="mt-8 hidden h-[3px] bg-rule md:block" aria-hidden>
@@ -181,7 +149,7 @@ export default async function HomePage() {
                 return (
                   <Link key={r.id} href={`/recorridos/${r.id}`} className="group grid gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" data-reveal>
                     {cover?.image && (
-                      <div className="paspartu aspect-square">
+                      <div className="paspartu cubre aspect-square">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={cover.image.thumb ?? cover.image.url} alt={cover.image.alt} loading="lazy" />
                       </div>

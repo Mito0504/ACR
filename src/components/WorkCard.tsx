@@ -11,16 +11,18 @@ export function authorNames(catalog: Catalog, work: Work) {
 }
 
 /**
- * Ficha de una obra en una cuadrícula: paspartú con la miniatura (que se
- * convierte en la imagen principal al abrir la obra) y cartela.
+ * Ficha de una obra: la miniatura en su proporción real (que se convierte en
+ * la imagen principal al abrir la obra) y la cartela.
  */
 export function WorkCard({ work, catalog, showAuthor = true, priority = false }: { work: Work; catalog: Catalog; showAuthor?: boolean; priority?: boolean }) {
   const img = work.image;
+  // Proporción real de la imagen (4:5 si no se conoce): la tarjeta nunca deja huecos ni recorta.
+  const r = img?.width && img?.height ? img.width / img.height : 0.8;
   return (
-    <article className="work-card group" data-reveal>
+    <article className="work-card group" data-reveal style={{ "--r": r.toFixed(4) } as React.CSSProperties}>
       <Link href={workHref(work)} className="block">
         <ViewTransition name={pieceTransition(work.id)} share="pieza" default="none">
-          <div className="paspartu aspect-[4/5]" data-fx="entrada">
+          <div className="paspartu obra-marco" data-fx="entrada">
             {img ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -52,7 +54,7 @@ export function WorkGrid({ works, catalog, showAuthor = true, priorityCount = 0 
     return <p className="py-12 text-center font-display text-2xl text-muted">No hay obras que coincidan.</p>;
   }
   return (
-    <div className="work-grid grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="work-grid">
       {works.map((w, i) => (
         <WorkCard key={w.id} work={w} catalog={catalog} showAuthor={showAuthor} priority={i < priorityCount} />
       ))}
