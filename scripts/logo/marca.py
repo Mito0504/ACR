@@ -1,7 +1,6 @@
 """Logotipo «arte.cr» en el trazo de PINCEL: monolínea, extremos redondos, espiral en la «a»."""
 import math, sys
 sys.path.insert(0, __import__("os").path.dirname(__file__))
-from icono import icono
 
 S = 13.0            # grosor del trazo
 XH = 64.0           # altura de x (exterior)
@@ -82,6 +81,4 @@ def svg_marca(color="currentColor", rojo="#ED1C24"):
 if __name__ == "__main__":
     vb, body, ancho = svg_marca("#141820")
     open("marca.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{body}</svg>')
-    ivb, ibody = icono()
-    open("icono.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{ivb}">{ibody}</svg>')
     print("ancho", round(ancho, 1), vb)
