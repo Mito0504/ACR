@@ -28,20 +28,18 @@ def poly(pts):
 def icono(placa=True):
     tau = 2 * math.pi
     # Contorno exterior: vuelta exterior de la espiral (r de 13 a 30) y corte vertical hasta el inicio.
-    # La vuelta exterior crece un poco más que la espiral pura y se aplana contra el
-    # borde superior del marco: la concha queda apoyada en esa línea, como en el original.
-    TOPE = -31.5
-    outer = [(x * (1 + 0.19 * i / 240), y * (1 + 0.19 * i / 240)) for i, (x, y) in enumerate(spiral(13, 0, tau, 240))]
-    outer = [(x, max(y, TOPE)) for x, y in outer]
-    plano = max(x for x, y in outer if y <= TOPE + 1e-6)  # donde la concha deja el marco
+    # Espiral pura: su tope (r = 30, sobre el ojo) es la altura del borde superior del
+    # marco, de modo que esa línea sale del marco y se convierte en el contorno de la concha.
+    TOPE = -30.0
+    outer = spiral(13, 0, tau)
     concha = poly(outer) + f" L0 {-13:.2f} Z"
     linea_interior = poly(spiral(5.5, 0, tau))  # separa las vueltas
     partes = []
     vb = "-34 -34 73 69"
     if placa:
         partes.append(f'<rect x="-34" y="-34" width="73" height="69" fill="{PLACA}"/>')
-    # Marco abierto, como en el original: el borde superior recorre el tope de la concha y la esquina superior derecha queda libre.
-    partes.append(f'<path d="M{plano:.2f} -31.5 L-31.5 -31.5 L-31.5 32.5 L36.5 32.5 L36.5 -31.5" fill="none" stroke="{BLANCO}" stroke-width="2.2" stroke-linejoin="miter"/>')
+    # Marco abierto: el borde superior llega al tope de la concha y continúa como su contorno; la esquina superior derecha queda libre.
+    partes.append(f'<path d="M0 {TOPE} L-31.5 {TOPE} L-31.5 32.5 L36.5 32.5 L36.5 {TOPE - 1.3}" fill="none" stroke="{BLANCO}" stroke-width="2.6" stroke-linejoin="miter"/>')
     partes.append(f'<path d="{concha}" fill="{AZUL}" stroke="{BLANCO}" stroke-width="2.6" stroke-linejoin="round"/>')
     # Puntas de la estrella sobre la vuelta interior (lado derecho e inferior), mitad blanca y mitad roja.
     for deg in (-48, -8, 32, 72):
