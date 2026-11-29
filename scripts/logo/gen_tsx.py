@@ -5,7 +5,11 @@ trazos,(px,py),pr,ancho = construir()
 ivb, ibody = icono()
 # ícono sin placa para tsx: reproducimos con placa (la placa es parte del logo)
 ibody_jsx = ibody.replace("stroke-width","strokeWidth").replace("stroke-linejoin","strokeLinejoin").replace("stroke-linecap","strokeLinecap")
-vb = f"-2 {ASC - S/2 - 2:.1f} {ancho + 4:.1f} {-(ASC - S/2) + 4:.1f}"
+from marca import CY
+# Caja simétrica respecto al centro de la altura de x: así el ícono, centrado
+# en la caja, queda alineado con el centro óptico de las minúsculas.
+_arriba = ASC - S / 2 - 2
+vb = f"-2 {_arriba:.1f} {ancho + 4:.1f} {2 * (CY - _arriba):.1f}"
 paths = "\n".join(f'          <path d="{d}" />' for d in trazos)
 tsx = f'''/**
  * Logotipo de arte.cr en la familia gráfica de PINCEL: el ícono de la concha
@@ -56,8 +60,8 @@ export function Logotipo({{
     <span className={{`logotipo inline-flex items-center ${{g ? "gap-4" : "gap-2.5"}} ${{className}}`}}>
       <Icono className={{g ? "h-[76px] w-auto shrink-0" : "h-[40px] w-auto shrink-0 sm:h-[46px]"}} />
       <span className="flex flex-col items-start">
-        <Marca punto={{punto}} className={{g ? "h-[46px] w-auto" : "h-[26px] w-auto sm:h-[28px]"}} />
-        <span className={{`${{sub}} whitespace-nowrap font-sans font-bold uppercase ${{g ? "mt-2 text-[0.72rem] tracking-[0.2em]" : "mt-1 text-[0.6rem] tracking-[0.16em]"}}`}}>
+        <Marca punto={{punto}} className={{g ? "h-[60px] w-auto" : "h-[34px] w-auto sm:h-[36px]"}} />
+        <span className={{`${{sub}} whitespace-nowrap font-sans font-bold uppercase ${{g ? "-mt-1.5 text-[0.72rem] tracking-[0.2em]" : "-mt-1 text-[0.6rem] tracking-[0.16em]"}}`}}>
           Pinacoteca Costarricense Electrónica
         </span>
       </span>
