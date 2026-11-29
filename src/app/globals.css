@@ -117,9 +117,6 @@ html {
   }
 }
 body {
-  /* Piazzolla (con «locl» en español) y Alegreya Sans (con «liga») unen los
-     números romanos con una barra (XIX): se desactivan esas dos sustituciones. */
-  font-feature-settings: "locl" 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -245,9 +242,6 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 .link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .link:hover { text-decoration-thickness: 2px; }
 
-/* Sans sin la ligadura de números romanos (ver «body»). */
-:is(.font-sans, .btn, .chip, .kicker, .cartela, .label, .field, input, textarea, select, button, .portada-pie, .portada-lateral, .portada[data-estilo="sans"] .portada-titulo) { font-feature-settings: "locl" 0, "liga" 0; }
-
 /* ------------------------------------------------------------------ */
 /* Paspartú y cartela: la gramática visual de la pinacoteca             */
 /* ------------------------------------------------------------------ */
@@ -273,7 +267,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 }
 a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025); }
 
-/* Imágenes editoriales (ensayos, recorridos): llenan su marco. */
+/* Imágenes editoriales (ensayos, recorridos): llenan su marco. Las obras nunca se recortan. */
 .cubre img { width: 100%; height: 100%; object-fit: cover; }
 /* Obra sin imagen: un plano neutro con el aviso, del mismo tamaño que una obra. */
 .paspartu:not(:has(img)) { align-items: center; background: var(--paper-2); }
@@ -539,8 +533,11 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
   [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
   /* Portada: al bajar, la imagen se queda atrás y el texto se va. */
-  .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
-  .portada[data-fx="salida"] .portada-texto { transform: translate3d(0, calc(var(--p, 0) * -50px), 0); opacity: calc(1 - var(--p, 0) * 1.2); }
+  /* Solo en pantallas anchas: en móvil la imagen va encima del texto y moverla lo taparía. */
+  @media (min-width: 768px) {
+    .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
+    .portada[data-fx="salida"] .portada-texto { transform: translate3d(0, calc(var(--p, 0) * -50px), 0); opacity: calc(1 - var(--p, 0) * 1.2); }
+  }
   /* Sala: al bajar hacia la ficha, la obra se aleja. */
   [data-fx="salida"] .muro { transform: translate3d(0, calc(var(--p, 0) * 120px), 0) scale(calc(1 - var(--p, 0) * .1)); opacity: calc(1 - var(--p, 0) * .7); }
   /* Tarjetas: se elevan al pasar el cursor. */
@@ -587,8 +584,10 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* En el carril todas las obras tienen la misma altura y su ancho natural; solo
    las muy apaisadas se recortan un poco para no pasar del ancho de la pantalla. */
 .pista > * { flex: 0 0 auto; width: min(calc(var(--r, .8) * var(--alto)), 86vw, 46rem); }
-.pista .obra-marco { aspect-ratio: auto; height: var(--alto); }
-.pista .obra-marco img { width: 100%; height: 100%; object-fit: cover; }
+/* Nunca se recorta: si una obra muy apaisada no cabe a esa altura, se achica
+   entera; todas se alinean arriba y la cartela va justo debajo de la imagen. */
+.pista { align-items: flex-start; }
+.pista .obra-marco { aspect-ratio: var(--r, .8); height: auto; }
 @media (max-width: 767px) {
   .carril-fijo { position: static; height: auto; }
   .pista { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
