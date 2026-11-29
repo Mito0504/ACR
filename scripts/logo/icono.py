@@ -42,10 +42,10 @@ def icono(placa=True):
     partes.append(f'<path d="M0 {TOPE} L-31.5 {TOPE} L-31.5 32.5 L36.5 32.5 L36.5 {TOPE - 1.3}" fill="none" stroke="{BLANCO}" stroke-width="2.6" stroke-linejoin="miter"/>')
     partes.append(f'<path d="{concha}" fill="{AZUL}" stroke="{BLANCO}" stroke-width="2.6" stroke-linejoin="round"/>')
     # Puntas de la estrella sobre la vuelta interior (lado derecho e inferior), mitad blanca y mitad roja.
-    for deg in (-48, -8, 32, 72):
+    for deg in (-50, -5, 40, 85):
         a = math.radians(deg)
-        half = math.radians(17)
-        rb, rt = 10.8, 20.5
+        half = math.radians(21)
+        rb, rt = 11.0, 18.4
         b1 = (rb * math.cos(a - half), rb * math.sin(a - half))
         b2 = (rb * math.cos(a + half), rb * math.sin(a + half))
         mid = (rb * math.cos(a), rb * math.sin(a))
