@@ -25,7 +25,7 @@ export function Portada({ config, catalog, cifras }: { config: PortadaConfig; ca
   return (
     <section className="portada" data-tono={config.tono} data-estilo={config.estilo} data-fx="salida" aria-label="Portada">
       {src && (
-        <div className="portada-imagen settle">
+        <div className="portada-imagen">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} fetchPriority="high" style={{ objectPosition: `${config.enfoque.x}% ${config.enfoque.y}%` }} />
         </div>

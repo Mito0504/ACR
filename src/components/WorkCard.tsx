@@ -11,15 +11,13 @@ export function authorNames(catalog: Catalog, work: Work) {
 }
 
 /**
- * Ficha de una obra: la miniatura en su proporción real (que se convierte en
- * la imagen principal al abrir la obra) y la cartela.
+ * Ficha de una obra: la miniatura centrada y entera en el marco cuadrado
+ * estándar (se convierte en la imagen principal al abrir la obra) y la cartela.
  */
 export function WorkCard({ work, catalog, showAuthor = true, priority = false }: { work: Work; catalog: Catalog; showAuthor?: boolean; priority?: boolean }) {
   const img = work.image;
-  // Proporción real de la imagen (4:5 si no se conoce): la tarjeta nunca deja huecos ni recorta.
-  const r = img?.width && img?.height ? img.width / img.height : 0.8;
   return (
-    <article className="work-card group" data-reveal style={{ "--r": r.toFixed(4) } as React.CSSProperties}>
+    <article className="work-card group" data-reveal>
       <Link href={workHref(work)} className="block">
         <ViewTransition name={pieceTransition(work.id)} share="pieza" default="none">
           <div className="paspartu obra-marco" data-fx="entrada">

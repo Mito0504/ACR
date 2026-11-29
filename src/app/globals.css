@@ -248,9 +248,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 /* ------------------------------------------------------------------ */
 /* Paspartú y cartela: la gramática visual de la pinacoteca             */
 /* ------------------------------------------------------------------ */
-/* La obra sola sobre el papel, sin marco ni sombra: apoyada en la línea de
-   base de su caja para que las cartelas queden alineadas. Un filo de 1px
-   delimita las obras claras. */
+/* La obra sola sobre el papel: sin marco, sin filo y sin sombra. */
 .paspartu {
   position: relative;
   display: flex;
@@ -263,8 +261,6 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    outline: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-    outline-offset: -1px;
     transition: transform .7s var(--ease-emerge);
   }
 }
@@ -272,24 +268,17 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 
 /* Imágenes editoriales (ensayos, recorridos): llenan su marco. Las obras nunca se recortan. */
 .cubre img { width: 100%; height: 100%; object-fit: cover; }
-/* Obra sin imagen: un plano neutro con el aviso, del mismo tamaño que una obra. */
-.paspartu:not(:has(img)) { align-items: center; background: var(--paper-2); }
-/* Obras en su proporción real. */
-.obra-marco { aspect-ratio: var(--r, .8); }
-.obra-marco img { width: 100%; height: 100%; }
-/* Filas justificadas: cada fila tiene una sola altura y cada obra el ancho que
-   le da su proporción, sin huecos ni recortes (como en los grandes museos en línea). */
-.work-grid { --fila: 9.5rem; display: flex; flex-wrap: wrap; gap: 2.25rem .9rem; }
-.work-grid > * { flex: calc(var(--r, .8) * 100) 1 calc(var(--r, .8) * var(--fila)); min-width: 0; max-width: calc(var(--r, .8) * var(--fila) * 1.9); }
-.work-grid::after { content: ""; flex: 9999 1 0; }
-@media (min-width: 640px) { .work-grid { --fila: 13rem; gap: 2.75rem 1.25rem; } }
-/* En móvil, dos columnas tipo mampostería: la misma idea (proporción real, sin huecos) en poco ancho. */
-@media (max-width: 639px) {
-  .work-grid { display: block; columns: 2; column-gap: .9rem; }
-  .work-grid > * { break-inside: avoid; margin-bottom: 1.9rem; max-width: none; }
-  .work-grid::after { display: none; }
-}
-@media (min-width: 1024px) { .work-grid { --fila: 15rem; } }
+/* Obra sin imagen: solo el aviso, centrado en el mismo espacio que una obra, sin recuadro. */
+.paspartu:not(:has(img)) { align-items: center; }
+/* Marco estándar de obra: cuadrado e invisible; la obra va centrada dentro,
+   entera (sin recortes), así todas las fichas tienen el mismo tamaño y las
+   cartelas quedan alineadas. */
+.obra-marco { aspect-ratio: 1 / 1; align-items: center; }
+.obra-marco img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; }
+@media (min-width: 640px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.5rem; } }
+@media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .work-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* Cartela de museo: datos de la obra en sans pequeña, alineados. */
 .cartela {
@@ -317,21 +306,36 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .az-bar a[aria-disabled="true"] { color: var(--rule); pointer-events: none; }
 .az-bar a:not([aria-disabled="true"]):hover { background: var(--azul); color: #fff; }
 
-/* Franja de décadas: se desplaza en horizontal, con imán en cada década. */
-.decadas {
-  display: flex;
-  gap: 2px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  padding: 0 12px .5rem;
-  margin-inline: -12px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
-}
-.decadas > a { scroll-snap-align: start; flex: 0 0 auto; }
-.decada-bar { transform-origin: 50% 100%; }
+/* Galería deslizable (components/Desliz): imán, flechas y barra de avance. */
+.desliz-pista { display: flex; gap: clamp(.9rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 0; }
+.desliz-pista::-webkit-scrollbar { display: none; }
+.desliz-pista > * { scroll-snap-align: start; flex: 0 0 auto; }
+.desliz-pista:focus-visible { outline-offset: 6px; }
+.desliz-controles { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; }
+.desliz-barra { position: relative; flex: 1; height: 2px; background: var(--rule); overflow: hidden; }
+.desliz-barra > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: transform .35s var(--ease-emerge); }
+.desliz-boton { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); border-radius: var(--radio); color: var(--ink); background: var(--paper); transition: border-color .2s, opacity .2s, background .2s; }
+.desliz-boton:hover:not(:disabled) { border-color: var(--ink); }
+.desliz-boton:disabled { opacity: .35; cursor: default; }
+
+/* Línea de tiempo por décadas */
+.linea .desliz-pista { position: relative; padding-top: 1.4rem; }
+.linea-item { position: relative; display: grid; gap: .35rem; width: clamp(9.5rem, 15vw, 12rem); color: var(--ink); text-decoration: none; }
+/* Eje: cada tarjeta dibuja su tramo, así la línea recorre toda la galería. */
+.linea-item::before { content: ""; position: absolute; top: -.95rem; left: 0; right: calc(-1 * clamp(.9rem, 2vw, 1.5rem)); height: 1px; background: var(--rule-strong); opacity: .35; }
+.linea-item:last-child::before { right: 0; }
+.linea-punto { position: absolute; top: calc(-.95rem - 4px); left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); transition: background .25s, border-color .25s, transform .4s var(--ease-emerge); }
+.linea-item:hover .linea-punto, .linea-item[aria-current="true"] .linea-punto { background: var(--rojo); border-color: var(--rojo); transform: scale(1.25); }
+.linea-marco { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; overflow: hidden; }
+.linea-marco img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .8s var(--ease-emerge); }
+.linea-item:hover .linea-marco img { transform: scale(1.04); }
+.linea-vacio { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-display); font-size: 1.6rem; color: var(--muted); }
+.linea-anio { margin-top: .5rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.01em; font-variation-settings: "SOFT" 100, "WONK" 0; }
+.linea-anio small { font-size: .5em; margin-left: .05em; color: var(--muted); }
+.linea-item:hover .linea-anio, .linea-item[aria-current="true"] .linea-anio { color: var(--rojo-ink); }
+.linea-cuenta { font-family: var(--font-sans); font-size: .9rem; color: var(--ink-2); }
+.linea-densidad { display: block; height: 3px; background: var(--rule); }
+.linea-densidad > span { display: block; height: 100%; background: var(--azul); transform-origin: 0 50%; }
 
 /* ------------------------------------------------------------------ */
 /* Cuerpo de los artículos (misma tipografía larga que historia.cr)     */
@@ -475,11 +479,10 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   .rise { animation: fade-rise .9s var(--ease-emerge) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
   .settle img { animation: settle 1.8s var(--ease-emerge) both; }
   .barra-intro { animation: draw-x 1.4s var(--ease-emerge) .25s both; }
-  .decada-bar { animation: grow-y .9s var(--ease-emerge) both; animation-delay: calc(.35s + var(--i, 0) * 40ms); }
-  .motion-nav :is(.emerge > span, .rise, .settle img, .barra-intro, .decada-bar) { animation: none; }
+  .motion-nav :is(.emerge > span, .rise, .settle img, .barra-intro) { animation: none; }
 
   /* 2a. Apariciones al desplazarse */
-  .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed) {
+  .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed):not(.is-shown) {
     opacity: 0;
     transform: translate3d(0, 2.6rem, 0);
   }
@@ -490,8 +493,9 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
     animation: fade-rise var(--duration-reveal) var(--ease-emerge) both;
     animation-delay: calc(var(--reveal-order, 0) * 90ms);
   }
+  .motion .is-shown { opacity: 1; transform: none; filter: none; }
   .motion [data-reveal="year"].is-revealed { animation: year-in 1.4s var(--ease-emerge) both; }
-  .motion:not(.motion-late) [data-reveal="draw"]:not(.is-revealed) { opacity: 1; transform: scaleX(0); }
+  .motion:not(.motion-late) [data-reveal="draw"]:not(.is-revealed):not(.is-shown) { opacity: 1; transform: scaleX(0); }
   .motion [data-reveal="draw"].is-revealed { animation: draw-x 1.6s var(--ease-emerge) both; }
 
   /* 2b. Efectos ligados al desplazamiento */
@@ -523,6 +527,15 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
     }
   }
 }
+/* Galerías horizontales: la obra del centro gana foco y las de los bordes se retiran. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (max-width: 767px) {
+      :is(.linea-marco, .pista .work-card .paspartu) { animation: foco linear both; animation-timeline: view(inline); animation-range: cover 0% cover 100%; }
+    }
+  }
+}
+@keyframes foco { 0% { opacity: .45; transform: scale(.94); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: .45; transform: scale(.94); } }
 @keyframes masthead-lift { to { box-shadow: 0 10px 30px -18px rgb(31 26 21 / .4); } }
 @keyframes hero-drift { to { transform: translate3d(0, 5%, 0) scale(1.12); } }
 @keyframes ink-fill { to { background-position: 0 0; } }
@@ -536,6 +549,12 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
   [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
   /* Portada: al bajar, la imagen se queda atrás y el texto se va. */
+  /* Portada: la imagen entra acercándose y, al bajar, se aleja despacio dentro de su marco. */
+  .motion:not(.motion-nav) .portada-imagen { animation: settle 2.2s var(--ease-emerge) backwards; }
+  .portada[data-fx="salida"] .portada-imagen img { transform: scale(calc(1 + var(--p, 0) * .12)); transform-origin: 60% 40%; }
+  /* Imagen destacada: se abre desde un marco centrado hasta ocupar todo su ancho. */
+  .expande[data-fx="entrada"] { clip-path: inset(calc((1 - var(--p, 1)) * 9%) calc((1 - var(--p, 1)) * 14%) round var(--radio)); }
+  .expande[data-fx="entrada"] img { transform: scale(calc(1.16 - var(--p, 1) * .16)); }
   /* Solo en pantallas anchas: en móvil la imagen va encima del texto y moverla lo taparía. */
   @media (min-width: 768px) {
     .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
@@ -583,19 +602,15 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* Carril: la pista avanza en horizontal mientras se baja (escritorio); en móvil se desliza con el dedo. */
 .carril-fijo { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
 .pista { display: flex; gap: clamp(1rem, 2.5vw, 2rem); will-change: transform; }
-.pista { --alto: clamp(15rem, 46vh, 26rem); }
-/* En el carril todas las obras tienen la misma altura y su ancho natural; solo
-   las muy apaisadas se recortan un poco para no pasar del ancho de la pantalla. */
-.pista > * { flex: 0 0 auto; width: min(calc(var(--r, .8) * var(--alto)), 86vw, 46rem); }
-/* Nunca se recorta: si una obra muy apaisada no cabe a esa altura, se achica
-   entera; todas se alinean arriba y la cartela va justo debajo de la imagen. */
-.pista { align-items: flex-start; }
-.pista .obra-marco { aspect-ratio: var(--r, .8); height: auto; }
+.pista { --ancho: clamp(15rem, 26vw, 22rem); }
+/* En el carril todas las obras usan el mismo marco cuadrado, centradas y enteras. */
+.pista > * { flex: 0 0 var(--ancho); width: var(--ancho); }
 @media (max-width: 767px) {
   .carril-fijo { position: static; height: auto; }
   .pista { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .pista::-webkit-scrollbar { display: none; }
-  .pista > * { scroll-snap-align: start; }
+  .pista { --ancho: 74vw; }
+  .pista > * { scroll-snap-align: center; }
 }
 
 /* 3. Transiciones entre páginas */

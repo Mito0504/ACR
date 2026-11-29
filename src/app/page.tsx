@@ -49,7 +49,7 @@ export default async function HomePage() {
 
         <section id="decadas" className="scroll-mt-24 pt-12">
           <h2 className="section-head" data-reveal>Recorrer por década</h2>
-          <div className="mt-6"><Decadas decades={catalog.decades} /></div>
+          <div className="mt-6"><Decadas decades={catalog.decades} works={catalog.works} /></div>
         </section>
 
         {/* Ensayo destacado */}
@@ -66,7 +66,7 @@ export default async function HomePage() {
               <p className="mt-4 font-serif text-[1.06rem] leading-relaxed text-ink-2" data-reveal>{lead.summary}</p>
               <Link data-reveal href={`/revista/${lead.slug}`} className="btn btn-primary mt-6">Leer el ensayo</Link>
             </div>
-            <div className="hero-frame paspartu cubre aspect-[4/3]" data-reveal>
+            <div className="hero-frame paspartu cubre expande aspect-[4/3]" data-fx="entrada">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={featured.image!.url} alt="" loading="lazy" />
             </div>
