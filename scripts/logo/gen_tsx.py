@@ -62,13 +62,7 @@ export function Logotipo({{
   const sub = subtitulo === "nunca" ? "hidden" : subtitulo === "sm" ? "hidden sm:block" : "block";
   return (
     <span className={{`logotipo inline-flex items-center ${{g ? "gap-4" : "gap-2.5"}} ${{className}}`}}>
-      {{g ? (
-        <span className="shrink-0 rounded-[10px] bg-white p-2.5 text-[#12100A]">
-          <Icono className="h-[64px] w-auto" />
-        </span>
-      ) : (
-        <Icono className="h-[40px] w-auto shrink-0 sm:h-[46px]" />
-      )}}
+      <Icono className={{g ? "h-[76px] w-auto shrink-0" : "h-[40px] w-auto shrink-0 sm:h-[46px]"}} />
       <span className="flex flex-col items-start">
         <Marca punto={{punto}} className={{g ? "h-[60px] w-auto" : "h-[34px] w-auto sm:h-[36px]"}} />
         <span className={{`${{sub}} whitespace-nowrap font-sans font-bold uppercase ${{g ? "-mt-1.5 text-[0.72rem] tracking-[0.2em]" : "-mt-1 text-[0.6rem] tracking-[0.16em]"}}`}}>

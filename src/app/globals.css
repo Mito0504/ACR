@@ -7,6 +7,8 @@
 /* ------------------------------------------------------------------ */
 :root {
   --cabecera: 4rem;
+  /* Azul noche de la barra de PINCEL: fondo del pie, donde el ícono conserva su azul. */
+  --noche: #0e334c;
   /*
    * Paleta de PINCEL (logo de la Pinacoteca Costarricense Electrónica):
    *   Azul PINCEL  #2D71C1  bloques: sello, pie, acciones (blanco encima 4,95:1)
@@ -82,6 +84,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-azul: var(--azul);
+  --color-noche: var(--noche);
   --color-azul-ink: var(--azul-ink);
   --color-azul-soft: var(--azul-soft);
   --color-rojo: var(--rojo);
