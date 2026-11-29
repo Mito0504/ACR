@@ -26,7 +26,7 @@ scripts/gcp/deploy-cloudrun.sh --project <proyecto> --region us-central1 --site-
 El script es idempotente y hace lo siguiente:
 
 - activa las APIs;
-- crea el bucket `<proyecto>-arte-cr`, privado y con versiones;
+- crea el bucket `<proyecto>-contenido`, privado y con versiones;
 - crea la cuenta de servicio y le da permiso sobre el bucket;
 - crea los secretos que falten, con una contraseña aleatoria;
 - despliega el servicio;
