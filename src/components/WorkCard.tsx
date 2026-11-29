@@ -39,7 +39,7 @@ export function WorkCard({ work, catalog, showAuthor = true, priority = false }:
             )}
           </div>
         </ViewTransition>
-        <h3 className="mt-3 font-display text-[1.16rem] font-semibold italic leading-snug text-ink group-hover:text-rojo-ink">{work.title}</h3>
+        <h3 className="mt-3 font-display text-[1.16rem] font-medium italic leading-snug text-ink group-hover:text-rojo-ink">{work.title}</h3>
         <p className="cartela mt-1 flex flex-wrap gap-x-2">
           {showAuthor && <span className="text-ink-2">{authorNames(catalog, work)}</span>}
           <span className="tnum text-rojo-ink">{work.year ?? "Sin fecha"}</span>

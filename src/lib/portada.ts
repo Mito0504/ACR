@@ -26,7 +26,7 @@ export interface Portada {
   boton?: { texto: string; enlace: string };
   /** «claro»: texto oscuro y velo del color del papel; «oscuro»: texto blanco sobre velo negro. */
   tono: "claro" | "oscuro";
-  /** «serif»: Piazzolla; «sans»: Alegreya Sans en versales espaciadas. */
+  /** «serif»: Fraunces; «sans»: Figtree en versales espaciadas. */
   estilo: "serif" | "sans";
   /** Punto de la imagen que se mantiene a la vista al recortar, en porcentajes. */
   enfoque: { x: number; y: number };

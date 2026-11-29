@@ -10,23 +10,22 @@ import { themeScript } from "@/components/ThemeToggle";
 import { motionScript } from "@/lib/motion";
 import { SITE } from "@/lib/site";
 
-// Piazzolla (titulares, títulos de obras y lectura larga) y Alegreya Sans
-// (interfaz), ambas de Huerta Tipográfica. Fuentes locales con licencia OFL.
-const piazzolla = localFont({
-  variable: "--font-piazzolla",
+// Fraunces (titulares, títulos de obras y lectura larga) con su eje «SOFT»,
+// de remates redondeados como el trazo del logo, y Figtree (interfaz),
+// geométrica como la «a» del logotipo. Fuentes locales con licencia OFL.
+const fraunces = localFont({
+  variable: "--font-fraunces",
   src: [
-    { path: "../../public/fonts/piazzolla.woff2", style: "normal", weight: "100 900" },
-    { path: "../../public/fonts/piazzolla-italic.woff2", style: "italic", weight: "100 900" },
+    { path: "../../public/fonts/fraunces.woff2", style: "normal", weight: "100 900" },
+    { path: "../../public/fonts/fraunces-italic.woff2", style: "italic", weight: "100 900" },
   ],
   display: "swap",
 });
-const alegreyaSans = localFont({
-  variable: "--font-alegreya-sans",
+const figtree = localFont({
+  variable: "--font-figtree",
   src: [
-    { path: "../../public/fonts/alegreya-sans-400.woff2", weight: "400", style: "normal" },
-    { path: "../../public/fonts/alegreya-sans-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "../../public/fonts/alegreya-sans-500.woff2", weight: "500", style: "normal" },
-    { path: "../../public/fonts/alegreya-sans-700.woff2", weight: "700", style: "normal" },
+    { path: "../../public/fonts/figtree.woff2", style: "normal", weight: "300 900" },
+    { path: "../../public/fonts/figtree-italic.woff2", style: "italic", weight: "300 900" },
   ],
   display: "swap",
 });
@@ -48,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // Desplazamiento suave solo para anclas: al cambiar de página se salta arriba de inmediato.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${piazzolla.variable} ${alegreyaSans.variable} h-full`}
+      className={`${fraunces.variable} ${figtree.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

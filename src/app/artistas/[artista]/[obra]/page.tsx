@@ -77,7 +77,7 @@ export default async function ObraPage({ params }: Props) {
           </div>
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-x-10 gap-y-4 px-4 pb-10 md:px-6">
             <div className="min-w-0">
-              <h1 className="rise font-display text-[2.3rem] font-semibold italic leading-[1.04] md:text-[3.3rem]" style={step(1)}>{work.title}</h1>
+              <h1 className="rise font-display text-[2.3rem] font-medium italic leading-[1.04] md:text-[3.3rem]" style={step(1)}>{work.title}</h1>
               <p className="rise mt-2 font-sans text-[1.1rem] text-white/85" style={step(2)}>
                 {authors.map((a, i) => (
                   <span key={a.id}>{i > 0 && " y "}<Link href={artistHref(a.id)} className="underline-offset-4 hover:underline">{a.name}</Link></span>

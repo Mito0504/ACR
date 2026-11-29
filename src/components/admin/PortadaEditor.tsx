@@ -87,8 +87,8 @@ export function PortadaEditor({ inicial, obras, imagenActual }: { inicial: Porta
             <label>
               <span className="label">Estilo del título</span>
               <select name="estilo" defaultValue={inicial.estilo} className="field">
-                <option value="serif">Serif (Piazzolla)</option>
-                <option value="sans">Sans en mayúsculas</option>
+                <option value="serif">Serif (Fraunces)</option>
+                <option value="sans">Sans en mayúsculas (Figtree)</option>
               </select>
             </label>
           </div>
