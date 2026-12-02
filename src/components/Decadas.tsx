@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { decadeHref } from "@/lib/catalog";
 import type { Work } from "@/lib/types";
 import { Desliz } from "./Desliz";
 
@@ -24,7 +25,7 @@ export function Decadas({ decades, active, works = [] }: { decades: { decade: nu
           return (
             <Link
               key={d.decade}
-              href={`/obras-por-anio?desde=${d.decade}&hasta=${d.decade + 9}&orden=anio-asc`}
+              href={decadeHref(d.decade)}
               aria-current={active === d.decade ? "true" : undefined}
               className="linea-item group"
             >

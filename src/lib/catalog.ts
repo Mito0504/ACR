@@ -165,6 +165,7 @@ export const artistHref = (id: string) => `/artistas/${id}`;
 export const techniqueHref = (path: string) => `/tecnicas/${path}`;
 export const themeHref = (slug: string) => `/tematicas/${slug}`;
 export const keywordHref = (name: string) => `/palabras-clave/${slugify(name)}`;
+export const decadeHref = (decade: number) => `/obras-por-anio?desde=${decade}&hasta=${decade + 9}&orden=anio-asc`;
 
 export function lifeSpan(a: Artist) {
   if (!a.born && !a.died) return "";

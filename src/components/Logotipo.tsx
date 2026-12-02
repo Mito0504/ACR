@@ -58,7 +58,7 @@ export function Logotipo({
       <Icono className={g ? "h-[76px] w-auto shrink-0" : "h-[40px] w-auto shrink-0 sm:h-[46px]"} />
       <span className="flex flex-col items-start">
         <Marca punto={punto} className={g ? "h-[60px] w-auto" : "h-[34px] w-auto sm:h-[36px]"} />
-        <span className={`${sub} whitespace-nowrap font-sans font-bold uppercase ${g ? "-mt-1.5 text-[0.72rem] tracking-[0.2em]" : "-mt-1 text-[0.6rem] tracking-[0.16em]"}`}>
+        <span className={`${sub} font-sans font-bold uppercase ${g ? "-mt-1.5 text-[0.72rem] tracking-[0.2em] sm:whitespace-nowrap" : "-mt-1 whitespace-nowrap text-[0.6rem] tracking-[0.16em]"}`}>
           Pinacoteca Costarricense Electrónica
         </span>
       </span>
