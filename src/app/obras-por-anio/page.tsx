@@ -22,7 +22,7 @@ export default async function ObrasPorAnio({ searchParams }: SP) {
         <PageHeader kicker="Cronología" title="Obras por año" aside={range && <p className="tnum">{range[0]}–{range[1]}<br />{dated.length.toLocaleString("es-CR")} obras fechadas</p>}>
           Recorra la colección en el tiempo. Elija una década o escriba un periodo; las obras sin fecha («Sfch») se consultan por título o por artista.
         </PageHeader>
-        <div className="mt-8"><Decadas decades={catalog.decades} active={active} /></div>
+        <div className="mt-8"><Decadas decades={catalog.decades} active={active} works={catalog.works} /></div>
         <SearchForm action="/obras-por-anio" fields={["anios", "orden"]} values={{ desde: query.desde, hasta: query.hasta, orden }} catalog={catalog} />
         <Results works={works} catalog={catalog} base="/obras-por-anio" params={sp} />
       </Container>

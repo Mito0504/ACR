@@ -43,7 +43,7 @@ export function Toc({ entries, variant, enumerate = true }: { entries: TocEntry[
               onClick={() => setOpen(false)}
               data-active={active === e.id}
               aria-current={active === e.id ? "location" : undefined}
-              className="group flex gap-2 border-l-2 border-transparent py-1 pl-3 text-ink-2 transition-colors hover:text-ink data-[active=true]:border-siena data-[active=true]:text-ink"
+              className="group flex gap-2 border-l-2 border-transparent py-1 pl-3 text-ink-2 transition-colors hover:text-ink data-[active=true]:border-rojo data-[active=true]:text-ink"
             >
               {enumerate && e.depth === 2 && <span className="tabular-nums text-muted">{e.n}</span>}
               <span>{e.text}</span>

@@ -10,6 +10,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const links = [
     { href: SITE.panel, label: "Artículos" },
     { href: `${SITE.panel}/crear`, label: "Escribir" },
+    { href: `${SITE.panel}/portada`, label: "Portada" },
     { href: `${SITE.panel}/catalogo`, label: "Catálogo" },
     { href: `${SITE.panel}/mensajes`, label: "Mensajes" },
   ];

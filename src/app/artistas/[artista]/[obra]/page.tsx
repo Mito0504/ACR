@@ -11,7 +11,7 @@ import { Visor } from "@/components/Visor";
 import { WorkGrid } from "@/components/WorkCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Sources } from "@/components/Sources";
-import { Paleta } from "@/components/Paleta";
+import { SalaColor } from "@/components/SalaColor";
 
 export const revalidate = 60;
 
@@ -51,66 +51,54 @@ export default async function ObraPage({ params }: Props) {
 
   return (
     <ViewTransition enter="pagina" exit="pagina" default="none">
-      <Container className="pt-8 md:pt-12">
-        <nav aria-label="Ruta" className="rise font-sans text-[0.78rem] text-muted" style={step(0)}>
-          <Link href="/artistas" className="hover:text-ink">Artistas</Link>
-          <span className="mx-1.5">/</span>
-          <Link href={artistHref(artista)} className="hover:text-ink">{catalog.artist(artista)?.name}</Link>
-        </nav>
-
-        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-          {/* Imagen */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
+      <div>
+        {/* Sala: la obra sola, grande, sobre un muro que toma su matiz. */}
+        <SalaColor src={work.image?.thumb ?? work.image?.url}>
+          <div className="mx-auto max-w-[1280px] px-4 pt-5 md:px-6">
+            <nav aria-label="Ruta" className="rise font-sans text-[0.9rem] text-white/70" style={step(0)}>
+              <Link href="/artistas" className="hover:text-white">Artistas</Link>
+              <span className="mx-1.5">/</span>
+              <Link href={artistHref(artista)} className="hover:text-white">{catalog.artist(artista)?.name}</Link>
+            </nav>
+          </div>
+          <div className="hero-frame muro">
             <ViewTransition name={pieceTransition(work.id)} share="pieza" default="none">
               {work.image ? (
                 <Visor image={work.image} title={work.title}>
-                  <div className="hero-frame paspartu settle max-h-[78vh] min-h-[18rem]">
+                  <span className="settle block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={work.image.url} alt={work.image.alt} fetchPriority="high" className="max-h-[72vh]" />
-                  </div>
+                    <img src={work.image.url} alt={work.image.alt} fetchPriority="high" />
+                  </span>
                 </Visor>
               ) : (
-                <div className="paspartu aspect-[4/3]">
-                  <span className="flex flex-col items-center gap-2 font-sans text-sm text-muted"><ImageOff size={26} aria-hidden /> Imagen no disponible</span>
-                </div>
+                <span className="flex flex-col items-center gap-2 font-sans text-white/70"><ImageOff size={28} aria-hidden /> Imagen no disponible</span>
               )}
             </ViewTransition>
+          </div>
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-x-10 gap-y-4 px-4 pb-10 md:px-6">
+            <div className="min-w-0">
+              <h1 className="rise font-display text-[2.3rem] font-medium italic leading-[1.04] md:text-[3.3rem]" style={step(1)}>{work.title}</h1>
+              <p className="rise mt-2 font-sans text-[1.1rem] text-white/85" style={step(2)}>
+                {authors.map((a, i) => (
+                  <span key={a.id}>{i > 0 && " y "}<Link href={artistHref(a.id)} className="underline-offset-4 hover:underline">{a.name}</Link></span>
+                ))}
+                {work.year && work.year !== "Sfch" ? `, ${work.year}` : ""}
+              </p>
+            </div>
             {work.image && (
-              <p className="mt-3 font-sans text-[0.72rem] leading-relaxed text-muted">
+              <p className="rise max-w-md font-sans text-[0.8rem] leading-relaxed text-white/60" style={step(3)}>
                 {work.image.credit}
-                {work.image.license && (
-                  <>
-                    {" · "}
-                    {work.image.licenseUrl ? <a href={work.image.licenseUrl} className="underline underline-offset-2" rel="license noopener" target="_blank">{work.image.license}</a> : work.image.license}
-                  </>
-                )}
-                {work.image.source && (
-                  <>
-                    {" · "}
-                    <a href={work.image.source} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Origen</a>
-                  </>
-                )}
+                {work.image.license && (<>{" · "}{work.image.licenseUrl ? <a href={work.image.licenseUrl} className="underline underline-offset-2" rel="license noopener" target="_blank">{work.image.license}</a> : work.image.license}</>)}
+                {work.image.source && (<>{" · "}<a href={work.image.source} className="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Origen</a></>)}
               </p>
             )}
           </div>
+        </SalaColor>
 
-          {/* Cartela y ficha */}
+      <Container className="pt-12">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div>
-            <p data-reveal="year" className={`font-display leading-none text-siena ${work.yearNum && String(work.yearNum) === work.year ? "text-[4.5rem] md:text-[6rem]" : "text-[2.6rem] md:text-[3.4rem]"}`} aria-hidden>
-              {work.year && work.year !== "Sfch" ? work.year : "Sin fecha"}
-            </p>
-            <h1 className="rise mt-3 font-display text-[2.4rem] italic leading-[1.04] text-ink md:text-[3.2rem]" style={step(1)}>{work.title}</h1>
-            <p className="rise mt-2 font-serif text-[1.15rem] text-ink-2" style={step(2)}>
-              {authors.map((a, i) => (
-                <span key={a.id}>
-                  {i > 0 && " y "}
-                  <Link href={artistHref(a.id)} className="link">{a.name}</Link>
-                  {lifeSpan(a) && <span className="font-sans text-sm text-muted"> ({lifeSpan(a)})</span>}
-                </span>
-              ))}
-            </p>
-            <Paleta className="paleta-intro mt-6 w-24" />
-
+            <h2 className="section-head" data-reveal>Ficha</h2>
             <dl className="ficha mt-6" data-reveal>
               <dt>Autor</dt>
               <dd>
@@ -150,7 +138,10 @@ export default async function ObraPage({ params }: Props) {
               ) : null}
             </dl>
 
-            {work.description && <p className="mt-8 font-serif text-[1.12rem] leading-relaxed text-ink" data-reveal>{work.description}</p>}
+          </div>
+          <div>
+            {work.description && <p className="font-serif text-[1.18rem] leading-relaxed text-ink" data-reveal>{work.description}</p>}
+            {lifeSpan(authors[0] ?? { id: "", name: "", sortName: "" }) && <p className="mt-4 font-sans text-[0.95rem] text-muted" data-reveal>{authors.map((a) => `${a.name} (${lifeSpan(a)})`).join(" · ")}</p>}
 
             {work.sources?.length ? <Sources sources={work.sources} className="mt-10" /> : null}
 
@@ -186,12 +177,13 @@ export default async function ObraPage({ params }: Props) {
           <section className="mt-20">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 className="section-head" data-reveal>Más de {catalog.artist(artista)?.name}</h2>
-              <Link href={artistHref(artista)} className="font-sans text-xs uppercase tracking-[0.06em] text-ink hover:text-accent-ink">Todas sus obras</Link>
+              <Link href={artistHref(artista)} className="font-sans text-[0.95rem] text-ink underline-offset-4 hover:text-rojo-ink hover:underline">Todas sus obras</Link>
             </div>
             <div className="mt-8"><WorkGrid works={more} catalog={catalog} showAuthor={false} /></div>
           </section>
         )}
       </Container>
+      </div>
     </ViewTransition>
   );
 }

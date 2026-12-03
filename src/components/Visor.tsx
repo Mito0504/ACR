@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { Download, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ImageRef } from "@/lib/types";
@@ -20,7 +20,7 @@ export function Visor({ image, title, children }: { image: ImageRef; title: stri
     <>
       <button ref={trigger} type="button" onClick={() => setOpen(true)} className="group relative block w-full cursor-zoom-in" aria-label={`Ampliar «${title}»`}>
         {children}
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink/80 px-3 py-1.5 font-sans text-xs text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[2px] bg-ink/80 px-3 py-1.5 font-sans text-xs text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 size={13} aria-hidden /> Ampliar
         </span>
       </button>
@@ -49,6 +49,8 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
   const [dragging, setDragging] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
+  const [usePreview, setUsePreview] = useState(false);
+  const original = image.original && !image.original.endsWith(".tiff") ? image.original : undefined;
 
   const apply = useCallback(() => {
     const el = img.current;
@@ -153,11 +155,12 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
       <div className="flex items-center justify-between gap-4 px-4 py-3 font-sans text-sm">
         <p className="min-w-0 truncate font-display text-xl italic">{title}</p>
         <div className="flex shrink-0 items-center gap-1">
-          <button type="button" onClick={() => zoomAt(view.current.scale / 1.4)} className="rounded-full p-2 hover:bg-white/10" aria-label="Alejar"><Minus size={18} /></button>
+          <button type="button" onClick={() => zoomAt(view.current.scale / 1.4)} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Alejar"><Minus size={18} /></button>
           <span className="w-12 text-center tnum text-xs opacity-75">{Math.round(scale * 100)} %</span>
-          <button type="button" onClick={() => zoomAt(view.current.scale * 1.4)} className="rounded-full p-2 hover:bg-white/10" aria-label="Acercar"><Plus size={18} /></button>
-          <button type="button" onClick={() => zoomAt(1)} className="rounded-full p-2 hover:bg-white/10" aria-label="Restablecer"><RotateCcw size={17} /></button>
-          <button ref={close} type="button" onClick={onClose} className="ml-2 rounded-full p-2 hover:bg-white/10" aria-label="Cerrar visor"><X size={20} /></button>
+          <button type="button" onClick={() => zoomAt(view.current.scale * 1.4)} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Acercar"><Plus size={18} /></button>
+          <button type="button" onClick={() => zoomAt(1)} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Restablecer"><RotateCcw size={17} /></button>
+          {image.original && <a href={`${image.original}?descargar=1`} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Descargar original" title="Descargar original"><Download size={17} /></a>}
+          <button ref={close} type="button" onClick={onClose} className="ml-2 rounded-[2px] p-2 hover:bg-white/10" aria-label="Cerrar visor"><X size={20} /></button>
         </div>
       </div>
       <div
@@ -175,7 +178,7 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={img} src={image.url} alt={image.alt} draggable={false} />
+        <img ref={img} src={usePreview ? image.url : original ?? image.url} alt={image.alt} draggable={false} onError={original && !usePreview ? () => setUsePreview(true) : undefined} />
       </div>
       <p className="px-4 py-3 font-sans text-xs opacity-70">
         Rueda o pellizco para acercar · arrastre para recorrer · doble clic para alternar{image.credit ? ` · ${image.credit}` : ""}

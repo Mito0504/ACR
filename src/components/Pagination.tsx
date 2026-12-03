@@ -9,10 +9,10 @@ export function pageOf(sp: Record<string, string | string[] | undefined>) {
   return Number.isInteger(n) && n >= 0 ? n : 0;
 }
 
-export function paginate<T>(items: T[], page: number) {
-  const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+export function paginate<T>(items: T[], page: number, pageSize = PAGE_SIZE) {
+  const pages = Math.max(1, Math.ceil(items.length / pageSize));
   const current = Math.min(page, pages - 1);
-  return { pages, current, slice: items.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE), from: current * PAGE_SIZE + 1, to: Math.min(items.length, (current + 1) * PAGE_SIZE) };
+  return { pages, current, slice: items.slice(current * pageSize, (current + 1) * pageSize), from: current * pageSize + 1, to: Math.min(items.length, (current + 1) * pageSize) };
 }
 
 /** Texto de resumen: «Mostrando de 1 a 60 de un total de 550 obras». */
@@ -53,7 +53,7 @@ export function Pagination({ pages, current, base, params }: { pages: number; cu
           <Link
             href={href(p)}
             aria-current={p === current ? "page" : undefined}
-            className="inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 tnum text-ink-2 hover:bg-paper-2 aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+            className="inline-flex h-9 min-w-9 items-center justify-center rounded-[2px] px-2 tnum text-ink-2 hover:bg-paper-2 aria-[current=page]:bg-ink aria-[current=page]:text-paper"
           >
             {p + 1}
           </Link>

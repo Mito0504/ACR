@@ -28,7 +28,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 [[ -n "$PROJECT" ]] || { echo "Falta --project" >&2; exit 2; }
-BUCKET="${BUCKET:-${PROJECT}-arte-cr}"
+BUCKET="${BUCKET:-${PROJECT}-contenido}"
 SA="${SERVICE}-run@${PROJECT}.iam.gserviceaccount.com"
 
 run() { if [[ $DRY == 1 ]]; then printf '+'; printf ' %q' "$@"; echo; else "$@"; fi; }

@@ -22,7 +22,7 @@ export default async function ArtistasPage() {
           <ul className="flex flex-wrap gap-x-1 font-sans text-sm">
             {letters.map((l) => (
               <li key={l}>
-                <a href={`#${l}`} aria-disabled={!present.has(l)} className="inline-flex h-8 min-w-8 items-center justify-center rounded-full px-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
+                <a href={`#${l}`} aria-disabled={!present.has(l)} className="inline-flex h-8 min-w-8 items-center justify-center rounded-[2px] px-1.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
                   {l === "Extranjeros" ? "Extranjeros" : l}
                 </a>
               </li>
@@ -32,7 +32,7 @@ export default async function ArtistasPage() {
         <div className="mt-6">
           {groups.map(({ letter, artists }) => (
             <section key={letter} id={letter} className="scroll-mt-32 border-b border-rule py-6 md:grid md:grid-cols-[8rem_1fr] md:gap-6">
-              <h2 className="font-display text-5xl leading-none text-siena" data-reveal>{letter === "Extranjeros" ? <span className="text-3xl">Extranjeros</span> : letter}</h2>
+              <h2 className="font-display text-5xl leading-none text-rojo" data-reveal>{letter === "Extranjeros" ? <span className="text-3xl">Extranjeros</span> : letter}</h2>
               <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 md:mt-0">
                 {artists.map((a) => (
                   <li key={a.id} data-reveal>

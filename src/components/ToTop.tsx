@@ -32,7 +32,7 @@ export function ToTop() {
         window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         document.getElementById("contenido-principal")?.focus({ preventScroll: true });
       }}
-      className="to-top fixed bottom-5 right-5 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper shadow-card hover:bg-accent"
+      className="to-top fixed bottom-5 right-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-[2px] bg-noche text-white hover:bg-azul-ink"
       aria-label="Volver arriba"
     >
       <ArrowUp size={20} aria-hidden />

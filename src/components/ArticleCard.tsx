@@ -10,12 +10,12 @@ export function ArticleCard({ article, catalog }: { article: Article; catalog: C
   return (
     <article className="group flex flex-col" data-reveal>
       <p className="flex justify-between border-b border-rule pb-2 font-sans text-[0.68rem] text-muted">
-        <span className="text-siena-ink">{article.kicker ?? "Ensayo"}</span>
+        <span className="text-rojo-ink">{article.kicker ?? "Ensayo"}</span>
         <span>{readingMinutes(article.body)} min de lectura</span>
       </p>
       <Link href={`/revista/${article.slug}`} className="mt-4 block">
         {cover?.image && (
-          <div className="paspartu aspect-[4/3]">
+          <div className="paspartu cubre aspect-[4/3]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cover.image.thumb ?? cover.image.url} alt={cover.image.alt} loading="lazy" decoding="async" />
           </div>

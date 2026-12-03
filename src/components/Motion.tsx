@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { REVEAL_SELECTOR } from "@/lib/motion";
 import { elementRoots, observeContent, scanElements } from "@/lib/dom-observer";
 
-/** Pasado este tiempo sin JavaScript, los bloques ya se mostraron sin animación (ver globals.css). */
+/** Pasado este tiempo sin JavaScript, lo visible ya se mostró (ver globals.css) y no se vuelve a animar. */
 const LATE_MS = 3500;
 
 /**
@@ -27,11 +27,9 @@ export function Motion() {
   useEffect(() => {
     const root = document.documentElement;
     if (!root.classList.contains("motion")) return;
-    // Hidratación muy tardía: el contenido ya está a la vista, no se vuelve a ocultar.
-    if (performance.now() > LATE_MS) {
-      root.classList.add("motion-late");
-      return;
-    }
+    // Hidratación tardía (móvil con red lenta): lo que ya está a la vista se
+    // queda quieto, pero todo lo que está más abajo sigue apareciendo al bajar.
+    const late = performance.now() > LATE_MS;
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -49,7 +47,10 @@ export function Motion() {
 
     const observed = new WeakSet<Element>();
     const observe = (el: Element) => {
-      if (!observed.has(el) && !el.classList.contains("is-revealed")) { observed.add(el); io.observe(el); }
+      if (observed.has(el) || el.classList.contains("is-revealed")) return;
+      observed.add(el);
+      if (late && el.getBoundingClientRect().top < innerHeight) el.classList.add("is-shown");
+      else io.observe(el);
     };
     const scan = (node: Element) => {
       scanElements(node, REVEAL_SELECTOR, observe);

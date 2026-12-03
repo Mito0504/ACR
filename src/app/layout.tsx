@@ -5,34 +5,40 @@ import { Masthead } from "@/components/Masthead";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Motion } from "@/components/Motion";
 import { ToTop } from "@/components/ToTop";
+import { ScrollFx } from "@/components/ScrollFx";
 import { themeScript } from "@/components/ThemeToggle";
 import { motionScript } from "@/lib/motion";
 import { SITE } from "@/lib/site";
 
-// Familia hermana de historia.cr: Instrument Serif para titulares y Source
-// Serif para la lectura larga; la interfaz usa DM Sans (historia.cr usa
-// Instrument Sans). Fuentes locales con licencia OFL (public/fonts).
-const display = localFont({
-  variable: "--font-display-face",
+// Fraunces (titulares, títulos de obras y lectura larga) con su eje «SOFT»,
+// de remates redondeados como el trazo del logo, y Figtree (interfaz),
+// geométrica como la «a» del logotipo. Fuentes locales con licencia OFL.
+const fraunces = localFont({
+  variable: "--font-fraunces",
   src: [
-    { path: "../../public/fonts/instrument-serif.woff2", style: "normal", weight: "400" },
-    { path: "../../public/fonts/instrument-serif-italic.woff2", style: "italic", weight: "400" },
+    { path: "../../public/fonts/fraunces.woff2", style: "normal", weight: "100 900" },
+    { path: "../../public/fonts/fraunces-italic.woff2", style: "italic", weight: "100 900" },
   ],
   display: "swap",
 });
-const reading = localFont({ variable: "--font-reading-face", src: "../../public/fonts/source-serif.woff2", display: "swap" });
-const ui = localFont({ variable: "--font-ui-face", src: "../../public/fonts/dm-sans.woff2", display: "swap" });
+const figtree = localFont({
+  variable: "--font-figtree",
+  src: [
+    { path: "../../public/fonts/figtree.woff2", style: "normal", weight: "300 900" },
+    { path: "../../public/fonts/figtree-italic.woff2", style: "italic", weight: "300 900" },
+  ],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.tagline,
   authors: [{ name: SITE.owner }],
-  icons: { icon: "/favicon.svg" },
   openGraph: { siteName: SITE.name, locale: "es_CR", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f3ec" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -41,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // Desplazamiento suave solo para anclas: al cambiar de página se salta arriba de inmediato.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${display.variable} ${reading.variable} ${ui.variable} h-full`}
+      className={`${fraunces.variable} ${figtree.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -55,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <ToTop />
         <Motion />
+        <ScrollFx />
       </body>
     </html>
   );

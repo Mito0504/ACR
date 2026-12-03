@@ -1,4 +1,5 @@
 import { slugify } from "./text.ts";
+import { originalUrlPattern, publicViewPattern } from "./foto-rutas.ts";
 import type { Artist, CatalogData, Term, Work } from "./types";
 
 /**
@@ -162,7 +163,12 @@ export function validateImport(data: Partial<CatalogData>, existing: CatalogData
     if (seen.has(w.id)) errors.push(`Obra repetida en la importación: «${w.id}».`);
     seen.add(w.id);
     for (const a of w.artists ?? []) if (!artistIds.has(a)) errors.push(`«${w.title}» cita al artista «${a}», que no tiene ficha.`);
-    if (w.image && !/^(https:\/\/|\/media\/)/.test(w.image.url)) errors.push(`«${w.title}»: la imagen debe ser HTTPS o estar en /media/.`);
+    if (w.image && !/^(https:\/\/|\/media\/)/.test(w.image.url) && !publicViewPattern.test(w.image.url)) {
+      errors.push(`«${w.title}»: la imagen debe ser HTTPS, estar en /media/ o ser una vista del archivo fotográfico.`);
+    }
+    if (w.image?.original && !originalUrlPattern.test(w.image.original)) {
+      errors.push(`«${w.title}»: la URL del original debe pertenecer al archivo fotográfico.`);
+    }
   }
   const seenArtists = new Set<string>();
   for (const a of data.artists ?? []) {

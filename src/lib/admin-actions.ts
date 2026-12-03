@@ -20,6 +20,7 @@ import { IMPORTED_KEY, getCatalog, invalidateCatalog } from "./catalog";
 import { mergeImports, parseImport, validateImport, type ImportReport } from "./catalog-import";
 import { SITE } from "./site";
 import { getJson, putJson, storage } from "./storage";
+import { PORTADA_PREFIJO, getPortada, guardarPortada, normalizarPortada } from "./portada";
 import type { CatalogData } from "./types";
 
 async function guard() {
@@ -140,4 +141,59 @@ export async function deleteMessageAction(form: FormData) {
   const key = String(form.get("clave") ?? "");
   if (key.startsWith("mensajes/")) await storage().delete(key);
   revalidatePath(`${SITE.panel}/mensajes`);
+}
+
+/* ---------------------------------- Portada --------------------------------- */
+
+export interface PortadaState {
+  error?: string;
+  saved?: string;
+}
+
+const MAX_IMAGEN = 12 * 1024 * 1024;
+
+export async function savePortadaAction(_: PortadaState, form: FormData): Promise<PortadaState> {
+  await guard();
+  const actual = await getPortada();
+  const txt = (k: string) => String(form.get(k) ?? "");
+  let imagen = form.get("quitar-imagen") ? undefined : actual.imagen;
+  const archivo = form.get("imagen");
+  if (archivo instanceof File && archivo.size > 0) {
+    if (archivo.size > MAX_IMAGEN) return { error: "La imagen pesa más de 12 MB." };
+    if (!/^image\/(jpeg|png|webp|avif)$/.test(archivo.type)) return { error: "Suba una imagen JPEG, PNG, WebP o AVIF." };
+    try {
+      const sharp = (await import("sharp")).default;
+      const webp = await sharp(Buffer.from(await archivo.arrayBuffer()))
+        .rotate()
+        .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 82 })
+        .toBuffer();
+      imagen = `${PORTADA_PREFIJO}${Date.now().toString(36)}.webp`;
+      await storage().put(imagen, webp, "image/webp");
+    } catch {
+      return { error: "No se pudo leer la imagen." };
+    }
+  }
+  const obra = txt("obra");
+  if (obra && !(await getCatalog()).work(obra)) return { error: `La obra «${obra}» no está en el catálogo.` };
+  const portada = normalizarPortada({
+    obra: obra || undefined,
+    imagen,
+    alt: txt("alt"),
+    credito: txt("credito"),
+    titulo: txt("titulo"),
+    subtitulo: txt("subtitulo"),
+    bajada: txt("bajada"),
+    lateral: txt("lateral"),
+    boton: { texto: txt("boton-texto"), enlace: txt("boton-enlace") },
+    tono: txt("tono") as "claro" | "oscuro",
+    estilo: txt("estilo") as "serif" | "sans",
+    enfoque: { x: Number(txt("enfoque-x")), y: Number(txt("enfoque-y")) },
+    cifras: form.get("cifras") === "on",
+  });
+  if (portada.imagen && !portada.alt) return { error: "Describa la imagen subida (texto alternativo)." };
+  await guardarPortada(portada);
+  if (actual.imagen && actual.imagen !== portada.imagen) await storage().delete(actual.imagen).catch(() => false);
+  revalidatePath("/");
+  return { saved: new Date().toISOString() };
 }

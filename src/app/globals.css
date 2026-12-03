@@ -3,68 +3,73 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
-/* Tokens de color: paleta «Taller»                                     */
+/* Tokens: blanco de muro, tinta y bermellón                            */
 /* ------------------------------------------------------------------ */
 :root {
+  --cabecera: 4rem;
+  /* Radio único de esquinas en todo el sitio. */
+  --radio: 2px;
+  /* Azul noche de la barra de PINCEL: fondo del pie, donde el ícono conserva su azul. */
+  --noche: #0e334c;
   /*
-   * arte.cr es sitio hermano de historia.cr: comparte la retícula, la
-   * tipografía editorial y el sistema de movimiento, pero no los colores
-   * patrios. Su paleta sale del taller del pintor:
-   *   Lienzo crudo     #f7f3ec  fondo
-   *   Imprimación      #efe8dc  paneles y paspartús
-   *   Negro humo       #1f1a15  texto y titulares
-   *   Verde veronés    #1d5c55  enlaces y acciones
-   *   Siena tostada    #b4532a  rótulos, años y énfasis
+   * Paleta de PINCEL (logo de la Pinacoteca Costarricense Electrónica):
+   *   Azul noche   #0E334C  el único bloque de color: pie y botones (blanco 13,2:1)
+   *   Azul PINCEL  #016DB6  enlaces y acentos azules (blanco encima 5,43:1)
+   *   Rojo PINCEL  #E10613  acento: punto, barras, años grandes (4,96:1)
+   * Tomados del logo original de PINCEL. Un solo radio (2px) en todo: nada
+   * flota en burbujas ni en píldoras.
+   * Neutros fríos, teñidos hacia el azul (tono ~215°). Rojo y azul nunca se
+   * tocan (1,13:1): sobre azul, el acento va en blanco. 60-30-10: blanco,
+   * tinta y azul, rojo de acento. El resto del color lo ponen las obras.
    */
-  --paper: #f7f3ec;
-  --paper-2: #efe8dc;
-  --paper-3: #e4dacb;
-  --card: #fcfaf6;
-  --ink: #1f1a15;
-  --ink-2: #4a4138;
-  --muted: #776b5f;
-  --rule: #e0d5c5;
-  --rule-strong: #1f1a15;
-  --accent: #1d5c55;
-  --accent-ink: #144742;
-  --accent-soft: #d9e9e3;
-  --siena: #b4532a;
-  --siena-ink: #9a4320;
-  --link: #1d5c55;
+  --paper: #ffffff;
+  --paper-2: #f2f5f9;
+  --paper-3: #e4eaf2;
+  --card: #ffffff;
+  --ink: #141820;
+  --ink-2: #3d4656;
+  --muted: #5d6878;
+  --rule: #dde4ee;
+  --rule-strong: #141820;
+  --azul: #016db6;
+  --azul-ink: #015a97;
+  --azul-soft: #e5f0f8;
+  --rojo: #e10613;
+  --rojo-ink: #c00510;
+  --rojo-soft: #fde8e9;
+  --accent: #015a97;
+  --accent-ink: #014a7c;
+  --accent-soft: #e5f0f8;
+  --link: #015a97;
   --on-accent: #ffffff;
-  /* Pigmentos del filete de la paleta (firma del sitio). */
-  --pig-1: #b4532a;
-  --pig-2: #d4a23c;
-  --pig-3: #1d5c55;
-  --pig-4: #2f4a8a;
-  --pig-5: #a3263b;
-  --shadow: 0 1px 2px rgb(31 26 21 / 0.06), 0 16px 36px -18px rgb(31 26 21 / 0.3);
+  --sala: #15181d;
+  --shadow: 0 1px 2px rgb(20 24 32 / 0.06), 0 16px 36px -18px rgb(20 24 32 / 0.32);
   color-scheme: light;
 }
 
-/* Modo galería: muros oscuros y luz cálida sobre las obras. */
+/* Modo oscuro: grafito azulado; azul y rojo aclarados para leerse sobre oscuro. */
 .dark {
-  --paper: #15120f;
-  --paper-2: #1e1a16;
-  --paper-3: #2a241e;
-  --card: #1a1612;
-  --ink: #f1ebe1;
-  --ink-2: #d2c8ba;
-  --muted: #a09485;
-  --rule: #342c24;
-  --rule-strong: #f1ebe1;
-  --accent: #7cc2b4;
-  --accent-ink: #9fd6ca;
-  --accent-soft: #1b3531;
-  --siena: #e48c5e;
-  --siena-ink: #eb9c71;
-  --link: #8fcdbf;
-  --on-accent: #15120f;
-  --pig-1: #d06a3d;
-  --pig-2: #ddb04f;
-  --pig-3: #4f9d90;
-  --pig-4: #6f87c8;
-  --pig-5: #cc4a5f;
+  --paper: #111419;
+  --paper-2: #191d24;
+  --paper-3: #232933;
+  --card: #161a20;
+  --ink: #eef2f7;
+  --ink-2: #c9d1dc;
+  --muted: #98a3b3;
+  --rule: #2b323d;
+  --rule-strong: #eef2f7;
+  --azul: #016db6;
+  --azul-ink: #5fa8e6;
+  --azul-soft: #0f2536;
+  --rojo: #e10613;
+  --rojo-ink: #ff5a61;
+  --rojo-soft: #3a1618;
+  --accent: #5fa8e6;
+  --accent-ink: #8cc0ee;
+  --accent-soft: #0f2536;
+  --link: #8cc0ee;
+  --on-accent: #111419;
+  --sala: #0c0e11;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.45), 0 18px 44px -14px rgb(0 0 0 / 0.75);
   color-scheme: dark;
 }
@@ -82,13 +87,19 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-siena: var(--siena);
-  --color-siena-ink: var(--siena-ink);
+  --color-azul: var(--azul);
+  --color-noche: var(--noche);
+  --color-azul-ink: var(--azul-ink);
+  --color-azul-soft: var(--azul-soft);
+  --color-rojo: var(--rojo);
+  --color-rojo-ink: var(--rojo-ink);
+  --color-rojo-soft: var(--rojo-soft);
   --color-link: var(--link);
   --color-on-accent: var(--on-accent);
-  --font-display: var(--font-display-face), "Instrument Serif", Georgia, serif;
-  --font-serif: var(--font-reading-face), "Source Serif 4", Georgia, serif;
-  --font-sans: var(--font-ui-face), "DM Sans", system-ui, sans-serif;
+  /* Fraunces (eje SOFT: remates redondeados, como el trazo del logo) para titulares y lectura; Figtree, geométrica, para la interfaz. */
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-figtree), "Figtree", system-ui, sans-serif;
   --shadow-card: var(--shadow);
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -109,6 +120,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-serif);
+  /* Fraunces con remates suavizados, como los extremos redondos del logo. */
+  font-variation-settings: "SOFT" 50, "WONK" 0;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -116,14 +129,16 @@ body {
 }
 h1, h2, h3, h4, .font-display { text-wrap: balance; }
 p, li, figcaption, blockquote, dd { text-wrap: pretty; }
+h1, h2, h3, h4, .font-display, .portada-titulo, .portada-sub { font-variation-settings: "SOFT" 100, "WONK" 0; }
 .font-display {
-  font-weight: 400 !important;
-  font-synthesis: none;
+  font-weight: 560;
   letter-spacing: -0.01em;
+  word-spacing: 0.06em;
+  font-optical-sizing: auto;
 }
 time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums lining-nums; }
-::selection { background: var(--accent-soft); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+::selection { background: var(--azul); color: #fff; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -138,15 +153,15 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 /* ------------------------------------------------------------------ */
 /* Utilidades y controles                                              */
 /* ------------------------------------------------------------------ */
+/* Rótulo: sans en negrita, minúscula; sin versalitas espaciadas. */
 @utility kicker {
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-/* Encabezado de sección: número de sala en siena y filete fino. */
+/* Encabezado de sección: número de sala en rojo y filete fino. */
 @utility section-head {
   display: flex;
   align-items: baseline;
@@ -154,39 +169,23 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   border-top: 1px solid var(--rule-strong);
   padding-top: 0.75rem;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 580;
   font-size: 2rem;
   line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--ink);
 }
 
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1;
-}
-.wordmark .tld { color: var(--siena); font-style: italic; }
 
-/* Filete de la paleta: cinco pigmentos que se trazan desde la izquierda. */
-.paleta {
-  display: flex;
-  height: 4px;
-  transform-origin: 0 50%;
-}
-.paleta > span { flex: 1; }
-.paleta > span:nth-child(1) { background: var(--pig-1); }
-.paleta > span:nth-child(2) { background: var(--pig-2); }
-.paleta > span:nth-child(3) { background: var(--pig-3); }
-.paleta > span:nth-child(4) { background: var(--pig-4); }
-.paleta > span:nth-child(5) { background: var(--pig-5); }
+/* Barra bermellón: firma corta bajo los titulares; se traza al aparecer. */
+.barra-roja { display: block; height: 5px; width: 3.5rem; background: var(--rojo); transform-origin: 0 50%; }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -206,7 +205,7 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   justify-content: center;
   gap: 0.4rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   padding: 0.45rem 0.95rem;
@@ -218,15 +217,16 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 }
 .btn:hover { border-color: var(--ink); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-.btn-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
-.btn-danger { border-color: var(--siena-ink); color: var(--siena-ink); }
-.btn-danger:hover { background: var(--siena-ink); color: #fff; }
+.btn-primary { background: var(--noche); border-color: var(--noche); color: #fff; font-weight: 700; }
+.btn-primary:hover { background: var(--azul-ink); border-color: var(--azul-ink); }
+.dark .btn-primary { border-color: color-mix(in srgb, #fff 22%, transparent); }
+.btn-danger { border-color: var(--rojo-ink); color: var(--rojo-ink); }
+.btn-danger:hover { background: var(--rojo-ink); color: #fff; }
 
 .field {
   width: 100%;
   border: 1px solid var(--rule);
-  border-radius: 0.35rem;
+  border-radius: var(--radio);
   background: var(--card);
   color: var(--ink);
   padding: 0.5rem 0.65rem;
@@ -238,11 +238,9 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   display: block;
   margin-bottom: 0.3rem;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-2);
 }
 .link { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .link:hover { text-decoration-thickness: 2px; }
@@ -250,32 +248,42 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 /* ------------------------------------------------------------------ */
 /* Paspartú y cartela: la gramática visual de la pinacoteca             */
 /* ------------------------------------------------------------------ */
-/* Marco claro alrededor de la obra, como en una sala de exposición. */
+/* La obra sola sobre el papel: sin marco, sin filo y sin sombra. */
 .paspartu {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   overflow: hidden;
-  background: var(--paper-2);
-  padding: clamp(0.6rem, 4%, 1.4rem);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
 }
 @layer components {
   :where(.paspartu) img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    box-shadow: 0 1px 1px rgb(0 0 0 / .08), 0 10px 22px -12px rgb(0 0 0 / .45);
     transition: transform .7s var(--ease-emerge);
   }
 }
-.dark .paspartu { background: #221d18; }
 a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025); }
+
+/* Imágenes editoriales (ensayos, recorridos): llenan su marco. Las obras nunca se recortan. */
+.cubre img { width: 100%; height: 100%; object-fit: cover; }
+/* Obra sin imagen: solo el aviso, centrado en el mismo espacio que una obra, sin recuadro. */
+.paspartu:not(:has(img)) { align-items: center; }
+/* Marco estándar de obra: cuadrado e invisible; la obra va centrada dentro,
+   entera (sin recortes), así todas las fichas tienen el mismo tamaño y las
+   cartelas quedan alineadas. */
+.obra-marco { aspect-ratio: 1 / 1; align-items: center; }
+.obra-marco img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; }
+@media (min-width: 640px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.5rem; } }
+@media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .work-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
 /* Cartela de museo: datos de la obra en sans pequeña, alineados. */
 .cartela {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -284,34 +292,50 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 /* Ficha técnica (definiciones) */
 .ficha { display: grid; grid-template-columns: minmax(7rem, 9.5rem) 1fr; border-top: 1px solid var(--rule); }
 .ficha > dt, .ficha > dd { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
-.ficha > dt { font-family: var(--font-sans); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .9rem; }
+.ficha > dt { font-family: var(--font-sans); font-size: .95rem; font-weight: 700; color: var(--ink-2); padding-top: .78rem; }
 .ficha > dd { font-family: var(--font-serif); font-size: 1.02rem; color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
-.ficha a { color: var(--link); }
-.ficha a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.ficha a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ficha a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 480px) {
   .ficha { grid-template-columns: 1fr; }
   .ficha > dt { border-bottom: 0; padding-bottom: 0; }
 }
 
 /* Índice alfabético fijo bajo la cabecera. */
-.az-bar { position: sticky; top: 4rem; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
+.az-bar { position: sticky; top: var(--cabecera, 4rem); z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); }
 .az-bar a[aria-disabled="true"] { color: var(--rule); pointer-events: none; }
+.az-bar a:not([aria-disabled="true"]):hover { background: var(--azul); color: #fff; }
 
-/* Franja de décadas: se desplaza en horizontal, con imán en cada década. */
-.decadas {
-  display: flex;
-  gap: 2px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  padding: 0 12px .5rem;
-  margin-inline: -12px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent);
-}
-.decadas > a { scroll-snap-align: start; flex: 0 0 auto; }
-.decada-bar { transform-origin: 50% 100%; }
+/* Galería deslizable (components/Desliz): imán, flechas y barra de avance. */
+.desliz-pista { display: flex; gap: clamp(.9rem, 2vw, 1.5rem); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 0; }
+.desliz-pista::-webkit-scrollbar { display: none; }
+.desliz-pista > * { scroll-snap-align: start; flex: 0 0 auto; }
+.desliz-pista:focus-visible { outline-offset: 6px; }
+.desliz-controles { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; }
+.desliz-barra { position: relative; flex: 1; height: 2px; background: var(--rule); overflow: hidden; }
+.desliz-barra > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: transform .35s var(--ease-emerge); }
+.desliz-boton { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--rule); border-radius: var(--radio); color: var(--ink); background: var(--paper); transition: border-color .2s, opacity .2s, background .2s; }
+.desliz-boton:hover:not(:disabled) { border-color: var(--ink); }
+.desliz-boton:disabled { opacity: .35; cursor: default; }
+
+/* Línea de tiempo por décadas */
+.linea .desliz-pista { position: relative; padding-top: 1.4rem; }
+.linea-item { position: relative; display: grid; gap: .35rem; width: clamp(9.5rem, 15vw, 12rem); color: var(--ink); text-decoration: none; }
+/* Eje: cada tarjeta dibuja su tramo, así la línea recorre toda la galería. */
+.linea-item::before { content: ""; position: absolute; top: -.95rem; left: 0; right: calc(-1 * clamp(.9rem, 2vw, 1.5rem)); height: 1px; background: var(--rule-strong); opacity: .35; }
+.linea-item:last-child::before { right: 0; }
+.linea-punto { position: absolute; top: calc(-.95rem - 4px); left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); transition: background .25s, border-color .25s, transform .4s var(--ease-emerge); }
+.linea-item:hover .linea-punto, .linea-item[aria-current="true"] .linea-punto { background: var(--rojo); border-color: var(--rojo); transform: scale(1.25); }
+.linea-marco { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; overflow: hidden; }
+.linea-marco img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .8s var(--ease-emerge); }
+.linea-item:hover .linea-marco img { transform: scale(1.04); }
+.linea-vacio { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-display); font-size: 1.6rem; color: var(--muted); }
+.linea-anio { margin-top: .5rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.01em; font-variation-settings: "SOFT" 100, "WONK" 0; }
+.linea-anio small { font-size: .5em; margin-left: .05em; color: var(--muted); }
+.linea-item:hover .linea-anio, .linea-item[aria-current="true"] .linea-anio { color: var(--rojo-ink); }
+.linea-cuenta { font-family: var(--font-sans); font-size: .9rem; color: var(--ink-2); }
+.linea-densidad { display: block; height: 3px; background: var(--rule); }
+.linea-densidad > span { display: block; height: 100%; background: var(--azul); transform-origin: 0 50%; }
 
 /* ------------------------------------------------------------------ */
 /* Cuerpo de los artículos (misma tipografía larga que historia.cr)     */
@@ -333,7 +357,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   font-family: var(--font-display);
   font-size: 4.1em;
   line-height: .82;
-  color: var(--siena);
+  color: var(--rojo);
 }
 .wiki-content h2 {
   display: flow-root;
@@ -341,13 +365,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   padding-bottom: .3em;
   border-bottom: 1px solid var(--rule);
   font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 400;
+  font-size: 2.1rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
   line-height: 1.1;
   font-variant-numeric: lining-nums;
 }
-.wiki-content h3 { margin-top: 1.8em; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; line-height: 1.2; }
-.wiki-content h4 { margin-top: 1.6em; font-family: var(--font-sans); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.wiki-content h3 { margin-top: 1.8em; font-family: var(--font-display); font-size: 1.5rem; font-weight: 560; line-height: 1.2; }
+.wiki-content h4 { margin-top: 1.6em; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 700; }
 .wiki-content h2 + h3 { margin-top: 1em; }
 .wiki-content a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .wiki-content a:hover { text-decoration-thickness: 2px; }
@@ -355,13 +380,15 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .wiki-content ol { list-style: decimal; padding-left: 1.3em; }
 .wiki-content li + li { margin-top: .35em; }
 .wiki-content strong { font-weight: 650; }
-.wiki-content hr { border: 0; height: 4px; width: 6rem; margin: 2.4em auto; background: linear-gradient(90deg, var(--pig-1) 0 20%, var(--pig-2) 0 40%, var(--pig-3) 0 60%, var(--pig-4) 0 80%, var(--pig-5) 0); }
+.wiki-content hr { border: 0; height: 4px; width: 6rem; margin: 2.4em auto; background: var(--rojo); }
 .wiki-content .wiki-quote {
   margin: 1.8em 0;
   padding: 0 0 0 1.4rem;
-  border-left: 3px solid var(--siena);
+  border-left: 3px solid var(--rojo);
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.6rem;
   line-height: 1.3;
   font-variant-numeric: lining-nums;
 }
@@ -379,7 +406,19 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .wiki-content .work-embed .embed-title:hover { color: var(--accent-ink); }
 .wiki-content .work-embed .embed-author a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
 .wiki-content .work-embed .embed-meta { color: var(--muted); }
-.embed-missing { font-family: var(--font-sans); font-size: .85rem; color: var(--siena-ink); }
+.embed-missing { font-family: var(--font-sans); font-size: .85rem; color: var(--rojo-ink); }
+
+/* ------------------------------------------------------------------ */
+/* Sello bermellón de la portada y modo sala de la ficha de obra        */
+/* ------------------------------------------------------------------ */
+
+/* Sala: el muro oscuro de la ficha toma un matiz profundo de la propia obra (SalaColor). */
+.sala { --sala-tono: var(--sala); background: var(--sala-tono); color: #f3eee9; transition: background-color 900ms var(--ease-emerge); }
+.sala .muro { display: grid; place-items: center; min-height: min(78vh, 760px); padding: clamp(1.5rem, 5vw, 4rem) 1rem; }
+.sala .muro > button, .sala .muro > span { display: grid; place-items: center; width: 100%; }
+.sala .muro .settle { display: inline-block; }
+.sala .muro img { height: min(64vh, 640px); max-height: min(68vh, 680px); max-width: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .45)) drop-shadow(0 28px 34px rgb(0 0 0 / .55)); }
+.sala a { color: inherit; }
 
 /* ------------------------------------------------------------------ */
 /* Cabecera                                                             */
@@ -417,14 +456,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
  */
 :root {
   --ease-emerge: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-reveal: 1s;
+  --duration-reveal: 1.15s;
 }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
 .animate-in { animation: rise-in .28s var(--ease-out-soft); }
 .reading-progress { transform-origin: 0 50%; }
 
 @keyframes emerge { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
-@keyframes fade-rise { from { opacity: 0; transform: translate3d(0, 1.6rem, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fade-rise { from { opacity: 0; transform: translate3d(0, 2.6rem, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes year-in { from { opacity: 0; transform: translate3d(0, 18%, 0) scale(.94); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes settle { from { transform: scale(1.1); } to { transform: none; } }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
@@ -439,24 +478,24 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   .emerge > span { animation: emerge 1.1s var(--ease-emerge) both; animation-delay: calc(var(--i, 0) * 120ms + 60ms); }
   .rise { animation: fade-rise .9s var(--ease-emerge) both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); }
   .settle img { animation: settle 1.8s var(--ease-emerge) both; }
-  .paleta-intro { animation: draw-x 1.4s var(--ease-emerge) .25s both; }
-  .decada-bar { animation: grow-y .9s var(--ease-emerge) both; animation-delay: calc(.35s + var(--i, 0) * 40ms); }
-  .motion-nav :is(.emerge > span, .rise, .settle img, .paleta-intro, .decada-bar) { animation: none; }
+  .barra-intro { animation: draw-x 1.4s var(--ease-emerge) .25s both; }
+  .motion-nav :is(.emerge > span, .rise, .settle img, .barra-intro) { animation: none; }
 
   /* 2a. Apariciones al desplazarse */
-  .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed) {
+  .motion:not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure):not(.is-revealed):not(.is-shown) {
     opacity: 0;
-    transform: translate3d(0, 1.6rem, 0);
+    transform: translate3d(0, 2.6rem, 0);
   }
   .motion:not(.motion-ready):not(.motion-late) :where([data-reveal], .wiki-content > h2, .wiki-content > figure) {
     animation: reveal-safety .01s linear 4s forwards;
   }
   .motion .is-revealed {
     animation: fade-rise var(--duration-reveal) var(--ease-emerge) both;
-    animation-delay: calc(var(--reveal-order, 0) * 110ms);
+    animation-delay: calc(var(--reveal-order, 0) * 90ms);
   }
+  .motion .is-shown { opacity: 1; transform: none; filter: none; }
   .motion [data-reveal="year"].is-revealed { animation: year-in 1.4s var(--ease-emerge) both; }
-  .motion:not(.motion-late) [data-reveal="draw"]:not(.is-revealed) { opacity: 1; transform: scaleX(0); }
+  .motion:not(.motion-late) [data-reveal="draw"]:not(.is-revealed):not(.is-shown) { opacity: 1; transform: scaleX(0); }
   .motion [data-reveal="draw"].is-revealed { animation: draw-x 1.6s var(--ease-emerge) both; }
 
   /* 2b. Efectos ligados al desplazamiento */
@@ -486,30 +525,108 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
       animation-timeline: view();
       animation-range: entry 40% cover 55%;
     }
-    /* Propio de arte.cr: el paspartú de las fichas se abre al entrar en pantalla. */
-    .work-grid .paspartu {
-      animation: passe-open auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+  }
+}
+/* Galerías horizontales: la obra del centro gana foco y las de los bordes se retiran. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @media (max-width: 767px) {
+      :is(.linea-marco, .pista .work-card .paspartu) { animation: foco linear both; animation-timeline: view(inline); animation-range: cover 0% cover 100%; }
     }
   }
 }
+@keyframes foco { 0% { opacity: .45; transform: scale(.94); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: .45; transform: scale(.94); } }
 @keyframes masthead-lift { to { box-shadow: 0 10px 30px -18px rgb(31 26 21 / .4); } }
 @keyframes hero-drift { to { transform: translate3d(0, 5%, 0) scale(1.12); } }
 @keyframes ink-fill { to { background-position: 0 0; } }
-@keyframes passe-open { from { padding: 0; } }
+
+/* 2c. Movimiento ligado al desplazamiento (components/ScrollFx: escribe --p de 0 a 1) */
+.masthead { transition: transform 460ms var(--ease-emerge); will-change: transform; }
+.masthead[data-oculta] { transform: translate3d(0, -100%, 0); box-shadow: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  /* El logotipo se traza como una firma en la primera carga. */
+  .motion:not(.motion-nav) .masthead .logotipo { animation: firma 1.25s var(--ease-emerge) .15s both; }
+  /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
+  [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
+  /* Portada: al bajar, la imagen se queda atrás y el texto se va. */
+  /* Portada: la imagen entra acercándose y, al bajar, se aleja despacio dentro de su marco. */
+  .motion:not(.motion-nav) .portada-imagen { animation: settle 2.2s var(--ease-emerge) backwards; }
+  .portada[data-fx="salida"] .portada-imagen img { transform: scale(calc(1 + var(--p, 0) * .12)); transform-origin: 60% 40%; }
+  /* Imagen destacada: se abre desde un marco centrado hasta ocupar todo su ancho. */
+  .expande[data-fx="entrada"] { clip-path: inset(calc((1 - var(--p, 1)) * 9%) calc((1 - var(--p, 1)) * 14%) round var(--radio)); }
+  .expande[data-fx="entrada"] img { transform: scale(calc(1.16 - var(--p, 1) * .16)); }
+  /* Solo en pantallas anchas: en móvil la imagen va encima del texto y moverla lo taparía. */
+  @media (min-width: 768px) {
+    .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
+    .portada[data-fx="salida"] .portada-texto { transform: translate3d(0, calc(var(--p, 0) * -50px), 0); opacity: calc(1 - var(--p, 0) * 1.2); }
+  }
+  /* Sala: al bajar hacia la ficha, la obra se aleja. */
+  [data-fx="salida"] .muro { transform: translate3d(0, calc(var(--p, 0) * 120px), 0) scale(calc(1 - var(--p, 0) * .1)); opacity: calc(1 - var(--p, 0) * .7); }
+  /* Tarjetas: se elevan al pasar el cursor. */
+}
+@keyframes firma { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ------------------------------------------------------------------ */
+/* Portada: la obra a sangre, fundida con el papel del lado del texto    */
+/* ------------------------------------------------------------------ */
+.portada { --fondo: var(--paper); position: relative; isolation: isolate; overflow: hidden; background: var(--fondo); color: var(--ink); }
+.portada[data-tono="oscuro"] { --fondo: #0b0f14; color: #fff; }
+.portada-imagen { position: absolute; inset: 0 0 0 28%; z-index: -2; overflow: hidden; }
+.portada[data-tono="oscuro"] .portada-imagen { inset: 0; }
+.portada-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.portada-velo { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--fondo) 0%, var(--fondo) 34%, color-mix(in srgb, var(--fondo) 88%, transparent) 44%, color-mix(in srgb, var(--fondo) 45%, transparent) 56%, transparent 72%); }
+.portada[data-tono="oscuro"] .portada-velo {
+  background: linear-gradient(90deg, rgb(11 15 20 / .92) 0%, rgb(11 15 20 / .78) 34%, rgb(11 15 20 / .25) 60%, transparent 78%); }
+.portada-cuerpo { display: flex; align-items: center; min-height: min(86vh, 880px); }
+.portada-texto { display: flex; gap: 1.5rem; max-width: 42rem; padding: 4.5rem 0; }
+.portada-lateral { writing-mode: vertical-rl; font-family: var(--font-sans); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .6rem; }
+.portada-titulo { font-family: var(--font-display); font-weight: 300; font-size: clamp(2.9rem, 6.4vw, 5.8rem); line-height: .98; word-spacing: .04em; overflow-wrap: anywhere; }
+.portada[data-estilo="sans"] .portada-titulo { font-family: var(--font-sans); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; font-size: clamp(2.6rem, 5.8vw, 5.2rem); }
+.portada-sub { margin-top: 1.1rem; font-family: var(--font-display); font-weight: 380; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--rojo-ink); }
+.portada-bajada { margin-top: .9rem; max-width: 32rem; font-family: var(--font-serif); font-size: 1.08rem; line-height: 1.55; color: var(--ink-2); }
+.portada-pie { margin-top: 2.4rem; display: grid; gap: .35rem; font-family: var(--font-sans); font-size: .9rem; color: var(--muted); }
+.portada-enlace { color: inherit; }
+.portada[data-tono="oscuro"] :is(.portada-bajada, .portada-pie, .portada-lateral) { color: #dbe3ec; }
+.portada[data-tono="oscuro"] .portada-sub { color: #ff7a80; }
+.portada[data-tono="oscuro"] .btn-primary { background: #fff; border-color: #fff; color: #0b0f14; }
+@media (max-width: 767px) {
+  .portada-imagen, .portada[data-tono="oscuro"] .portada-imagen { position: relative; inset: auto; height: 58vh; min-height: 20rem; }
+  .portada-velo, .portada[data-tono="oscuro"] .portada-velo { inset: 0 0 auto 0; height: 58vh; min-height: 20rem;
+    background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--fondo) 70%, transparent) 78%, var(--fondo) 100%); }
+  .portada-cuerpo { min-height: 0; margin-top: -4.5rem; position: relative; }
+  .portada-texto { padding: 0 0 3rem; }
+  .portada-lateral { display: none; }
+}
+
+/* Carril: la pista avanza en horizontal mientras se baja (escritorio); en móvil se desliza con el dedo. */
+.carril-fijo { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.pista { display: flex; gap: clamp(1rem, 2.5vw, 2rem); will-change: transform; }
+.pista { --ancho: clamp(15rem, 26vw, 22rem); }
+/* En el carril todas las obras usan el mismo marco cuadrado, centradas y enteras. */
+.pista > * { flex: 0 0 var(--ancho); width: var(--ancho); }
+@media (max-width: 767px) {
+  .carril-fijo { position: static; height: auto; }
+  .pista { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pista::-webkit-scrollbar { display: none; }
+  .pista { --ancho: 74vw; }
+  .pista > * { scroll-snap-align: center; }
+}
 
 /* 3. Transiciones entre páginas */
 ::view-transition { pointer-events: none; }
 ::view-transition-group(site-header) { animation: none; z-index: 100; }
 ::view-transition-old(site-header) { display: none; }
 ::view-transition-new(site-header) { animation: none; }
-::view-transition-group(.pieza) { animation-duration: 560ms; animation-timing-function: var(--ease-emerge); z-index: 50; }
-::view-transition-image-pair(.pieza) { animation-name: via-blur; animation-duration: 560ms; }
-::view-transition-old(.pagina) { animation: 150ms ease-in both vt-fade reverse; }
-::view-transition-new(.pagina) { animation: 380ms var(--ease-emerge) 70ms both vt-rise; }
-@keyframes via-blur { 35% { filter: blur(3px); } }
+::view-transition-group(.pieza) { animation-duration: 760ms; animation-timing-function: var(--ease-emerge); z-index: 50; }
+::view-transition-image-pair(.pieza) { animation-name: via-blur; animation-duration: 760ms; }
+/* La página que sale se aleja y se desenfoca; la que entra sube desde el desenfoque. */
+::view-transition-old(.pagina) { animation: 300ms cubic-bezier(.4, 0, 1, 1) both vt-out; }
+::view-transition-new(.pagina) { animation: 720ms var(--ease-emerge) 90ms both vt-in; }
+@keyframes via-blur { 35% { filter: blur(4px); } }
 @keyframes vt-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vt-out { to { opacity: 0; transform: scale(.975) translate3d(0, -14px, 0); filter: blur(8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translate3d(0, 48px, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes vt-rise { from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*), ::view-transition-image-pair(*) {
@@ -527,3 +644,6 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   .wiki-content { font-size: 11pt; }
   :where([data-reveal], .wiki-content > h2, .wiki-content > figure) { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+@media (min-width: 640px) { :root { --cabecera: 4.5rem; } }
+.dark footer.bg-noche { border-top: 1px solid var(--rule); }

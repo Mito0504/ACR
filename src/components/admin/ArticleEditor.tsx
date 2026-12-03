@@ -27,7 +27,7 @@ function Picker({ name, label, options, value, onChange }: { name: string; label
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar para agregar…" className="field mt-2" aria-label={`Buscar ${label.toLowerCase()}`} />
       {matches.length > 0 && (
-        <ul className="mt-1 max-h-56 overflow-auto rounded-md border border-rule bg-card font-sans text-sm shadow-card">
+        <ul className="mt-1 max-h-56 overflow-auto rounded-[2px] border border-rule bg-card font-sans text-sm shadow-card">
           {matches.map((o) => (
             <li key={o.id}>
               <button type="button" className="block w-full px-3 py-2 text-left hover:bg-paper-2" onClick={() => { onChange([...value, o.id]); setQ(""); }}>{o.label}</button>
@@ -105,14 +105,14 @@ export function ArticleEditor({ works, artists, existing, initial }: { works: Op
         <label><span className="label">Rótulo</span><input name="rotulo" defaultValue={initial.kicker} placeholder="Ensayo, Mirada de cerca…" className="field" /></label>
         <label><span className="label">Autoría</span><input name="autor" defaultValue={initial.author} placeholder="Redacción de arte.cr" className="field" /></label>
         <div className="grid gap-2 border-t border-rule pt-4">
-          <p className="font-sans text-xs text-muted">Estado: <strong className={published ? "text-accent-ink" : "text-siena-ink"}>{published ? "publicado" : "borrador"}</strong></p>
+          <p className="font-sans text-xs text-muted">Estado: <strong className={published ? "text-accent-ink" : "text-rojo-ink"}>{published ? "publicado" : "borrador"}</strong></p>
           <button name="accion" value="guardar" className="btn" disabled={pending}>Guardar</button>
           {published ? (
             <button name="accion" value="despublicar" className="btn" disabled={pending}>Pasar a borrador</button>
           ) : (
             <button name="accion" value="publicar" className="btn btn-primary" disabled={pending}>Publicar</button>
           )}
-          {state.error && <p className="font-sans text-sm text-siena-ink" role="alert">{state.error}</p>}
+          {state.error && <p className="font-sans text-sm text-rojo-ink" role="alert">{state.error}</p>}
           {state.saved && <p className="font-sans text-sm text-accent-ink" role="status">Guardado.</p>}
         </div>
       </aside>

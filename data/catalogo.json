@@ -67,7 +67,9 @@
     "credit": "Tomás Povedano de Arcos · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg",
+    "width": 340,
+    "height": 450
    }
   },
   {
@@ -112,7 +114,9 @@
     "credit": "Autoría fotográfica sin identificar · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Juan_Ram%C3%B3n_Bonilla_%281909%29.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Juan_Ram%C3%B3n_Bonilla_%281909%29.jpg",
+    "width": 500,
+    "height": 505
    }
   },
   {
@@ -260,6 +264,41 @@
      "url": "https://www.museocostarica.go.cr/nuestro-trabajo/investigaciones/historia-de-costa-rica/manuel-de-la-cruz-gonzalez/"
     }
    ]
+  },
+  {
+   "id": "diquis",
+   "name": "Diquís (autoría desconocida)",
+   "sortName": "Diquís (autoría desconocida)",
+   "discipline": "Orfebrería",
+   "bio": "Obras de orfebres del sur de Costa Rica, en la región del Diquís y el valle del río Grande de Térraba, entre los siglos VIII y XVI. Los autores individuales no se conocen."
+  },
+  {
+   "id": "gran-nicoya",
+   "name": "Gran Nicoya (autoría desconocida)",
+   "sortName": "Gran Nicoya (autoría desconocida)",
+   "discipline": "Cerámica y escultura en piedra",
+   "bio": "Obras de la región cultural de Gran Nicoya, en el noroeste de Costa Rica, con cerámica policroma y piedra tallada. Los autores individuales no se conocen."
+  },
+  {
+   "id": "vertiente-atlantica",
+   "name": "Vertiente Atlántica (autoría desconocida)",
+   "sortName": "Vertiente Atlántica (autoría desconocida)",
+   "discipline": "Jade y piedra",
+   "bio": "Obras de la Vertiente Atlántica y la región central de Costa Rica, en jadeíta y piedra. Los autores individuales no se conocen."
+  },
+  {
+   "id": "precolombino-cr",
+   "name": "Costa Rica precolombina (autoría desconocida)",
+   "sortName": "Costa Rica precolombina (autoría desconocida)",
+   "discipline": "Orfebrería y piedra",
+   "bio": "Obras precolombinas atribuidas a Costa Rica sin una región cultural precisa. Los autores individuales no se conocen."
+  },
+  {
+   "id": "fotografo-desconocido",
+   "name": "Fotógrafo desconocido",
+   "sortName": "Fotógrafo desconocido",
+   "discipline": "Fotografía",
+   "bio": "Autoría fotográfica no identificada."
   }
  ],
  "works": [
@@ -291,7 +330,9 @@
     "credit": "Aleardo Villa · Teatro Nacional de Costa Rica vía Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Alegor%C3%ADa_al_caf%C3%A9_y_al_banano.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Alegor%C3%ADa_al_caf%C3%A9_y_al_banano.jpg",
+    "width": 680,
+    "height": 315
    },
    "sources": [
     {
@@ -327,7 +368,9 @@
     "credit": "Emil Span · Floria Barrionuevo y María Enriqueta Guardia, vía Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Guanacaste.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Guanacaste.jpg",
+    "width": 831,
+    "height": 619
    },
    "sources": [
     {
@@ -359,7 +402,9 @@
     "credit": "Tomás Povedano · foto de Rodrigo Fernández, adaptada a WebP (las miniaturas pueden estar recortadas)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Povedano_de_Arcos%2C_Tomas_-_Domingueando_-fRF.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_de_Arcos%2C_Tomas_-_Domingueando_-fRF.jpg",
+    "width": 1085,
+    "height": 1500
    },
    "sources": [
     {
@@ -396,7 +441,9 @@
     "credit": "Enrique Echandi · reproducción vía Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Quemameson.JPG"
+    "source": "https://commons.wikimedia.org/wiki/File:Quemameson.JPG",
+    "width": 476,
+    "height": 315
    },
    "sources": [
     {
@@ -432,7 +479,9 @@
     "credit": "Emil Span · Floria Barrionuevo y María Enriqueta Guardia, vía Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Puntarenas_21.5x33.8.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_de_Puntarenas_21.5x33.8.jpg",
+    "width": 859,
+    "height": 565
    },
    "sources": [
     {
@@ -465,7 +514,9 @@
     "credit": "Tomás Povedano · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Casa_campesina_-ol_24x18.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Casa_campesina_-ol_24x18.jpg",
+    "width": 304,
+    "height": 400
    },
    "sources": [
     {
@@ -497,7 +548,9 @@
     "credit": "Emil Span · foto de Rodrigo Fernández, adaptada a WebP (las miniaturas pueden estar recortadas)",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_-fRF.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-_Paisaje_-fRF.jpg",
+    "width": 1173,
+    "height": 1500
    },
    "sources": [
     {
@@ -529,7 +582,9 @@
     "credit": "Tomás Povedano · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Paisaje-_ac_24x35.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_Paisaje-_ac_24x35.jpg",
+    "width": 541,
+    "height": 390
    },
    "sources": [
     {
@@ -560,7 +615,9 @@
     "credit": "Tomás Povedano de Arcos · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1s_Povedano_de_Arcos.jpg",
+    "width": 340,
+    "height": 450
    },
    "sources": [
     {
@@ -617,7 +674,9 @@
     "credit": "Juan Ramón Bonilla · foto de Andre S. Ribeiro, adaptada a WebP (las miniaturas pueden estar recortadas)",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Los_h%C3%A9roes_de_la_miseria._JRBonilla._CR.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Los_h%C3%A9roes_de_la_miseria._JRBonilla._CR.jpg",
+    "width": 989,
+    "height": 1320
    },
    "sources": [
     {
@@ -656,7 +715,9 @@
     "credit": "Louis-Robert Carrier-Belleuse · foto de Jake Park, adaptada a WebP",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_de_Costa_Rica.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Monumento_Nacional_de_Costa_Rica.jpg",
+    "width": 640,
+    "height": 480
    },
    "sources": [
     {
@@ -693,7 +754,9 @@
     "credit": "Max Jiménez · Wikimedia Commons",
     "license": "Dominio público",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:El_domador_de_pulgas_%28Madera%29.png"
+    "source": "https://commons.wikimedia.org/wiki/File:El_domador_de_pulgas_%28Madera%29.png",
+    "width": 596,
+    "height": 844
    },
    "sources": [
     {
@@ -809,6 +872,579 @@
      "url": "https://repositorio.ciicla.ucr.ac.cr/items/02ad4d96-5688-487e-b569-7cea408ece68"
     }
    ]
+  },
+  {
+   "id": "cma-1995-72",
+   "title": "Cuenco con tapa e iguana",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "ceramica",
+   "year": "ca. 600–1100",
+   "dimensions": "15,1 × 35 cm",
+   "theme": "animales",
+   "keywords": [
+    "Iguana",
+    "Cerámica policroma",
+    "Gran Nicoya"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Cuenco de cerámica con engobe, con una iguana modelada en la tapa. Procede de la región de Nicoya Sur.",
+   "notes": "Número de acceso 1995.72. Región o cultura según el museo: Costa Rica, Southern Nicoya region.",
+   "image": {
+    "url": "/media/cma-1995-72.webp",
+    "thumb": "/media/cma-1995-72-sm.webp",
+    "alt": "Cuenco con tapa e iguana, Costa Rica, Southern Nicoya region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1995.72",
+    "width": 965,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Cuenco con tapa e iguana (1995.72)",
+     "url": "https://clevelandart.org/art/1995.72"
+    }
+   ]
+  },
+  {
+   "id": "cma-1990-165",
+   "title": "Cabeza de maza",
+   "artists": [
+    "precolombino-cr"
+   ],
+   "technique": "escultura/piedra",
+   "year": "300–500 d. C.",
+   "dimensions": "4,2 × 7,3 × 13,6 cm",
+   "theme": "otros",
+   "keywords": [
+    "Piedra",
+    "Ceremonial"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Cabeza de maza ceremonial de piedra gris, picada y pulida.",
+   "notes": "Número de acceso 1990.165. Región o cultura según el museo: Costa Rica.",
+   "image": {
+    "url": "/media/cma-1990-165.webp",
+    "thumb": "/media/cma-1990-165-sm.webp",
+    "alt": "Cabeza de maza, Costa Rica",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1990.165",
+    "width": 1263,
+    "height": 765
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Cabeza de maza (1990.165)",
+     "url": "https://clevelandart.org/art/1990.165"
+    }
+   ]
+  },
+  {
+   "id": "cma-1972-4",
+   "title": "Colgante en forma de hacha",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "escultura/piedra",
+   "year": "ca. 300 a. C.–600 d. C.",
+   "dimensions": "15,2 × 5,4 cm",
+   "theme": "otros",
+   "keywords": [
+    "Jade",
+    "Colgante",
+    "Gran Nicoya"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Colgante de jadeíta con forma de hacha, de la región de Nicoya Sur.",
+   "notes": "Número de acceso 1972.4. Región o cultura según el museo: Costa Rica, Southern Nicoya region.",
+   "image": {
+    "url": "/media/cma-1972-4.webp",
+    "thumb": "/media/cma-1972-4-sm.webp",
+    "alt": "Colgante en forma de hacha, Costa Rica, Southern Nicoya region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1972.4",
+    "width": 631,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante en forma de hacha (1972.4)",
+     "url": "https://clevelandart.org/art/1972.4"
+    }
+   ]
+  },
+  {
+   "id": "cma-1949-469",
+   "title": "Cabeza de maza: felino",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "escultura/piedra",
+   "year": "ca. 300 a. C.–600 d. C.",
+   "dimensions": "8,8 × 7,7 × 10,6 cm",
+   "theme": "animales",
+   "keywords": [
+    "Jaguar",
+    "Piedra",
+    "Ceremonial"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Cabeza de maza ceremonial con forma de felino, posiblemente un jaguar.",
+   "notes": "Número de acceso 1949.469. Región o cultura según el museo: Costa Rica, Southern Nicoya region.",
+   "image": {
+    "url": "/media/cma-1949-469.webp",
+    "thumb": "/media/cma-1949-469-sm.webp",
+    "alt": "Cabeza de maza: felino, Costa Rica, Southern Nicoya region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1949.469",
+    "width": 1061,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Cabeza de maza: felino (1949.469)",
+     "url": "https://clevelandart.org/art/1949.469"
+    }
+   ]
+  },
+  {
+   "id": "cma-1943-290",
+   "title": "Colgante de langosta",
+   "artists": [
+    "diquis"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 1000–1500",
+   "dimensions": "8,3 × 5,8 cm",
+   "theme": "animales",
+   "keywords": [
+    "Oro",
+    "Langosta",
+    "Diquís"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Colgante de oro fundido con forma de langosta, de la región del Diquís.",
+   "notes": "Número de acceso 1943.290. Región o cultura según el museo: Costa Rica, Diquís region, 11th-16th century.",
+   "image": {
+    "url": "/media/cma-1943-290.webp",
+    "thumb": "/media/cma-1943-290-sm.webp",
+    "alt": "Colgante de langosta, Costa Rica, Diquís region, 11th-16th century",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1943.290",
+    "width": 900,
+    "height": 806
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante de langosta (1943.290)",
+     "url": "https://clevelandart.org/art/1943.290"
+    }
+   ]
+  },
+  {
+   "id": "cma-1951-442",
+   "title": "Colgante de figura con dos cabezas de ave",
+   "artists": [
+    "diquis"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 1000–1500",
+   "dimensions": "7,2 × 9,4 cm",
+   "theme": "figura-humana",
+   "keywords": [
+    "Oro",
+    "Aves",
+    "Diquís"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Figura de oro fundido y martillado con dos cabezas de ave, de la región del Diquís.",
+   "notes": "Número de acceso 1951.442. Región o cultura según el museo: Costa Rica, Diquís region, 11th-16th century.",
+   "image": {
+    "url": "/media/cma-1951-442.webp",
+    "thumb": "/media/cma-1951-442-sm.webp",
+    "alt": "Colgante de figura con dos cabezas de ave, Costa Rica, Diquís region, 11th-16th century",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1951.442",
+    "width": 1093,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante de figura con dos cabezas de ave (1951.442)",
+     "url": "https://clevelandart.org/art/1951.442"
+    }
+   ]
+  },
+  {
+   "id": "cma-1948-18",
+   "title": "Colgante de figura con cabeza animal",
+   "artists": [
+    "diquis"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 1000–1550",
+   "dimensions": "8,7 × 9 × 3,1 cm",
+   "theme": "figura-humana",
+   "keywords": [
+    "Oro",
+    "Diquís"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Colgante de oro fundido: figura humana con cabeza de animal.",
+   "notes": "Número de acceso 1948.18. Región o cultura según el museo: Costa Rica, Diquís region, 11th-16th century.",
+   "image": {
+    "url": "/media/cma-1948-18.webp",
+    "thumb": "/media/cma-1948-18-sm.webp",
+    "alt": "Colgante de figura con cabeza animal, Costa Rica, Diquís region, 11th-16th century",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1948.18",
+    "width": 1102,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante de figura con cabeza animal (1948.18)",
+     "url": "https://clevelandart.org/art/1948.18"
+    }
+   ]
+  },
+  {
+   "id": "cma-1952-266",
+   "title": "Jaguar",
+   "artists": [
+    "precolombino-cr"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 1000–1500",
+   "dimensions": "11,6 × 4,8 cm",
+   "theme": "animales",
+   "keywords": [
+    "Oro",
+    "Jaguar"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Pequeña figura de jaguar en oro.",
+   "notes": "Número de acceso 1952.266. Región o cultura según el museo: Costa Rica.",
+   "image": {
+    "url": "/media/cma-1952-266.webp",
+    "thumb": "/media/cma-1952-266-sm.webp",
+    "alt": "Jaguar, Costa Rica",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1952.266",
+    "width": 1196,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Jaguar (1952.266)",
+     "url": "https://clevelandart.org/art/1952.266"
+    }
+   ]
+  },
+  {
+   "id": "cma-1949-194",
+   "title": "Cabeza de maza: ave",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "escultura/piedra",
+   "year": "300 a. C.–600 d. C.",
+   "theme": "animales",
+   "keywords": [
+    "Aves",
+    "Piedra",
+    "Ceremonial"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Cabeza de maza ceremonial con forma de ave, posiblemente un pavón macho.",
+   "notes": "Número de acceso 1949.194. Región o cultura según el museo: Costa Rica, Southern Nicoya region.",
+   "image": {
+    "url": "/media/cma-1949-194.webp",
+    "thumb": "/media/cma-1949-194-sm.webp",
+    "alt": "Cabeza de maza: ave, Costa Rica, Southern Nicoya region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1949.194",
+    "width": 1191,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Cabeza de maza: ave (1949.194)",
+     "url": "https://clevelandart.org/art/1949.194"
+    }
+   ]
+  },
+  {
+   "id": "cma-1954-148",
+   "title": "Colgante de ave",
+   "artists": [
+    "vertiente-atlantica"
+   ],
+   "technique": "escultura/piedra",
+   "year": "ca. 300 a. C.–600 d. C.",
+   "dimensions": "4,3 × 3 × 4,9 cm",
+   "theme": "animales",
+   "keywords": [
+    "Jade",
+    "Aves",
+    "Vertiente Atlántica"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Colgante de jadeíta con forma de ave rapaz, de la Vertiente Atlántica.",
+   "notes": "Número de acceso 1954.148. Región o cultura según el museo: Costa Rica, Atlantic Watershed region.",
+   "image": {
+    "url": "/media/cma-1954-148.webp",
+    "thumb": "/media/cma-1954-148-sm.webp",
+    "alt": "Colgante de ave, Costa Rica, Atlantic Watershed region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1954.148",
+    "width": 1132,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante de ave (1954.148)",
+     "url": "https://clevelandart.org/art/1954.148"
+    }
+   ]
+  },
+  {
+   "id": "cma-1950-417",
+   "title": "Ornamento de máscara",
+   "artists": [
+    "diquis"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 700–1550",
+   "dimensions": "11,9 × 11,2 × 2,5 cm",
+   "theme": "figura-humana",
+   "keywords": [
+    "Oro",
+    "Máscara",
+    "Diquís"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Ornamento de oro martillado y recortado, de la cuenca del río Grande de Térraba.",
+   "notes": "Número de acceso 1950.417. Región o cultura según el museo: Southern Costa Rica, (Rio Grande de Térraba, Diquís Region), Diquís Style, 8th-16th Century.",
+   "image": {
+    "url": "/media/cma-1950-417.webp",
+    "thumb": "/media/cma-1950-417-sm.webp",
+    "alt": "Ornamento de máscara, Southern Costa Rica, (Rio Grande de Térraba, Diquís Region), Diquís Style, 8th-16th Century",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1950.417",
+    "width": 922,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Ornamento de máscara (1950.417)",
+     "url": "https://clevelandart.org/art/1950.417"
+    }
+   ]
+  },
+  {
+   "id": "cma-1969-108",
+   "title": "Vasija: jaguar",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "ceramica",
+   "year": "ca. 1000–1550",
+   "dimensions": "34,6 × 27 × 27,6 cm",
+   "theme": "animales",
+   "keywords": [
+    "Jaguar",
+    "Cerámica policroma",
+    "Pataky"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Vasija de cerámica con engobe en estilo policromo Pataky, con rasgos de jaguar.",
+   "notes": "Número de acceso 1969.108. Región o cultura según el museo: Costa Rica, Southern Nicoya region, Pataky Polychrome style.",
+   "image": {
+    "url": "/media/cma-1969-108.webp",
+    "thumb": "/media/cma-1969-108-sm.webp",
+    "alt": "Vasija: jaguar, Costa Rica, Southern Nicoya region, Pataky Polychrome style",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1969.108",
+    "width": 675,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Vasija: jaguar (1969.108)",
+     "url": "https://clevelandart.org/art/1969.108"
+    }
+   ]
+  },
+  {
+   "id": "cma-1964-34",
+   "title": "Piedra de moler con jaguar",
+   "artists": [
+    "vertiente-atlantica"
+   ],
+   "technique": "escultura/piedra",
+   "year": "ca. 1000–1550",
+   "dimensions": "16 × 22 × 43,5 cm",
+   "theme": "animales",
+   "keywords": [
+    "Jaguar",
+    "Metate",
+    "Piedra"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Piedra de moler tallada con forma de jaguar, de la Vertiente Atlántica.",
+   "notes": "Número de acceso 1964.34. Región o cultura según el museo: Costa Rica, Atlantic Watershed region.",
+   "image": {
+    "url": "/media/cma-1964-34.webp",
+    "thumb": "/media/cma-1964-34-sm.webp",
+    "alt": "Piedra de moler con jaguar, Costa Rica, Atlantic Watershed region",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1964.34",
+    "width": 1162,
+    "height": 893
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Piedra de moler con jaguar (1964.34)",
+     "url": "https://clevelandart.org/art/1964.34"
+    }
+   ]
+  },
+  {
+   "id": "cma-1971-165",
+   "title": "Metate",
+   "artists": [
+    "gran-nicoya"
+   ],
+   "technique": "escultura/piedra",
+   "year": "1200–1500",
+   "dimensions": "26,7 × 54,6 × 26,7 cm",
+   "theme": "otros",
+   "keywords": [
+    "Metate",
+    "Piedra volcánica",
+    "Guanacaste"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Metate de piedra volcánica gris de la costa noroeste de Guanacaste.",
+   "notes": "Número de acceso 1971.165. Región o cultura según el museo: Costa Rica, Guanacaste, northwest coast.",
+   "image": {
+    "url": "/media/cma-1971-165.webp",
+    "thumb": "/media/cma-1971-165-sm.webp",
+    "alt": "Metate, Costa Rica, Guanacaste, northwest coast",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1971.165",
+    "width": 1263,
+    "height": 817
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Metate (1971.165)",
+     "url": "https://clevelandart.org/art/1971.165"
+    }
+   ]
+  },
+  {
+   "id": "cma-1962-254",
+   "title": "Colgante de venado comiendo maíz",
+   "artists": [
+    "diquis"
+   ],
+   "technique": "orfebreria",
+   "year": "ca. 1000–1550",
+   "dimensions": "5,4 × 9,6 × 4,8 cm",
+   "theme": "animales",
+   "keywords": [
+    "Oro",
+    "Venado",
+    "Maíz",
+    "Diquís"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Colgante de oro fundido: un venado que come maíz. Estilo Diquís.",
+   "notes": "Número de acceso 1962.254. Región o cultura según el museo: Southern Costa Rica, (Diquís Region), Diquís Style, 11th-16th century.",
+   "image": {
+    "url": "/media/cma-1962-254.webp",
+    "thumb": "/media/cma-1962-254-sm.webp",
+    "alt": "Colgante de venado comiendo maíz, Southern Costa Rica, (Diquís Region), Diquís Style, 11th-16th century",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/1962.254",
+    "width": 1263,
+    "height": 848
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Colgante de venado comiendo maíz (1962.254)",
+     "url": "https://clevelandart.org/art/1962.254"
+    }
+   ]
+  },
+  {
+   "id": "cma-2022-342",
+   "title": "Niños en semicírculo",
+   "artists": [
+    "fotografo-desconocido"
+   ],
+   "technique": "fotografia",
+   "year": "década de 1910",
+   "dimensions": "15 × 23,9 cm",
+   "theme": "figura-humana",
+   "keywords": [
+    "Niñez",
+    "Fotografía"
+   ],
+   "collection": "The Cleveland Museum of Art",
+   "description": "Fotografía de un grupo de niñas y niños dispuestos en semicírculo, con una niña al centro.",
+   "notes": "Número de acceso 2022.342. Región o cultura según el museo: Costa Rica.",
+   "image": {
+    "url": "/media/cma-2022-342.webp",
+    "thumb": "/media/cma-2022-342-sm.webp",
+    "alt": "Niños en semicírculo, Costa Rica",
+    "credit": "The Cleveland Museum of Art, acceso abierto",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.es",
+    "source": "https://clevelandart.org/art/2022.342",
+    "width": 900,
+    "height": 560
+   },
+   "sources": [
+    {
+     "label": "The Cleveland Museum of Art · Niños en semicírculo (2022.342)",
+     "url": "https://clevelandart.org/art/2022.342"
+    }
+   ],
+   "yearNum": 1910
   }
  ],
  "techniques": [

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
-import { Wordmark } from "./Wordmark";
+import { Logotipo } from "./Logotipo";
 import { NAV } from "@/lib/nav";
 
 
@@ -42,9 +42,9 @@ export function Masthead() {
 
   return (
     <header ref={root} className="masthead sticky top-0 z-40 border-b border-rule bg-paper/92 backdrop-blur-md no-print">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-4 md:px-6">
+      <div className="mx-auto flex h-16 max-w-[1280px] sm:h-[72px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="shrink-0 text-ink" aria-label="arte.cr, inicio">
-          <Wordmark className="text-[1.85rem]" />
+          <Logotipo subtitulo="sm" className="text-ink" />
         </Link>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 lg:block">
           <ul className="flex items-center gap-5 font-sans text-[0.84rem]">
@@ -53,7 +53,7 @@ export function Masthead() {
                 <Link
                   href={item.href}
                   aria-current={active(item.match) ? "page" : undefined}
-                  className="relative py-1 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-siena after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+                  className="relative py-1 text-ink-2 transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-[3px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-rojo after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
                 >
                   {item.label}
                 </Link>
@@ -67,7 +67,8 @@ export function Masthead() {
             onClick={() => toggle("search")}
             aria-expanded={panel === "search"}
             aria-controls="panel-busqueda"
-            className="inline-flex h-9 items-center gap-2 rounded-full px-3 font-sans text-[0.84rem] text-ink-2 hover:bg-paper-2 hover:text-ink"
+            aria-label={panel === "search" ? "Cerrar búsqueda" : "Buscar"}
+            className="inline-flex h-9 items-center gap-2 rounded-[2px] px-3 font-sans text-[0.84rem] text-ink-2 hover:bg-paper-2 hover:text-ink"
           >
             {panel === "search" ? <X size={16} aria-hidden /> : <Search size={16} aria-hidden />}
             <span className="hidden sm:inline">Buscar</span>
@@ -79,7 +80,7 @@ export function Masthead() {
             aria-expanded={panel === "menu"}
             aria-controls="panel-menu"
             aria-label={panel === "menu" ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-2 hover:bg-paper-2 hover:text-ink lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-2 hover:bg-paper-2 hover:text-ink lg:hidden"
           >
             {panel === "menu" ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
@@ -115,7 +116,7 @@ export function Masthead() {
                   <Link
                     href={item.href}
                     aria-current={active(item.match) ? "page" : undefined}
-                    className="flex items-baseline justify-between border-b border-rule py-3 font-display text-2xl text-ink aria-[current=page]:text-siena"
+                    className="flex items-baseline justify-between border-b border-rule py-3 font-display text-2xl text-ink aria-[current=page]:text-rojo"
                   >
                     {item.label}
                   </Link>

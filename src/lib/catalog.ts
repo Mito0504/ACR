@@ -78,7 +78,11 @@ function build(data: CatalogData): Catalog {
   let max = -Infinity;
 
   for (const w of works) {
-    for (const a of w.artists) worksByArtist.set(a, [...(worksByArtist.get(a) ?? []), w]);
+    for (const a of w.artists) {
+      const byArtist = worksByArtist.get(a);
+      if (byArtist) byArtist.push(w);
+      else worksByArtist.set(a, [w]);
+    }
     if (w.technique) {
       const [family] = w.technique.split("/");
       byTechnique.set(family, (byTechnique.get(family) ?? 0) + 1);
@@ -165,6 +169,7 @@ export const artistHref = (id: string) => `/artistas/${id}`;
 export const techniqueHref = (path: string) => `/tecnicas/${path}`;
 export const themeHref = (slug: string) => `/tematicas/${slug}`;
 export const keywordHref = (name: string) => `/palabras-clave/${slugify(name)}`;
+export const decadeHref = (decade: number) => `/obras-por-anio?desde=${decade}&hasta=${decade + 9}&orden=anio-asc`;
 
 export function lifeSpan(a: Artist) {
   if (!a.born && !a.died) return "";

@@ -6,7 +6,12 @@ export interface Source {
 export interface ImageRef {
   url: string;
   thumb?: string;
+  /** Original archivado con permiso de publicación. Se solicita al ampliar o descargar. */
+  original?: string;
   alt: string;
+  /** Medidas en píxeles de la imagen principal: dan la proporción sin recortar. */
+  width?: number;
+  height?: number;
   credit?: string;
   license?: string;
   licenseUrl?: string;
