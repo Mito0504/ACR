@@ -1,0 +1,789 @@
+{
+  "artistas": {
+    "100012": "caballero-jose-manuel",
+    "100086": "soto-zulay",
+    "100230": "fernandez-serrataco-federico",
+    "100243": "stanley-rodolfo",
+    "100245": "stradtmann-gisela",
+    "100274": "solis-rafael-otton",
+    "100411": "bernal-ponce-juan",
+    "100476": "revollar-rodrigo",
+    "100478": "delgado-luis-paulino",
+    "100482": "escamez-julio",
+    "100483": "ulloa-barrenechea-ricardo",
+    "100496": "cantillo-edwin",
+    "100501": "carazo-claudio",
+    "100918": "prieto-emilia",
+    "100923": "cano-de-castro-manuel",
+    "101213": "castro-maria-eugenia-maruja",
+    "101250": "sanchez-hugo",
+    "101430": "porras-teresita",
+    "101517": "santoanastasio-magda",
+    "101574": "urena-jose-chepito",
+    "101682": "delcore-ena",
+    "101683": "redondo-maria-de-los-angeles",
+    "101693": "valenciano-adrian",
+    "101755": "saenz-guido",
+    "102000": "documental",
+    "102228": "de-la-salette-sor-maria",
+    "102351": "paynter-brothers",
+    "102395": "fernandez-u-m",
+    "102417": "pons-jaime",
+    "102428": "picado-clorito",
+    "102441": "hernandez-francisco",
+    "102454": "hernandez-andres-y-francisco-hermanos",
+    "102456": "zamora-fernando",
+    "102588": "grenas-alfredo",
+    "102596": "lehmann-walter",
+    "102601": "marten-dora",
+    "102614": "villegas-wilbert",
+    "102721": "brenes-alberto",
+    "102805": "figueroa-jose-maria",
+    "103109": "saenz-gonzalez-luisa",
+    "103361": "cespedes-amando",
+    "103377": "moya-barahona-carlos",
+    "103459": "casa-del-artista",
+    "103527": "wille-emilio",
+    "103606": "arguello-manuel",
+    "103654": "araujo-de-artinano-lastenia",
+    "103909": "ulloa-baez-francisco",
+    "104366": "roa-escadon-romualdo",
+    "104547": "vargas-dora",
+    "104607": "arroyo-manuel-antonio",
+    "104630": "arguello-wenceslao",
+    "104716": "paramo-santiago",
+    "104833": "bermudez-jose-extranjero",
+    "104857": "lepiz-rafael",
+    "104900": "hoey-eduard",
+    "104902": "morgan-henry",
+    "104913": "siemon-otto",
+    "104940": "bolandi-walter",
+    "104945": "roa-mario",
+    "104955": "robert-felix",
+    "104968": "bracci-alvaro",
+    "105128": "r-de-peon",
+    "105167": "oersted-u-orsted-extranjero",
+    "105172": "desconocido",
+    "105176": "lothrop-samuel-kirkland-extranjero",
+    "105178": "bates-henry-walter-extranjero",
+    "105181": "cederquist-j-extranjero",
+    "105182": "rodriguez-rafael-lucas",
+    "105189": "vargas-lujan-g",
+    "105192": "leslie-frank-extranjero",
+    "105208": "harpers-weekly-extranjero",
+    "105251": "desconocido",
+    "105256": "bolanos-patrick-extranjero",
+    "105258": "mc-donough-james-extranjero",
+    "105262": "dgh-extranjero",
+    "105265": "photo-inc-co-ny-extranjero",
+    "105271": "spoberg-extranjero",
+    "105285": "falander-i-extranjero",
+    "105315": "de-saussure-henry-extranjero",
+    "105316": "duval-eug-extranjero",
+    "105342": "bateman-james-extranjero",
+    "105683": "badilla-crisanto",
+    "105695": "fernandez-hortensia",
+    "105711": "ulloa-garay-ricardo",
+    "105765": "saenz-de-langlois-flora",
+    "105873": "lehner-felipe",
+    "105891": "salazar",
+    "105917": "rodo",
+    "106685": "benavidez-jorge",
+    "106801": "hine-ana-griselda",
+    "106983": "fonseca-boraschi-cecilia",
+    "107442": "patrimonio-cultural-escultorico",
+    "107456": "teatro-nacional",
+    "107511": "lines-de-scaglietti-sonia",
+    "107514": "ferrario-carlo",
+    "107516": "carrier-belleuse-louis-extranjero",
+    "107522": "hanhart-micheal-extranjero",
+    "107526": "brennan-extranjero",
+    "107527": "fenn-harry-extranjero",
+    "107529": "keulemans-jg-extranjero",
+    "107530": "gunther-albert-clg-extranjero",
+    "107531": "withers-augusta-innes-extranjero",
+    "107532": "seg-extranjero",
+    "107533": "hansen-e-extranjero",
+    "107534": "berjeau-c-extranjero",
+    "107535": "edmonds-so-c-extranjero",
+    "107536": "distant-w-l-extranjero-0",
+    "107537": "vancouver-george-extranjero",
+    "107538": "smit-j-extranjero",
+    "107539": "bovallius-carl-extranjero-0",
+    "107540": "meyer-x-w-extranjero",
+    "107543": "pepin-donat-jean-extranjero",
+    "107544": "purkiss-w-extranjero",
+    "107663": "pirodom-eugenio-extranjero",
+    "107666": "arguello-emilio",
+    "107668": "herrera-amighetti-grace",
+    "107698": "cabezas-victoria",
+    "107710": "jimenez-aquiles",
+    "107734": "calvo-fernando",
+    "107744": "brenes-miguel-angel",
+    "107765": "piraino-pietro-extranjero",
+    "107768": "feyen-jacques-eugene-extranjero",
+    "107769": "grupo-taller",
+    "107794": "espinoza-rudy",
+    "107817": "con-wong-isidro",
+    "107845": "ramos-domingo",
+    "107854": "paez-ramon-extranjero",
+    "107892": "herrera-fabio",
+    "107962": "bell-john-extranjero",
+    "107963": "froli-adriatico",
+    "107969": "palacios-cabello-eloy-extranjero",
+    "108046": "benzoni-girolamo-extranjero",
+    "108074": "gongora-federico",
+    "108099": "alfaro-anastasio",
+    "108180": "parra-mario",
+    "108198": "thompson-elizabeth",
+    "108211": "blanco-grace",
+    "108289": "jimenez-marisel",
+    "108316": "fontanarrosa-blanca",
+    "108338": "prado-mariano",
+    "108851": "artavia-lilly",
+    "108863": "capurro-pietro",
+    "108865": "zuniga-javier",
+    "108868": "ferrario-carlo",
+    "108880": "fontana-roberto",
+    "108894": "villa-alejandro",
+    "108987": "bignami-vespaciano-extranjero",
+    "109006": "castaneda-carlos-extranjero",
+    "109015": "barracosa-megra-eduardo",
+    "109342": "rc-extranjero",
+    "109345": "alejandro-villa-extranjero",
+    "109362": "herbruger-f-c",
+    "109372": "vargas-jorge-manuel",
+    "109374": "aguilar-marco-aurelio",
+    "109386": "indoni-filippo-extranjero",
+    "109403": "museo-filatelico",
+    "109411": "rodriguez-rebeca",
+    "109412": "lara-gonzalez-angel",
+    "109559": "quesada-macedonio",
+    "109580": "grupo-totem",
+    "109583": "gonzalez-alvarez-gerardo",
+    "109690": "patrimonio-arquitectonico",
+    "109974": "dengo-obregon-omar",
+    "110801": "facio-margarita",
+    "112931": "hernandez-miguel",
+    "113179": "santos-carmen",
+    "113308": "bornemann-hartwig-extranjero",
+    "113324": "jimenez-deredia-jorge",
+    "113627": "cabrera-roberto",
+    "113643": "zeledon-flora",
+    "113674": "fonseca-cecilia",
+    "113675": "froli-adriatico",
+    "113704": "grasa-teresa",
+    "114094": "pretiz-loida",
+    "114266": "gonzalez-leonel",
+    "114317": "vargas-manuel",
+    "114318": "molina-dunia",
+    "114405": "mendez-oscar",
+    "114492": "chacon-luis",
+    "114709": "saenz-gonzalez-rafael",
+    "115003": "borrase-carmen",
+    "115746": "robles-eladio-selbor",
+    "115971": "vargas-salustio",
+    "116011": "simiani-francisco",
+    "116060": "zeledon-nestor",
+    "116072": "padilla-vanston-conor",
+    "116109": "j-montero",
+    "116420": "marten-ana-isabel",
+    "116448": "wills-brothers-extranjero",
+    "116455": "astorga-leda",
+    "116459": "villalobos-alejandro",
+    "116482": "camacho-juan-carlos",
+    "116486": "lizano-roberto",
+    "116487": "ortiz-paulina",
+    "116504": "arrieta-pedro",
+    "116542": "urbina-florencia",
+    "116971": "canossa",
+    "117069": "alsina",
+    "117162": "naranjo-carmen",
+    "117176": "maffioli-mario",
+    "117179": "grupo-bocaraca",
+    "117180": "rojas-jose-miguel",
+    "117318": "casafont-miguel",
+    "117319": "fontanarrosa-ruiz-blanca",
+    "117428": "sunye-joaquin-extranjero",
+    "118252": "porras-guillermo-chino",
+    "118267": "correa-leonidas",
+    "118334": "montealegre-rafael",
+    "118383": "guier-ivette",
+    "118417": "palacios-y-cabello-eloy",
+    "118421": "paul-meredith",
+    "118539": "truque-de-arguedas-clemencia",
+    "118567": "garita-rolando",
+    "118589": "herbruger-f-c",
+    "118636": "sunyer-joaquin-extranjero",
+    "118691": "rovescalli-antonio-extranjero",
+    "118721": "ramirez-juan-luis",
+    "118724": "montealegre-mariano",
+    "118741": "coto-esteban",
+    "118810": "pino-georgina",
+    "118817": "lyon-laura",
+    "118852": "barrantes-jose-maria",
+    "119046": "baixench",
+    "119284": "llach-luis",
+    "119320": "tenca-francisco",
+    "119324": "jimenez-bonefil-lesmes",
+    "119412": "arguello-rodrigo",
+    "94380": "bigot-aquiles",
+    "94393": "pacheco-fausto",
+    "94410": "ortiz-pedro",
+    "94425": "span-emil",
+    "94459": "fournier-fabio",
+    "94463": "claro-jose",
+    "94478": "morales-alvarado-gonzalo",
+    "94485": "povedano-tomas",
+    "94491": "echandi-enrique",
+    "94533": "zeledon-guzman-nestor",
+    "94542": "fortino-lorenzo",
+    "94557": "amighetti-francisco",
+    "94615": "ycaza-alberto",
+    "94655": "etheridge-henry",
+    "94664": "bierig-alex",
+    "94673": "jimenez-ezequiel",
+    "94696": "montealegre-fernando",
+    "94834": "bertheau-margarita",
+    "94848": "bonilla-juan-ramon",
+    "94856": "carballo-fernando",
+    "94860": "chacon-juan-rafael",
+    "94867": "daell-luis",
+    "94873": "de-la-guardia-wenceslao",
+    "94885": "diaz-hugo",
+    "94909": "fernandez-lola",
+    "94913": "fernandez-rafael-rafa",
+    "94920": "gallardo-jorge",
+    "94929": "gonzalez-de-saenz-luisa",
+    "94962": "sanchez-juan-manuel",
+    "94971": "zuniga-francisco",
+    "94979": "gonzalez-manuel-de-la-cruz",
+    "95007": "fournier-cristina",
+    "95018": "serra-paolo",
+    "95034": "bermudez-victor-manuel",
+    "95040": "rudd-harrison-nathaniel",
+    "95110": "chavarria-lisimaco",
+    "95134": "jimenez-guillermo",
+    "95274": "gutierrez-fadrique",
+    "95282": "sancho-jose",
+    "95291": "villegas-olger",
+    "95327": "soto-harrison-fernando",
+    "95366": "valverde-cesar",
+    "95391": "rodriguez-juan-luis",
+    "95422": "dobles-alejo",
+    "95428": "chinchilla-antolin",
+    "95445": "alsleben-hans",
+    "95569": "morales-saurez-gonzalo",
+    "95579": "salazar-quesada-jose-francisco",
+    "95583": "sanvicente-roberto",
+    "95662": "zeledon-varela-nestor",
+    "95666": "garita-disifredo",
+    "95668": "salazar-herrera-carlos",
+    "95669": "saenz-adolfo",
+    "95739": "lujan-flora",
+    "95866": "langenberg-gustave",
+    "95881": "jimenez-max",
+    "95890": "garcia-rafael-angel-felo",
+    "95900": "lopez-escarre-jose-luis",
+    "95913": "alvarado-francisco",
+    "95927": "cumplido-juan",
+    "96053": "valerio-jose",
+    "96071": "gonzalez-alvarado-mario",
+    "96095": "gonzalez-feo-mario",
+    "96123": "castro-angela",
+    "96146": "castro-maria-aurelia",
+    "96236": "yglesias-frank",
+    "96324": "zuniga-rodriguez-manuel-maria",
+    "96396": "loria-esmeralda",
+    "96422": "zeller-de-peralta-lolita",
+    "96512": "esquivel-maria-de-los-angeles",
+    "96516": "ranucci-lucio",
+    "96532": "baixench-pablo",
+    "96706": "gomez-miralles-manuel",
+    "96720": "rodriguez-ruiz-francisco-paco",
+    "96755": "valiente-francisco",
+    "96779": "steiner-alejandro",
+    "96806": "povedano-cinta",
+    "96816": "montalto-adelita",
+    "96873": "herrero-carlos",
+    "96909": "montagne-elena-de",
+    "96951": "laporte-gilbert",
+    "97016": "venegas-carlomagno",
+    "97128": "durini-francisco",
+    "97133": "portuguez-fucigna-john",
+    "97161": "quiros-teodorico",
+    "97334": "siebe-gisela",
+    "97340": "kliefoth-richard-extranjero",
+    "97460": "solano-noe",
+    "97581": "gonzalez-hernan",
+    "97795": "apuy-otto",
+    "97798": "beeche-angela",
+    "97847": "vanston-doreen-dairine-en-irlanda",
+    "97963": "escuela-nacional-de-bellas-artes",
+    "97964": "pacheco-angela",
+    "97976": "moya-rigoberto",
+    "97983": "gomez-margarita",
+    "97990": "umana-luis",
+    "98058": "fonseca-harold",
+    "98085": "zeller-maruja",
+    "98125": "berrocal-jose-alberto",
+    "98137": "kreysa-tanya",
+    "98266": "grupo-8",
+    "98308": "poveda-carlos",
+    "98428": "barboza-carlos",
+    "98442": "rojas-sequeira-jose",
+    "98503": "mendez-alcides",
+    "98542": "hine-enrique-manolito",
+    "98645": "brenes-carlota-pseudonimo-literario-milanes-blanca",
+    "98654": "solera-julio",
+    "98808": "calderon-prospero",
+    "99007": "sandoval-ernesto",
+    "99008": "zeledon-marco-tulio",
+    "99012": "andre-alice",
+    "99085": "jimenez-claudia-maria",
+    "99090": "bonilla-lydio",
+    "99115": "romero-sonia",
+    "99208": "pinto-floria",
+    "99253": "taller-de-los-zamora",
+    "99260": "huertas-castro-gilberto",
+    "99262": "huertas-lopez-verny",
+    "99414": "quesada-margarita",
+    "99418": "espinach-olga",
+    "99423": "gordienko-xenia",
+    "99429": "pastor-cecilia",
+    "99533": "bolandi-dinorah",
+    "99555": "feron-louis",
+    "99579": "menghius-eginhard",
+    "99584": "mora-gonzalez-juan",
+    "99595": "rodriguez-cruz-manuel-lico",
+    "99696": "bakit-oscar",
+    "99811": "crespi-pachita",
+    "99984": "morales-ricardo-chino"
+  },
+  "aliasArtistas": {
+    "amighetti-francisco": "francisco-amighetti",
+    "bertheau-margarita": "margarita-bertheau",
+    "bonilla-juan-ramon": "juan-ramon-bonilla",
+    "carrier-belleuse-louis-extranjero": "louis-robert-carrier-belleuse",
+    "echandi-enrique": "enrique-echandi",
+    "gonzalez-manuel-de-la-cruz": "manuel-de-la-cruz-gonzalez",
+    "jimenez-max": "max-jimenez",
+    "povedano-tomas": "tomas-povedano",
+    "quiros-teodorico": "teodorico-quiros",
+    "ranucci-lucio": "lucio-ranucci",
+    "span-emil": "emil-span"
+  },
+  "tecnicas": [
+    {
+      "id": "27364",
+      "path": "arquitectura",
+      "name": "Arquitectura"
+    },
+    {
+      "id": "27365",
+      "path": "ceramica",
+      "name": "Cerámica"
+    },
+    {
+      "id": "27366",
+      "path": "dibujo",
+      "name": "Dibujo"
+    },
+    {
+      "id": "27367",
+      "path": "dibujo/carboncillo",
+      "name": "Carboncillo"
+    },
+    {
+      "id": "54515",
+      "path": "dibujo/ilustracion",
+      "name": "Ilustración"
+    },
+    {
+      "id": "27368",
+      "path": "dibujo/lapiz",
+      "name": "Lápiz"
+    },
+    {
+      "id": "27369",
+      "path": "dibujo/mixta",
+      "name": "Mixta"
+    },
+    {
+      "id": "27370",
+      "path": "dibujo/tinta",
+      "name": "Tinta"
+    },
+    {
+      "id": "27405",
+      "path": "dibujo/otros",
+      "name": "Otros"
+    },
+    {
+      "id": "27371",
+      "path": "escultura",
+      "name": "Escultura"
+    },
+    {
+      "id": "27372",
+      "path": "escultura/ensamble",
+      "name": "Ensamble"
+    },
+    {
+      "id": "27373",
+      "path": "escultura/forja",
+      "name": "Forja"
+    },
+    {
+      "id": "27374",
+      "path": "escultura/fundicion",
+      "name": "Fundición"
+    },
+    {
+      "id": "27375",
+      "path": "escultura/instalacion",
+      "name": "Instalación"
+    },
+    {
+      "id": "27376",
+      "path": "escultura/mixta",
+      "name": "Mixta"
+    },
+    {
+      "id": "27377",
+      "path": "escultura/modelado",
+      "name": "Modelado"
+    },
+    {
+      "id": "27378",
+      "path": "escultura/talla",
+      "name": "Talla"
+    },
+    {
+      "id": "27404",
+      "path": "escultura/otros",
+      "name": "Otros"
+    },
+    {
+      "id": "27379",
+      "path": "fotografia",
+      "name": "Fotografía"
+    },
+    {
+      "id": "27380",
+      "path": "grabado",
+      "name": "Grabado"
+    },
+    {
+      "id": "27381",
+      "path": "grabado/impreso",
+      "name": "Impreso"
+    },
+    {
+      "id": "27382",
+      "path": "grabado/intaglio",
+      "name": "Intaglio"
+    },
+    {
+      "id": "27383",
+      "path": "grabado/litografia",
+      "name": "Litografía"
+    },
+    {
+      "id": "27384",
+      "path": "grabado/metal",
+      "name": "Metal"
+    },
+    {
+      "id": "27385",
+      "path": "grabado/monotipia",
+      "name": "Monotípia"
+    },
+    {
+      "id": "27386",
+      "path": "grabado/offset",
+      "name": "Offset"
+    },
+    {
+      "id": "27387",
+      "path": "grabado/serigrafia",
+      "name": "Serigrafía"
+    },
+    {
+      "id": "27388",
+      "path": "grabado/xilografia",
+      "name": "Xilografía"
+    },
+    {
+      "id": "27406",
+      "path": "grabado/otros",
+      "name": "Otros"
+    },
+    {
+      "id": "27389",
+      "path": "mural",
+      "name": "Mural"
+    },
+    {
+      "id": "27398",
+      "path": "orfebreria",
+      "name": "Orfebrería"
+    },
+    {
+      "id": "27390",
+      "path": "pintura",
+      "name": "Pintura"
+    },
+    {
+      "id": "27391",
+      "path": "pintura/acrilico",
+      "name": "Acrílico"
+    },
+    {
+      "id": "27392",
+      "path": "pintura/acuarela",
+      "name": "Acuarela"
+    },
+    {
+      "id": "27393",
+      "path": "pintura/collage",
+      "name": "Collage"
+    },
+    {
+      "id": "27394",
+      "path": "pintura/digital",
+      "name": "Digital"
+    },
+    {
+      "id": "27395",
+      "path": "pintura/mixta",
+      "name": "Mixta"
+    },
+    {
+      "id": "27396",
+      "path": "pintura/oleo",
+      "name": "Óleo"
+    },
+    {
+      "id": "27407",
+      "path": "pintura/otros",
+      "name": "Otros"
+    },
+    {
+      "id": "27397",
+      "path": "pintura/pastel",
+      "name": "Pastel"
+    },
+    {
+      "id": "54517",
+      "path": "pintura/tempera",
+      "name": "Témpera"
+    },
+    {
+      "id": "27400",
+      "path": "textil",
+      "name": "Textil"
+    },
+    {
+      "id": "27402",
+      "path": "textil/ensamble",
+      "name": "Ensamble"
+    },
+    {
+      "id": "108200",
+      "path": "textil/otros",
+      "name": "Otros"
+    },
+    {
+      "id": "27401",
+      "path": "textil/tapiz",
+      "name": "Tapiz"
+    },
+    {
+      "id": "27399",
+      "path": "vitral",
+      "name": "Vitral"
+    },
+    {
+      "id": "27403",
+      "path": "otros",
+      "name": "Otros"
+    }
+  ],
+  "tematicas": [
+    {
+      "id": "54546",
+      "path": "abstracto",
+      "name": "Abstracto"
+    },
+    {
+      "id": "54547",
+      "path": "alegoria",
+      "name": "Alegoría"
+    },
+    {
+      "id": "54548",
+      "path": "animalistica",
+      "name": "Animalística"
+    },
+    {
+      "id": "54568",
+      "path": "arquitectura",
+      "name": "Arquitectura"
+    },
+    {
+      "id": "54549",
+      "path": "artesania",
+      "name": "Artesanía"
+    },
+    {
+      "id": "54550",
+      "path": "bodegon",
+      "name": "Bodegón"
+    },
+    {
+      "id": "54551",
+      "path": "caricatura",
+      "name": "Caricatura"
+    },
+    {
+      "id": "54552",
+      "path": "composicion-con-figura",
+      "name": "Composición con figura"
+    },
+    {
+      "id": "54553",
+      "path": "composicion-floral",
+      "name": "Composición floral"
+    },
+    {
+      "id": "54554",
+      "path": "costumbrista",
+      "name": "Costumbrista"
+    },
+    {
+      "id": "54555",
+      "path": "decorativo",
+      "name": "Decorativo"
+    },
+    {
+      "id": "54556",
+      "path": "desnudo",
+      "name": "Desnudo"
+    },
+    {
+      "id": "54557",
+      "path": "documental",
+      "name": "Documental"
+    },
+    {
+      "id": "54558",
+      "path": "historico",
+      "name": "Histórico"
+    },
+    {
+      "id": "54559",
+      "path": "ilustracion",
+      "name": "Ilustración"
+    },
+    {
+      "id": "54560",
+      "path": "interior",
+      "name": "Interior"
+    },
+    {
+      "id": "54569",
+      "path": "maternidad",
+      "name": "Maternidad"
+    },
+    {
+      "id": "54561",
+      "path": "mitologia",
+      "name": "Mitología"
+    },
+    {
+      "id": "54563",
+      "path": "paisaje",
+      "name": "Paisaje"
+    },
+    {
+      "id": "54562",
+      "path": "paisaje-marino",
+      "name": "Paisaje Marino"
+    },
+    {
+      "id": "54564",
+      "path": "paisaje-urbano",
+      "name": "Paisaje urbano"
+    },
+    {
+      "id": "54565",
+      "path": "religioso",
+      "name": "Religioso"
+    },
+    {
+      "id": "54566",
+      "path": "retrato",
+      "name": "Retrato"
+    },
+    {
+      "id": "54567",
+      "path": "otros",
+      "name": "Otros"
+    }
+  ],
+  "aliasTematicas": {
+    "alegoria": "alegorico",
+    "animalistica": "animales",
+    "composicion-floral": "floral",
+    "mitologia": "mitologico",
+    "paisaje-marino": "marina",
+    "paisaje-urbano": "escena-urbana"
+  },
+  "palabras": {
+    "94719": "cafe"
+  },
+  "obras": {
+    "/artistas/povedano-tomas/domingueando": {
+      "id": "domingueando",
+      "nodo": "113171"
+    },
+    "/artistas/echandi-enrique/quema-del-meson": {
+      "id": "la-quema-del-meson",
+      "nodo": "113032"
+    },
+    "/artistas/span-emil/paisaje-de-puntarenas": {
+      "id": "paisaje-de-puntarenas",
+      "nodo": "114450"
+    },
+    "/artistas/povedano-tomas/casa-campesina": {
+      "id": "casa-campesina",
+      "nodo": "112980"
+    },
+    "/artistas/bonilla-juan-ramon-chavarria-lisimaco/los-heroes-de-la-miseria": {
+      "id": "los-heroes-de-la-miseria",
+      "nodo": "195846"
+    },
+    "/artistas/carrier-belleuse-louis-extranjero-patrimonio-cultural-escultorico/monumento-nacional": {
+      "id": "monumento-nacional",
+      "nodo": "128391"
+    },
+    "/artistas/amighetti-francisco/revolucion-del-48-tcc-la-agricultura": {
+      "id": "la-agricultura",
+      "nodo": "112263"
+    },
+    "/artistas/ranucci-lucio/la-segunda-republica-mural-para-el-aeropuerto-juan-santamaria": {
+      "id": "la-segunda-republica",
+      "nodo": "119582"
+    },
+    "/artistas/jimenez-max/el-domador-de-pulgas": {
+      "id": "el-domador-de-pulgas-xilografia",
+      "nodo": "113308"
+    }
+  },
+  "paginas": {
+    "77386": "/",
+    "6977": "/acerca-de-pincel",
+    "6978": "/creditos"
+  }
+}

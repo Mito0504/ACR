@@ -62,5 +62,5 @@ gcloud secrets versions access latest --secret ARTE_ADMIN_PASSWORD --project <pr
 
 ## 4. Contenido inicial
 
-- **Ensayos.** El sitio arranca sin ensayos en producción. Escríbalos desde `/Mito0504`. Los ejemplos de `datos-demo/` son solo para desarrollo; para subirlos de todos modos, cópielos a `gs://<bucket>/articulos/`.
-- **Catálogo.** La selección versionada aparece desde el primer despliegue. Las exportaciones de FileMaker o PINCEL se importan desde `/Mito0504/catalogo`.
+- **Ensayos.** El sitio arranca sin ensayos en producción. Escríbalos desde el panel editorial. Los ejemplos de `datos-demo/` son solo para desarrollo; para subirlos de todos modos, cópielos a `gs://<bucket>/articulos/`.
+- **Catálogo.** La selección versionada aparece desde el primer despliegue. Las exportaciones de FileMaker o PINCEL se importan desde el catálogo del panel editorial.

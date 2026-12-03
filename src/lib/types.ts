@@ -6,7 +6,7 @@ export interface Source {
 export interface ImageRef {
   url: string;
   thumb?: string;
-  /** Original archivado con permiso de publicación. Se solicita al ampliar o descargar. */
+  /** Original archivado, accesible por el editor desde el panel. */
   original?: string;
   alt: string;
   /** Medidas en píxeles de la imagen principal: dan la proporción sin recortar. */
@@ -54,6 +54,8 @@ export interface Work {
   notes?: string;
   collection?: string;
   description?: string;
+  /** La obra está en dominio público. La fotografía conserva su propia licencia. */
+  publicDomain?: boolean;
   image?: ImageRef;
   sources?: Source[];
   /** Identificador de origen (FileMaker / PINCEL), si existe. */

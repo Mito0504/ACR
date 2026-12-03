@@ -2,7 +2,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
-import { copyFile, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import { access, copyFile, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -10,9 +10,10 @@ import { pipeline } from "node:stream/promises";
 import { parseArgs, promisify } from "node:util";
 import { constants, createBrotliCompress, createBrotliDecompress } from "node:zlib";
 import sharp from "sharp";
-import { JXL_MAX_BYTES, JXL_MAX_PIXELS, photoKey, readArchivedPhoto, reconstructJpeg } from "../src/lib/archivo-fotos.ts";
+import { JXL_MAX_BYTES, JXL_MAX_PIXELS, photoKey, readArchivedPhoto, reconstructJpeg, zstdDecoder } from "../src/lib/archivo-fotos.ts";
 import { parseCsv, parseImport, validateImport } from "../src/lib/catalog-import.ts";
 import { PHOTO_TYPES, photoUrls } from "../src/lib/foto-rutas.ts";
+import { markedPreview, publicWebp } from "../src/lib/marca-agua.ts";
 import { storage } from "../src/lib/storage.ts";
 
 const run = promisify(execFile);
@@ -40,7 +41,7 @@ function dimensions(meta) {
     : { width: meta.width, height };
 }
 
-async function chooseEncoding(source, dir, id, photo) {
+async function chooseEncoding(source, dir, id, photo, compactador) {
   const smaller = async (file) => (await stat(file)).size <= photo.size - Math.max(128, Math.ceil(photo.size * 0.01));
   if (photo.format === "jpg" && photo.size <= JXL_MAX_BYTES && photo.width * photo.height <= JXL_MAX_PIXELS) {
     const jxl = path.join(dir, "original.jxl");
@@ -63,13 +64,23 @@ async function chooseEncoding(source, dir, id, photo) {
   await pipeline(createReadStream(source), createBrotliCompress({
     params: { [constants.BROTLI_PARAM_QUALITY]: 5, [constants.BROTLI_PARAM_LGWIN]: 20 },
   }), createWriteStream(br));
+  let selected = { file: source, encoding: "source", type: PHOTO_TYPES[photo.format] };
   if (await smaller(br) && await pipeline(createReadStream(br), createBrotliDecompress(), hash) === id) {
-    return { file: br, encoding: "br", type: "application/octet-stream" };
+    selected = { file: br, encoding: "br", type: "application/octet-stream" };
   }
-  return { file: source, encoding: "source", type: PHOTO_TYPES[photo.format] };
+
+  if (compactador && photo.size >= 4096) {
+    const zst = path.join(dir, "original.zst");
+    await run(compactador, ["comprimir", source, zst], { timeout: 180_000, maxBuffer: 64 * 1024 });
+    if (await smaller(zst) && (await stat(zst)).size < (await stat(selected.file)).size &&
+        await pipeline(createReadStream(zst), zstdDecoder(), hash) === id) {
+      selected = { file: zst, encoding: "zst", type: "application/zstd" };
+    }
+  }
+  return selected;
 }
 
-async function archive(source, dir, id) {
+async function archive(source, dir, id, compactador) {
   const existing = await readArchivedPhoto(id);
   if (existing) return existing;
 
@@ -77,7 +88,7 @@ async function archive(source, dir, id) {
   const format = meta.format === "jpeg" ? "jpg" : meta.format === "heif" && meta.compression === "av1" ? "avif" : meta.format;
   if (!Object.hasOwn(PHOTO_TYPES, format) || !meta.width || !meta.height) throw new Error("Formato de imagen no admitido.");
   const photo = { version: 1, format, size: (await stat(source)).size, ...dimensions(meta) };
-  const { file, encoding, type } = await chooseEncoding(source, dir, id, photo);
+  const { file, encoding, type } = await chooseEncoding(source, dir, id, photo, compactador);
   const storedSize = await storage().putFileIfAbsent(photoKey(id, `original.${encoding}`), file, type);
   const record = path.join(dir, "archivo.json");
   await writeFile(record, JSON.stringify({ ...photo, encoding, storedSize }));
@@ -86,20 +97,13 @@ async function archive(source, dir, id) {
   return await readArchivedPhoto(id);
 }
 
-async function publishViews(source, dir, id, publicOriginal) {
-  for (const [name, side, quality] of [["miniatura.webp", 640, 78], ["vista.webp", 2048, 86]]) {
-    const key = photoKey(id, name);
+async function publishViews(source, dir, id) {
+  for (const [name, side, quality] of [["miniatura.webp", 560, 78], ["vista.webp", 2048, 86]]) {
+    const key = photoKey(id, markedPreview(name));
     if (await storage().exists(key)) continue;
     const preview = path.join(dir, name);
-    await sharp(source, { limitInputPixels: maxPreviewPixels }).rotate()
-      .resize({ width: side, height: side, fit: "inside", withoutEnlargement: true })
-      .webp({ quality }).toFile(preview);
+    await writeFile(preview, await publicWebp(sharp(source, { limitInputPixels: maxPreviewPixels }), side, quality));
     await storage().putFileIfAbsent(key, preview, "image/webp");
-  }
-  if (publicOriginal) {
-    const marker = path.join(dir, "original-publico");
-    await writeFile(marker, "1");
-    await storage().putFileIfAbsent(photoKey(id, "original-publico"), marker, "text/plain");
   }
 }
 
@@ -121,6 +125,7 @@ async function loadLinks(values, files) {
     if (!found.has(row.archivo)) throw new Error(`Vínculos, fila ${index + 2}: no se encontró la foto «${row.archivo ?? ""}».`);
     if (!works.has(row.obra_id) || linkedWorks.has(row.obra_id)) throw new Error(`Vínculos, fila ${index + 2}: obra inexistente o repetida «${row.obra_id ?? ""}».`);
     if (!["", "0", "1"].includes(row.publicar_original ?? "")) throw new Error(`Vínculos, fila ${index + 2}: publicar_original debe ser 0 o 1.`);
+    if (row.publicar_original === "1") console.error(`Vínculo ${index + 2}: el original queda en el panel privado.`);
     linkedWorks.add(row.obra_id);
     if (!links.has(row.archivo)) links.set(row.archivo, []);
     links.get(row.archivo).push(row);
@@ -140,12 +145,18 @@ async function main() {
       vinculos: { type: "string" },
       catalogo: { type: "string" },
       salida: { type: "string" },
+      "compresor-rust": { type: "string" },
       concurrencia: { type: "string", default: "1" },
     },
   });
   const [folder] = positionals;
   if (positionals.length !== 1 || Boolean(values.vinculos) !== Boolean(values.salida) || (values.catalogo && !values.vinculos)) {
-    throw new Error("Uso: npm run --silent fotos:archivar -- <carpeta> [--concurrencia 1–4] [--vinculos <csv> --salida <json> [--catalogo <csv|json>]]");
+    throw new Error("Uso: npm run --silent fotos:archivar -- <carpeta> [--compresor-rust <ejecutable>] [--concurrencia 1–4] [--vinculos <csv> --salida <json> [--catalogo <csv|json>]]");
+  }
+  const compactador = values["compresor-rust"] && path.resolve(values["compresor-rust"]);
+  if (compactador) {
+    await access(compactador);
+    zstdDecoder().destroy();
   }
   const jobs = Number(values.concurrencia);
   if (!Number.isInteger(jobs) || jobs < 1 || jobs > 4) throw new Error("La concurrencia debe ser un entero de 1 a 4.");
@@ -171,12 +182,12 @@ async function main() {
         const source = path.join(dir, `origen${path.extname(archivo).toLowerCase()}`);
         await copyFile(path.join(folder, archivo), source);
         const id = await hash(createReadStream(source));
-        const photo = await archive(source, dir, id);
+        const photo = await archive(source, dir, id, compactador);
         if (!photo) throw new Error("No se guardó el registro de la foto.");
         const { original, ...views } = photoUrls(id, photo.format);
         const links = catalog?.links.get(archivo) ?? [];
         if (links.length) {
-          await publishViews(source, dir, id, links.some((link) => link.publicar_original === "1"));
+          await publishViews(source, dir, id);
           for (const link of links) {
             const work = catalog.works.get(link.obra_id);
             catalog.output.set(work.id, {
@@ -184,7 +195,7 @@ async function main() {
               image: {
                 ...work.image,
                 ...views,
-                original: link.publicar_original === "1" ? original : undefined,
+                original,
                 alt: link.alt || work.image?.alt || work.title,
                 credit: link.credito || work.image?.credit,
                 license: link.licencia || work.image?.license,

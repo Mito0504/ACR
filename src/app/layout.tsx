@@ -9,6 +9,8 @@ import { ScrollFx } from "@/components/ScrollFx";
 import { themeScript } from "@/components/ThemeToggle";
 import { motionScript } from "@/lib/motion";
 import { SITE } from "@/lib/site";
+import { publicNav, sitePage } from "@/lib/contenido-sitio";
+import { StructuredData } from "@/components/StructuredData";
 
 // Fraunces (titulares, títulos de obras y lectura larga) con su eje «SOFT»,
 // de remates redondeados como el trazo del logo, y Figtree (interfaz),
@@ -36,11 +38,13 @@ export const metadata: Metadata = {
   description: SITE.tagline,
   authors: [{ name: SITE.owner }],
   openGraph: { siteName: SITE.name, locale: "es_CR", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [nav, footer] = await Promise.all([publicNav(), sitePage("pie")]);
   return (
     <html
       lang="es-CR"
@@ -56,9 +60,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="flex min-h-full flex-col">
         <a href="#contenido-principal" className="skip-link">Saltar al contenido</a>
-        <Masthead />
+        <StructuredData value={{ "@type": "WebSite", name: SITE.name, url: SITE.url, inLanguage: "es-CR", description: SITE.tagline }} />
+        <Masthead nav={nav} />
         <main id="contenido-principal" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">{children}</main>
-        <SiteFooter />
+        <SiteFooter nav={nav} content={footer} />
         <ToTop />
         <Motion />
         <ScrollFx />

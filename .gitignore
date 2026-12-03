@@ -8,3 +8,6 @@ next-env.d.ts
 .DS_Store
 # Contenido local de desarrollo: en producción vive en Cloud Storage.
 /content/
+/herramientas/compactar/target/
+/medios-teselas/
+/public/media/

@@ -41,6 +41,7 @@ try {
 
 await Promise.all([
   cp(new URL("public/", root), new URL("public/", standalone), { recursive: true }),
+  cp(new URL("medios-teselas/", root), new URL("medios-teselas/", standalone), { recursive: true }),
   cp(new URL(".next/static/", root), new URL(".next/static/", standalone), { recursive: true }),
   copyFile(new URL("../arranque.mjs", import.meta.url), new URL("arranque.mjs", standalone)),
 ]);

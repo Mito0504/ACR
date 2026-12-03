@@ -22,7 +22,7 @@ async function importPhotos(root: string, ...args: string[]) {
   return stdout.trim().split("\n").map((line) => JSON.parse(line));
 }
 
-test("el archivo conserva un solo TIFF recuperable y publica las vistas seleccionadas", async (t) => {
+test("el archivo conserva un solo TIFF privado y publica vistas con marca", async (t) => {
   const root = await mkdtemp(path.join(tmpdir(), "arte-fotos-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const input = path.join(root, "fotos");
@@ -40,16 +40,16 @@ test("el archivo conserva un solo TIFF recuperable y publica las vistas seleccio
   const id = createHash("sha256").update(tiff).digest("hex");
   assert.deepEqual(rows.map((row) => row.id), [id, id]);
   const driver = localDriver(path.join(root, "contenido"));
-  assert.deepEqual(await driver.list("fotos/"), ["archivo.json", "miniatura.webp", "original.br", "vista.webp"].map((key) => photoKey(id, key)));
+  assert.deepEqual(await driver.list("fotos/"), ["archivo.json", "miniatura-marca.webp", "original.br", "vista-marca.webp"].map((key) => photoKey(id, key)));
   assert.deepEqual(brotliDecompressSync((await driver.get(photoKey(id, "original.br")))!), tiff);
   const { data } = parseImport(await readFile(output, "utf8"), base);
   assert.deepEqual(validateImport(data, base).errors, []);
   assert.equal(data.works?.[0].image?.url, `/medios/fotos/${id}/vista.webp`);
-  assert.equal(data.works?.[0].image?.original, undefined);
+  assert.equal(data.works?.[0].image?.original, `/medios/fotos/${id}/original.tiff`);
 
   await writeFile(links, `archivo,obra_id,publicar_original\nfoto.tif,${work.id},1\n`);
   await importPhotos(root, "--vinculos", links, "--salida", output);
-  assert.equal(await driver.exists(photoKey(id, "original-publico")), true);
+  assert.equal(await driver.exists(photoKey(id, "original-publico")), false);
   const publicCatalog = parseImport(await readFile(output, "utf8"), base);
   assert.equal(publicCatalog.data.works?.[0].image?.original, `/medios/fotos/${id}/original.tiff`);
 });

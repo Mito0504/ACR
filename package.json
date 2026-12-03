@@ -6,9 +6,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run medios:preparar && next dev",
+    "build": "npm run medios:preparar && next build",
     "gcp-build": "GCS_BUCKET_NAME= CONTENT_DIR=/nonexistent/arte-sin-datos npm run build && node scripts/gcp/preparar-buildpack.mjs",
+    "medios:preparar": "node --experimental-strip-types scripts/gcp/marcar-medios.mjs",
     "start": "next start",
     "lint": "tsc --noEmit",
     "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",

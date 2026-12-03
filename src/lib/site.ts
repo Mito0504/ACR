@@ -7,7 +7,7 @@ export const SITE = {
   sister: { name: "historia.cr", url: "https://historia.cr" },
   licenseUrl: "https://creativecommons.org/licenses/by/4.0/deed.es",
   /** Ruta del panel (sin enlace público), igual que en historia.cr. */
-  panel: "/Mito0504",
+  panel: "/Yglesias",
 } as const;
 
 /** Obras por página en los listados (PINCEL usa 100; aquí la cuadrícula carga por tandas). */

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import base from "../../data/catalogo.json";
 import {
-  SESSION_COOKIE,
+  EDIT_COOKIE, SESSION_COOKIE,
   adminConfigured,
   clearFailures,
   clientKey,
@@ -20,7 +20,8 @@ import { IMPORTED_KEY, getCatalog, invalidateCatalog } from "./catalog";
 import { mergeImports, parseImport, validateImport, type ImportReport } from "./catalog-import";
 import { SITE } from "./site";
 import { getJson, putJson, storage } from "./storage";
-import { PORTADA_PREFIJO, getPortada, guardarPortada, normalizarPortada } from "./portada";
+import { getPortada, guardarPortada, normalizarPortada } from "./portada";
+import { saveEditorPhoto } from "./imagen-editor";
 import type { CatalogData } from "./types";
 
 async function guard() {
@@ -40,18 +41,22 @@ export async function login(_: { error?: string }, form: FormData): Promise<{ er
   }
   clearFailures(ip);
   const token = createSessionToken();
-  (await cookies()).set(SESSION_COOKIE, token.value, {
+  const session = await cookies();
+  session.set(SESSION_COOKIE, token.value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/",
     expires: token.expires,
   });
+  session.set(EDIT_COOKIE, "1", { secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", expires: token.expires });
   redirect(SITE.panel);
 }
 
 export async function logout() {
-  (await cookies()).delete(SESSION_COOKIE);
+  const session = await cookies();
+  session.delete(SESSION_COOKIE);
+  session.delete(EDIT_COOKIE);
   redirect("/");
 }
 
@@ -127,8 +132,8 @@ export async function importCatalogAction(_: ImportState, form: FormData): Promi
   if (form.get("modo") !== "aplicar" || report.errors.length) return { report };
   const previous = await getJson<Partial<CatalogData>>(IMPORTED_KEY);
   // Copia de seguridad de la importación anterior antes de reemplazarla.
-  if (previous) await putJson(`catalogo/respaldos/${new Date().toISOString().replace(/[:.]/g, "-")}.json`, previous);
-  await putJson(IMPORTED_KEY, mergeImports(previous, parsed.data));
+  if (previous) await putJson(`catalogo/respaldos/${new Date().toISOString().replace(/[:.]/g, "-")}.json`, previous, true);
+  await putJson(IMPORTED_KEY, mergeImports(previous, parsed.data), true);
   invalidateCatalog();
   revalidatePath("/", "layout");
   return { report, applied: true };
@@ -150,32 +155,23 @@ export interface PortadaState {
   saved?: string;
 }
 
-const MAX_IMAGEN = 12 * 1024 * 1024;
-
 export async function savePortadaAction(_: PortadaState, form: FormData): Promise<PortadaState> {
   await guard();
   const actual = await getPortada();
   const txt = (k: string) => String(form.get(k) ?? "");
+  const obra = txt("obra");
+  if (obra && !(await getCatalog()).work(obra)) return { error: `La obra «${obra}» no está en el catálogo.` };
   let imagen = form.get("quitar-imagen") ? undefined : actual.imagen;
   const archivo = form.get("imagen");
   if (archivo instanceof File && archivo.size > 0) {
-    if (archivo.size > MAX_IMAGEN) return { error: "La imagen pesa más de 12 MB." };
+    if (!txt("alt").trim()) return { error: "Describa la imagen subida (texto alternativo)." };
     if (!/^image\/(jpeg|png|webp|avif)$/.test(archivo.type)) return { error: "Suba una imagen JPEG, PNG, WebP o AVIF." };
     try {
-      const sharp = (await import("sharp")).default;
-      const webp = await sharp(Buffer.from(await archivo.arrayBuffer()))
-        .rotate()
-        .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true })
-        .webp({ quality: 82 })
-        .toBuffer();
-      imagen = `${PORTADA_PREFIJO}${Date.now().toString(36)}.webp`;
-      await storage().put(imagen, webp, "image/webp");
+      imagen = (await saveEditorPhoto(archivo)).url;
     } catch {
-      return { error: "No se pudo leer la imagen." };
+      return { error: "No se pudo leer la imagen. El límite de carga es de 12 MB." };
     }
   }
-  const obra = txt("obra");
-  if (obra && !(await getCatalog()).work(obra)) return { error: `La obra «${obra}» no está en el catálogo.` };
   const portada = normalizarPortada({
     obra: obra || undefined,
     imagen,
@@ -193,7 +189,7 @@ export async function savePortadaAction(_: PortadaState, form: FormData): Promis
   });
   if (portada.imagen && !portada.alt) return { error: "Describa la imagen subida (texto alternativo)." };
   await guardarPortada(portada);
-  if (actual.imagen && actual.imagen !== portada.imagen) await storage().delete(actual.imagen).catch(() => false);
   revalidatePath("/");
+  revalidatePath(`${SITE.panel}/portada`);
   return { saved: new Date().toISOString() };
 }

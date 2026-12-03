@@ -1,0 +1,423 @@
+{
+  "artists": [
+    {
+      "id": "aquiles-bigot",
+      "name": "Aquiles Bigot",
+      "sortName": "Bigot, Aquiles",
+      "born": 1822,
+      "died": 1884,
+      "foreign": true,
+      "discipline": "Pintura",
+      "bio": "Pintor de origen francés activo en Costa Rica. La colección de pintura del Museo Nacional conserva obra suya.",
+      "sources": [
+        {
+          "label": "Colección de obras de arte del Museo Nacional",
+          "url": "https://www.museocostarica.go.cr/nuestro-trabajo/colecciones/historia/obras-de-arte/"
+        },
+        {
+          "label": "Ficha de autoría del retrato de Máximo Blanco",
+          "url": "https://commons.wikimedia.org/wiki/File:Bigot%2C_Aquiles_-_Retrato_del_General_Maximo_Blanco.jpg"
+        }
+      ]
+    }
+  ],
+  "portraits": {
+    "emil-span": {
+      "url": "/media/retrato-emil-span.webp",
+      "alt": "Fotografía histórica de Emil Span",
+      "credit": "Fotografía anónima, anterior a 1940 · Wikimedia Commons. Vista WebP con marca de arte.cr",
+      "license": "Dominio público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Span%2C_Emil_-foto_bn.jpg",
+      "width": 250,
+      "height": 363
+    },
+    "louis-robert-carrier-belleuse": {
+      "url": "/media/retrato-carrier-belleuse.webp",
+      "alt": "Retrato histórico de Louis-Robert Carrier-Belleuse",
+      "credit": "Larousse, 1913 · Wikimedia Commons. Vista WebP con marca de arte.cr",
+      "license": "Dominio público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rlcarrierebelleuse.jpg",
+      "width": 120,
+      "height": 142
+    }
+  },
+  "works": [
+    {
+      "id": "mora-porras-povedano",
+      "title": "Retrato de Juan Rafael Mora Porras",
+      "artists": [
+        "tomas-povedano"
+      ],
+      "technique": "pintura/oleo",
+      "year": "1925",
+      "yearNum": 1925,
+      "support": "Óleo sobre tela",
+      "theme": "retrato",
+      "collection": "Museo Histórico Cultural Juan Santamaría",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/mora-porras-povedano.webp",
+        "alt": "Retrato de Juan Rafael Mora Porras",
+        "credit": "Rodrigo Fernández · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Mora_Porras%2C_Juan_Rafael_-pteCR_por_Povedano_MHJS_f2.jpg",
+        "width": 1121,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://museojuansantamaria.go.cr/coleccion-de-obras-de-arte/"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Mora_Porras%2C_Juan_Rafael_-pteCR_por_Povedano_MHJS_f2.jpg"
+        }
+      ],
+      "description": "El Museo Histórico Cultural Juan Santamaría cataloga este óleo de 1925 como Sin título [Retrato de Juan Rafael Mora Porras]."
+    },
+    {
+      "id": "joaquin-rodriguez-span",
+      "title": "Retrato de José Joaquín Rodríguez Zeledón",
+      "artists": [
+        "emil-span"
+      ],
+      "technique": "pintura",
+      "year": "Antes de 1944",
+      "support": "Pintura",
+      "theme": "retrato",
+      "collection": "Museo Nacional de Costa Rica · inventario 66",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/joaquin-rodriguez-span.webp",
+        "alt": "Retrato de José Joaquín Rodríguez Zeledón",
+        "credit": "Rodrigo Fernández · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:MNCR_66_-Jose_Joaquin_Rodriguez_por_Emil_Span.jpg",
+        "width": 1116,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://www.museocostarica.go.cr/nuestro-trabajo/colecciones/historia/obras-de-arte/"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:MNCR_66_-Jose_Joaquin_Rodriguez_por_Emil_Span.jpg"
+        }
+      ],
+      "description": "Retrato del presidente José Joaquín Rodríguez Zeledón por Emil Span. La reproducción identifica la obra con el número de inventario 66 del Museo Nacional de Costa Rica."
+    },
+    {
+      "id": "maximo-blanco-bigot",
+      "title": "Retrato del general Máximo Blanco",
+      "artists": [
+        "aquiles-bigot"
+      ],
+      "technique": "pintura/oleo",
+      "year": "Antes de 1884",
+      "support": "Óleo sobre tela",
+      "theme": "retrato",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/maximo-blanco-bigot.webp",
+        "alt": "Retrato del general Máximo Blanco",
+        "credit": "Reproducción de archivo particular · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "Dominio público",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Bigot%2C_Aquiles_-_Retrato_del_General_Maximo_Blanco.jpg",
+        "width": 1156,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://www.mep.go.cr/sites/default/files/media/mediacion-pedagogica-infografias.pdf#page=7"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Bigot%2C_Aquiles_-_Retrato_del_General_Maximo_Blanco.jpg"
+        }
+      ]
+    },
+    {
+      "id": "retrato-alfaro-zamora-bigot",
+      "title": "Retrato de José María Alfaro Zamora",
+      "artists": [
+        "aquiles-bigot"
+      ],
+      "technique": "pintura/oleo",
+      "year": "1878",
+      "support": "Óleo sobre tela",
+      "theme": "retrato",
+      "collection": "Asamblea Legislativa de Costa Rica · registro 729",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/retrato-alfaro-zamora-bigot.webp",
+        "alt": "Retrato de José María Alfaro Zamora",
+        "credit": "Reproducción de la Asamblea Legislativa de Costa Rica · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "Dominio público",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mar%C3%ADa_Alfaro_Zamora.JPG",
+        "width": 960,
+        "height": 1280
+      },
+      "sources": [
+        {
+          "label": "Pinacoteca de la Asamblea Legislativa · registro 729",
+          "url": "https://www.asamblea.go.cr/sd/Publicaciones_T_C/Pinacoteca%20Asamblea%20Legislativa.pdf#page=87"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Mar%C3%ADa_Alfaro_Zamora.JPG"
+        }
+      ],
+      "description": "Retrato firmado por Aquiles Bigot. El catálogo de la Asamblea Legislativa registra 1878 como fecha de ejecución.",
+      "yearNum": 1878,
+      "dimensions": "68 × 54 cm"
+    },
+    {
+      "id": "el-comercio-povedano",
+      "title": "El comercio",
+      "artists": [
+        "tomas-povedano"
+      ],
+      "technique": "pintura/oleo",
+      "year": "ca. 1897",
+      "theme": "alegorico",
+      "collection": "Teatro Nacional de Costa Rica · Segundo vestíbulo",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/el-comercio-povedano.webp",
+        "alt": "El comercio",
+        "credit": "Reproducción del Teatro Nacional · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "Dominio público",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_El_comercio.jpg",
+        "width": 993,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Ficha de la colección artística del Teatro Nacional",
+          "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/140/el-comercio"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Povedano_-_El_comercio.jpg"
+        }
+      ],
+      "support": "Óleo sobre tela",
+      "yearNum": 1897,
+      "dimensions": "178 cm de diámetro",
+      "description": "Pintura alegórica circular de Tomás Povedano. El Teatro Nacional la registra con el número SNsv034."
+    },
+    {
+      "id": "la-industria-povedano",
+      "title": "La industria",
+      "artists": [
+        "tomas-povedano"
+      ],
+      "technique": "pintura/oleo",
+      "year": "ca. 1897",
+      "theme": "alegorico",
+      "collection": "Teatro Nacional de Costa Rica · Segundo nivel",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/la-industria-povedano.webp",
+        "alt": "La industria",
+        "credit": "Reproducción del Teatro Nacional · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "Dominio público",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_La_industria.jpg",
+        "width": 1260,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Ficha de la colección artística del Teatro Nacional",
+          "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/114/la-industria"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Povedano_-_La_industria.jpg"
+        }
+      ],
+      "support": "Óleo sobre tela",
+      "yearNum": 1897,
+      "dimensions": "178 cm de diámetro",
+      "description": "Pintura alegórica circular de Tomás Povedano. El Teatro Nacional la registra con el número SNsv036."
+    },
+    {
+      "id": "el-arte-povedano",
+      "title": "El arte",
+      "artists": [
+        "tomas-povedano"
+      ],
+      "technique": "pintura/oleo",
+      "year": "ca. 1897",
+      "theme": "alegorico",
+      "collection": "Teatro Nacional de Costa Rica · Segundo nivel",
+      "keywords": [
+        "Costa Rica"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/el-arte-povedano.webp",
+        "alt": "El arte",
+        "credit": "Reproducción del Teatro Nacional · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "Dominio público",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Povedano_-_El_arte.jpg",
+        "width": 1044,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Ficha de la colección artística del Teatro Nacional",
+          "url": "https://www.teatronacional.go.cr/Galeria/coleccion-detalle/113/el-arte"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Povedano_-_El_arte.jpg"
+        }
+      ],
+      "support": "Óleo sobre tela",
+      "yearNum": 1897,
+      "dimensions": "178 cm de diámetro",
+      "description": "Pintura alegórica circular de Tomás Povedano. El Teatro Nacional la registra con el número SNsv035."
+    },
+    {
+      "id": "plato-jade",
+      "title": "Plato de cerámica con diseño mesoamericano",
+      "artists": [
+        "precolombino-cr"
+      ],
+      "technique": "ceramica",
+      "year": "Período precolombino",
+      "support": "Cerámica",
+      "collection": "Museo del Jade y de la Cultura Precolombina",
+      "keywords": [
+        "Costa Rica",
+        "Arte precolombino"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/plato-jade.webp",
+        "alt": "Plato de cerámica con diseño mesoamericano",
+        "credit": "Rodtico21 · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pre-Columbian_object._Museo_del_Jade._Costa_Rica.jpg",
+        "width": 1500,
+        "height": 844
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://museodeljade.grupoins.com/audioguias/audioguiaespanol/"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Pre-Columbian_object._Museo_del_Jade._Costa_Rica.jpg"
+        }
+      ]
+    },
+    {
+      "id": "jade-colgante",
+      "title": "Colgante de jade en forma de ave",
+      "artists": [
+        "precolombino-cr"
+      ],
+      "technique": "escultura/piedra",
+      "year": "Período precolombino",
+      "support": "Jade trabajado",
+      "theme": "animales",
+      "collection": "Museo del Jade y de la Cultura Precolombina",
+      "keywords": [
+        "Costa Rica",
+        "Arte precolombino"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/jade-colgante.webp",
+        "alt": "Colgante de jade en forma de ave",
+        "credit": "Rodtico21 · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Jade_object._Museo_del_Jade._Costa_Rica.jpg",
+        "width": 844,
+        "height": 1500
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://museodeljade.grupoins.com/audioguias/audioguiaespanol/"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Jade_object._Museo_del_Jade._Costa_Rica.jpg"
+        }
+      ]
+    },
+    {
+      "id": "oro-museo-nacional",
+      "title": "Figura precolombina de oro del Pacífico Sur",
+      "artists": [
+        "diquis"
+      ],
+      "technique": "orfebreria",
+      "year": "Período precolombino",
+      "support": "Oro",
+      "collection": "Museo Nacional de Costa Rica",
+      "keywords": [
+        "Costa Rica",
+        "Arte precolombino"
+      ],
+      "publicDomain": true,
+      "image": {
+        "url": "/media/oro-museo-nacional.webp",
+        "alt": "Figura precolombina de oro del Pacífico Sur",
+        "credit": "Rodtico21 · Wikimedia Commons. Vista WebP con marca de arte.cr",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pre-Columbian_gold_objetc._National_Museum_of_Costa_Rica_%289%29.jpg",
+        "width": 1500,
+        "height": 1125
+      },
+      "sources": [
+        {
+          "label": "Colección o referencia institucional",
+          "url": "https://www.museocostarica.go.cr/nuestro-trabajo/colecciones/"
+        },
+        {
+          "label": "Ficha de la reproducción y licencia",
+          "url": "https://commons.wikimedia.org/wiki/File:Pre-Columbian_gold_objetc._National_Museum_of_Costa_Rica_%289%29.jpg"
+        }
+      ]
+    }
+  ]
+}

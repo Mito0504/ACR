@@ -1,9 +1,10 @@
 "use client";
 
-import { Download, Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { Maximize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ImageRef } from "@/lib/types";
+import { CapaTeselas } from "./Teselas";
 
 const MIN = 1;
 const MAX = 8;
@@ -13,7 +14,9 @@ const MAX = 8;
  * señalado, arrastre para recorrer, doble clic para alternar y teclado
  * (+, −, 0, flechas, Escape). Se abre a pantalla completa sobre la ficha.
  */
-export function Visor({ image, title, children }: { image: ImageRef; title: string; children: React.ReactNode }) {
+type VisibleImage = Pick<ImageRef, "url" | "alt" | "credit">;
+
+export function Visor({ image, title, children }: { image: VisibleImage; title: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
@@ -40,17 +43,17 @@ export function Visor({ image, title, children }: { image: ImageRef; title: stri
   );
 }
 
-function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string; onClose: () => void }) {
+function VisorDialog({ image, title, onClose }: { image: VisibleImage; title: string; onClose: () => void }) {
+  const dialog = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const view = useRef({ scale: 1, x: 0, y: 0 });
   const [scale, setScale] = useState(1);
+  const [transform, setTransform] = useState("");
   const [dragging, setDragging] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; scale: number } | null>(null);
-  const [usePreview, setUsePreview] = useState(false);
-  const original = image.original && !image.original.endsWith(".tiff") ? image.original : undefined;
 
   const apply = useCallback(() => {
     const el = img.current;
@@ -60,6 +63,7 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
     el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
     el.style.transformOrigin = "50% 50%";
     setScale(s);
+    setTransform(`${x},${y},${s}`);
   }, []);
 
   /** Ajusta la escala manteniendo fijo el punto (cx, cy) relativo al centro del escenario. */
@@ -92,7 +96,14 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
     apply();
     const key = (e: KeyboardEvent) => {
       const v = view.current;
-      if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const buttons = dialog.current?.querySelectorAll("button");
+        if (!buttons?.length) return;
+        const first = buttons[0], last = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === first) last.focus();
+        else if (!e.shiftKey && document.activeElement === last) first.focus();
+        else return;
+      } else if (e.key === "Escape") onClose();
       else if (e.key === "+" || e.key === "=") zoomAt(v.scale * 1.4);
       else if (e.key === "-") zoomAt(v.scale / 1.4);
       else if (e.key === "0") zoomAt(1);
@@ -151,7 +162,7 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
   };
 
   return (
-    <div className="visor" role="dialog" aria-modal="true" aria-label={`Visor: ${title}`}>
+    <div ref={dialog} className="visor" role="dialog" aria-modal="true" aria-label={`Visor: ${title}`}>
       <div className="flex items-center justify-between gap-4 px-4 py-3 font-sans text-sm">
         <p className="min-w-0 truncate font-display text-xl italic">{title}</p>
         <div className="flex shrink-0 items-center gap-1">
@@ -159,7 +170,6 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
           <span className="w-12 text-center tnum text-xs opacity-75">{Math.round(scale * 100)} %</span>
           <button type="button" onClick={() => zoomAt(view.current.scale * 1.4)} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Acercar"><Plus size={18} /></button>
           <button type="button" onClick={() => zoomAt(1)} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Restablecer"><RotateCcw size={17} /></button>
-          {image.original && <a href={`${image.original}?descargar=1`} className="rounded-[2px] p-2 hover:bg-white/10" aria-label="Descargar original" title="Descargar original"><Download size={17} /></a>}
           <button ref={close} type="button" onClick={onClose} className="ml-2 rounded-[2px] p-2 hover:bg-white/10" aria-label="Cerrar visor"><X size={20} /></button>
         </div>
       </div>
@@ -178,7 +188,8 @@ function VisorDialog({ image, title, onClose }: { image: ImageRef; title: string
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={img} src={usePreview ? image.url : original ?? image.url} alt={image.alt} draggable={false} onError={original && !usePreview ? () => setUsePreview(true) : undefined} />
+        <img ref={img} src={image.url} alt={image.alt} draggable={false} />
+        <CapaTeselas src={image.url} image={img} frame={stage} zoom={scale} transform={transform} />
       </div>
       <p className="px-4 py-3 font-sans text-xs opacity-70">
         Rueda o pellizco para acercar · arrastre para recorrer · doble clic para alternar{image.credit ? ` · ${image.credit}` : ""}

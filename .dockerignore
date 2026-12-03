@@ -9,6 +9,9 @@
 node_modules
 .next
 out
+medios-teselas
+public/media
+herramientas/compactar/target
 *.tsbuildinfo
 next-env.d.ts
 # Datos locales y de ejemplo: nunca entran en la imagen.

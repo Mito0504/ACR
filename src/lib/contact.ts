@@ -27,6 +27,10 @@ export async function sendMessage(_: ContactState, form: FormData): Promise<Cont
   const now = Date.now();
   const list = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW);
   if (list.length >= LIMIT) return { error: "Ya recibimos varios mensajes desde esta red. Inténtelo de nuevo más tarde." };
+  if (recent.size >= 4000 && !recent.has(ip)) {
+    for (const [key, values] of recent) if ((values.at(-1) ?? 0) <= now - WINDOW) recent.delete(key);
+    if (recent.size >= 4000) recent.delete(recent.keys().next().value!);
+  }
   recent.set(ip, [...list, now]);
   const at = new Date().toISOString();
   await putJson(`mensajes/${at.replace(/[:.]/g, "-")}-${randomBytes(3).toString("hex")}.json`, { at, name, email, subject, message });
