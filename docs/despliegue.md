@@ -7,7 +7,7 @@ Mismo esquema que historia.cr:
 | Cloud Run | Servidor Next.js (`standalone`), servicio `acr`. |
 | Cloud Storage | Bucket privado con versiones: ensayos, revisiones, importaciones del catálogo y mensajes. |
 | Secret Manager | `ARTE_ADMIN_USERNAME`, `ARTE_ADMIN_PASSWORD`, `ARTE_SESSION_SECRET`. |
-| Cloud Build | Compila la imagen con el `Dockerfile` (`gcloud run deploy --source`). |
+| Cloud Build | El activador de `main` usa Buildpacks. El despliegue directo con `gcloud run deploy --source` usa el `Dockerfile`. |
 
 El servicio usa su propia cuenta de servicio (`acr-run@…`), sin claves JSON. En Cloud Run, sin `GCS_BUCKET_NAME` el contenedor no arranca (`scripts/arranque.mjs`). En ese caso el despliegue falla y sigue atendiendo la revisión anterior.
 
@@ -17,6 +17,8 @@ El servicio usa su propia cuenta de servicio (`acr-run@…`), sin claves JSON. E
 - Rol *Owner*, o los roles de administración de Cloud Run, Storage, IAM, Secret Manager y Cloud Build.
 
 ## 2. Simulación y despliegue
+
+El activador de GitHub toma Node.js 22 de `project.toml`. Ejecuta `npm run gcp-build` para preparar Next.js en modo autónomo, sus archivos estáticos y el decodificador JPEG XL. Cloud Run inicia ese paquete con `scripts/serve.mjs`.
 
 ```bash
 scripts/gcp/deploy-cloudrun.sh --project <proyecto> --region us-central1 --dry-run
