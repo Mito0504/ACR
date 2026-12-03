@@ -78,7 +78,11 @@ function build(data: CatalogData): Catalog {
   let max = -Infinity;
 
   for (const w of works) {
-    for (const a of w.artists) worksByArtist.set(a, [...(worksByArtist.get(a) ?? []), w]);
+    for (const a of w.artists) {
+      const byArtist = worksByArtist.get(a);
+      if (byArtist) byArtist.push(w);
+      else worksByArtist.set(a, [w]);
+    }
     if (w.technique) {
       const [family] = w.technique.split("/");
       byTechnique.set(family, (byTechnique.get(family) ?? 0) + 1);

@@ -1,5 +1,7 @@
 import { promises as fs } from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
+import type { Readable } from "node:stream";
 import { Storage } from "@google-cloud/storage";
 
 /**
@@ -15,7 +17,10 @@ import { Storage } from "@google-cloud/storage";
 export interface StorageDriver {
   readonly name: "gcs" | "local";
   get(key: string): Promise<Buffer | null>;
+  open(key: string): Promise<Readable | null>;
+  exists(key: string): Promise<boolean>;
   put(key: string, data: Buffer | string, contentType?: string): Promise<void>;
+  putFileIfAbsent(key: string, filename: string, contentType: string): Promise<number>;
   delete(key: string): Promise<boolean>;
   list(prefix: string): Promise<string[]>;
 }
@@ -59,6 +64,23 @@ export function localDriver(root: string): StorageDriver {
         throw error;
       }
     },
+    async open(key) {
+      try {
+        const handle = await fs.open(file(key), "r");
+        return handle.createReadStream();
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+        throw error;
+      }
+    },
+    async exists(key) {
+      try {
+        return (await fs.stat(file(key))).isFile();
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+        throw error;
+      }
+    },
     async put(key, data) {
       const target = file(key);
       await fs.mkdir(path.dirname(target), { recursive: true });
@@ -66,6 +88,21 @@ export function localDriver(root: string): StorageDriver {
       const tmp = `${target}.${process.pid}.${Date.now()}.tmp`;
       await fs.writeFile(tmp, data);
       await fs.rename(tmp, target);
+    },
+    async putFileIfAbsent(key, filename) {
+      const target = file(key);
+      const tmp = `${target}.${randomUUID()}.tmp`;
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      try {
+        await fs.copyFile(filename, tmp);
+        // El enlace publica el archivo completo sin reemplazar a otro escritor.
+        await fs.link(tmp, target);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      } finally {
+        await fs.rm(tmp, { force: true });
+      }
+      return (await fs.stat(target)).size;
     },
     async delete(key) {
       try {
@@ -113,6 +150,21 @@ export function gcsDriver(bucketName: string): StorageDriver {
         throw error;
       }
     },
+    async open(key) {
+      assertKey(key);
+      try {
+        const [meta] = await bucket.file(key).getMetadata();
+        return bucket.file(key, { generation: meta.generation }).createReadStream({ decompress: false });
+      } catch (error) {
+        if ((error as { code?: number }).code === 404) return null;
+        throw error;
+      }
+    },
+    async exists(key) {
+      assertKey(key);
+      const [found] = await bucket.file(key).exists();
+      return found;
+    },
     async put(key, data, contentType) {
       assertKey(key);
       await bucket.file(key).save(typeof data === "string" ? Buffer.from(data) : data, {
@@ -120,6 +172,23 @@ export function gcsDriver(bucketName: string): StorageDriver {
         resumable: false,
         metadata: { cacheControl: "no-store" },
       });
+    },
+    async putFileIfAbsent(key, filename, contentType) {
+      assertKey(key);
+      const { size } = await fs.stat(filename);
+      try {
+        await bucket.upload(filename, {
+          destination: key,
+          resumable: size >= 5 * 1024 * 1024,
+          metadata: { contentType, cacheControl: "no-store" },
+          preconditionOpts: { ifGenerationMatch: 0 },
+        });
+        return size;
+      } catch (error) {
+        if ((error as { code?: number }).code !== 412) throw error;
+        const [meta] = await bucket.file(key).getMetadata();
+        return Number(meta.size);
+      }
     },
     async delete(key) {
       assertKey(key);

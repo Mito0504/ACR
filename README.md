@@ -72,6 +72,8 @@ Para publicarla, súbala en el panel (`/Mito0504/catalogo`): primero se revisa y
 
 Las imágenes de PINCEL llevan marca de agua y derechos de autor. Incorpórelas solo con permiso y consigne el crédito y la licencia en cada ficha.
 
+Para lotes de originales de alta resolución, consulte el [archivo fotográfico](docs/archivo-fotografico.md). Conserva los originales recuperables en Cloud Storage y genera las vistas ligeras del catálogo.
+
 ## Despliegue
 
 Ver [`docs/despliegue.md`](docs/despliegue.md): Cloud Run, bucket, secretos y dominio `arte.cr` en NIC.cr.

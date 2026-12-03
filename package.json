@@ -13,6 +13,7 @@
     "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
     "catalogo:revisar": "node --experimental-strip-types scripts/catalogo.mjs --revisar",
     "catalogo:importar": "node --experimental-strip-types scripts/catalogo.mjs",
+    "fotos:archivar": "node --experimental-strip-types scripts/archivar-fotos.mjs",
     "demo:cargar": "node scripts/cargar-demo.mjs",
     "deploy": "bash scripts/gcp/deploy-cloudrun.sh"
   },
