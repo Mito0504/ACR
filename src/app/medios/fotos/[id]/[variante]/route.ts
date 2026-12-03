@@ -34,12 +34,15 @@ export async function GET(request: Request, { params }: Context) {
     if (variante === "miniatura.webp" || variante === "vista.webp") {
       const marked = photoKey(id, markedPreview("miniatura.webp"));
       const older = photoKey(id, variante);
-      if (head) return (await storage().exists(marked) || await storage().exists(older)) ? imageResponse(null, "image/webp", true) : missing();
+      const firstMark = photoKey(id, markedPreview(variante, 1));
+      if (head) return (await storage().exists(marked) || await storage().exists(older) || await storage().exists(firstMark))
+        ? imageResponse(null, "image/webp", true) : missing();
       const bytes = await storage().get(marked);
       if (bytes) return imageResponse(Readable.from([bytes]), "image/webp", true);
       const legacy = await storage().get(older);
-      if (!legacy) return missing();
-      const view = await publicWebp(sharp(legacy, { limitInputPixels: 5_000_000 }), 560, 82);
+      const previous = legacy ?? await storage().get(firstMark);
+      if (!previous) return missing();
+      const view = await publicWebp(sharp(previous, { limitInputPixels: 5_000_000 }), 560, 82, !legacy);
       return imageResponse(Readable.from([view]), "image/webp", true);
     }
 

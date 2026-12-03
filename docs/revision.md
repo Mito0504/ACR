@@ -25,6 +25,8 @@ El acceso histórico que publicó la UCR para el inventario general devolvió 50
 
 Las descargas de JPEG XL y Zstandard se compararon con el SHA-256 de los archivos originales. La vista anónima devolvió 404 incluso con un antiguo indicador de original público, en solicitudes GET y HEAD. Los enlaces públicos muestran copias WebP de hasta 560 píxeles con marca de agua. El visor usa teselas marcadas en carpetas temporales y el acceso a los másteres exige una sesión firmada.
 
+La comprobación en Cloud Run detectó un fallo de fuentes en el sello. Se sustituyeron las letras rasterizadas por contornos de la tipografía del sitio y se verificó la marca en una compilación sin fuentes del sistema. Las vistas guardadas con el sello anterior pueden recibir el sello corregido al consultarse.
+
 El panel usa cookies `HttpOnly`, `Secure` y `SameSite=Strict` para la sesión. El inicio de sesión y la descarga usan `no-store` y cabeceras de exclusión de índices. Se verificaron también las cabeceras contra incrustación en otros sitios. Los límites de intentos de acceso y contacto se aplican por instancia de Cloud Run.
 
 El compresor en Rust redujo el TIFF de prueba de 12 863 102 a 6 137 689 bytes y se verificó la restauración exacta. En el emulador de Cloud Storage se comprobó la lectura de JSON compactado con gzip y el guardado simultáneo mediante precondiciones por generación. Las ocho pruebas automatizadas pasaron con las herramientas de JPEG XL instaladas. `npm audit --omit=dev` informó cero avisos para las dependencias de producción examinadas. La carga de los más de 20 000 másteres depende de la exportación y las imágenes de origen.

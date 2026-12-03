@@ -24,7 +24,7 @@ export function CapaTeselas({ src, image, frame, zoom = 1, transform = "" }: {
   useEffect(() => {
     if (!supportsTiles || !visible) return;
     const controller = new AbortController();
-    const params = new URLSearchParams({ imagen: src, nivel: String(level) });
+    const params = new URLSearchParams({ imagen: src, nivel: String(level), sello: "2" });
     void fetch(`/api/teselas?${params}`, { signal: controller.signal }).then((res) => res.ok ? res.json() : null)
       .then((value: Plan | null) => { if (value && !controller.signal.aborted) setPlan({ ...value, level }); }).catch(() => {});
     return () => controller.abort();
