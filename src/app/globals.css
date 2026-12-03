@@ -440,6 +440,15 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .visor-stage[data-zoomed] { cursor: grab; }
 .visor-stage[data-dragging] { cursor: grabbing; }
 .visor-stage img { position: absolute; left: 50%; top: 50%; max-width: 92%; max-height: 92%; transform-origin: 0 0; will-change: transform; }
+.capa-teselas { z-index: 1; }
+.capa-teselas img.tesela, .sala .muro .capa-teselas img.tesela, .visor-stage .capa-teselas img.tesela {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  will-change: auto;
+  filter: none;
+}
 .visor button { color: inherit; }
 
 /* ------------------------------------------------------------------ */

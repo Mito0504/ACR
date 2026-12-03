@@ -10,6 +10,7 @@ import { SITE } from "./site";
  * invalida todas las sesiones. Sin ADMIN_PASSWORD el panel está deshabilitado.
  */
 export const SESSION_COOKIE = "arte_admin";
+export const EDIT_COOKIE = "arte_edicion";
 const SESSION_DAYS = 7;
 
 const sha256 = (v: string) => createHash("sha256").update(v).digest();
@@ -81,17 +82,25 @@ const MAX_FAILS = 5;
 
 export async function clientKey() {
   const h = await headers();
-  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "local").trim();
+  const forwarded = h.get("x-forwarded-for")?.split(",").map((entry) => entry.trim());
+  const address = process.env.K_SERVICE ? forwarded?.at(-1) : forwarded?.[0] ?? h.get("x-real-ip");
+  return address && /^[\da-f.:]+$/i.test(address) && address.length <= 64 ? address : "local";
 }
 
 export function loginBlocked(ip: string) {
   const now = Date.now();
   const list = (attempts.get(ip) ?? []).filter((t) => now - t < WINDOW);
-  attempts.set(ip, list);
+  if (list.length) attempts.set(ip, list);
+  else attempts.delete(ip);
   return list.length >= MAX_FAILS;
 }
 
 export function recordFailure(ip: string) {
+  if (attempts.size >= 4000 && !attempts.has(ip)) {
+    const expired = Date.now() - WINDOW;
+    for (const [key, values] of attempts) if ((values.at(-1) ?? 0) <= expired) attempts.delete(key);
+    if (attempts.size >= 4000) attempts.delete(attempts.keys().next().value!);
+  }
   attempts.set(ip, [...(attempts.get(ip) ?? []), Date.now()]);
 }
 

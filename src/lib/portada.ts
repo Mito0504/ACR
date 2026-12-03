@@ -1,4 +1,5 @@
 import { getJson, putJson } from "./storage";
+import { publicViewPattern } from "./foto-rutas";
 
 /**
  * Portada de la página de inicio, editable desde el panel: una obra (o una
@@ -8,7 +9,7 @@ import { getJson, putJson } from "./storage";
 export interface Portada {
   /** Obra del catálogo cuya imagen ocupa la portada. */
   obra?: string;
-  /** Imagen subida (clave en el almacenamiento, bajo «portada/»); tiene prioridad sobre la obra. */
+  /** Vista del archivo fotográfico o clave de una portada anterior. Tiene prioridad sobre la obra. */
   imagen?: string;
   /** Texto alternativo de la imagen subida. */
   alt?: string;
@@ -62,7 +63,7 @@ export function normalizarPortada(raw: Partial<Portada> | null | undefined): Por
   const enlace = texto(p.boton?.enlace, 300);
   return {
     obra: texto(p.obra, 200) || undefined,
-    imagen: typeof p.imagen === "string" && p.imagen.startsWith(PORTADA_PREFIJO) ? p.imagen : undefined,
+    imagen: typeof p.imagen === "string" && (p.imagen.startsWith(PORTADA_PREFIJO) || publicViewPattern.test(p.imagen)) ? p.imagen : undefined,
     alt: texto(p.alt, 300) || undefined,
     credito: texto(p.credito, 200) || undefined,
     titulo: texto(p.titulo, 200) || PORTADA_INICIAL.titulo,
@@ -90,8 +91,8 @@ export async function guardarPortada(p: Portada) {
   await putJson(PORTADA_KEY, { ...normalizarPortada(p), actualizada: new Date().toISOString() });
 }
 
-/** URL pública de una imagen guardada bajo «portada/». */
-export const urlMedio = (clave: string) => `/medios/${clave}`;
+/** Vista pública marcada, con una URL nueva para portadas anteriores. */
+export const urlMedio = (clave: string) => publicViewPattern.test(clave) ? clave : `/medios/${clave}?vista=2`;
 
 /** Renglones del título; los que van entre *asteriscos* se marcan en cursiva. */
 export function renglones(titulo: string) {

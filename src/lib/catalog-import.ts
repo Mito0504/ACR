@@ -1,5 +1,6 @@
 import { slugify } from "./text.ts";
 import { originalUrlPattern, publicViewPattern } from "./foto-rutas.ts";
+import { completePincelTerms, pincelTheme } from "./pincel.ts";
 import type { Artist, CatalogData, Term, Work } from "./types";
 
 /**
@@ -104,7 +105,7 @@ export function rowsToCatalog(rows: Record<string, string>[], base: Pick<Catalog
       if (family && childLabel && !child) warnings.push(`Fila ${line}: subtécnica desconocida «${childLabel}» en ${family.name}.`);
     }
     const themeLabel = pick(row, "tematica", "genero", "theme");
-    const theme = themeLabel ? findTerm(base.themes, themeLabel) : undefined;
+    const theme = themeLabel ? findTerm(base.themes, pincelTheme(slugify(themeLabel))) : undefined;
     if (themeLabel && !theme) warnings.push(`Fila ${line}: temática desconocida «${themeLabel}».`);
 
     const year = pick(row, "anio", "ano", "year") || "Sfch";
@@ -193,7 +194,7 @@ export function parseImport(text: string, base: Pick<CatalogData, "techniques" |
     const json = JSON.parse(trimmed) as Partial<CatalogData>;
     return { data: json, warnings: [] };
   }
-  return rowsToCatalog(parseCsv(text), base);
+  return rowsToCatalog(parseCsv(text), completePincelTerms(base));
 }
 
 /** Une una importación nueva con la guardada antes (los identificadores nuevos reemplazan). */

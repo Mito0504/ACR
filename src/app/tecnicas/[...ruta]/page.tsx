@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { getCatalog, searchWorks, techniqueHref } from "@/lib/catalog";
 import { Container, PageHeader } from "@/components/PageHeader";
 import { Results } from "@/components/Results";
+import { EditarEnSitio } from "@/components/EditarEnSitio";
 
 type Props = { params: Promise<{ ruta: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -25,6 +26,7 @@ export default async function Tecnica({ params, searchParams }: Props) {
     <ViewTransition enter="pagina" exit="pagina" default="none">
       <Container>
         <PageHeader kicker={found.parent ? `Técnica · ${found.parent.name}` : "Técnica"} title={found.node.name} aside={<p className="tnum">{works.length.toLocaleString("es-CR")} obras</p>} />
+        <EditarEnSitio to={`/fichas/tecnica/${encodeURIComponent(path)}`} label="Editar técnica" />
         {family.children?.length ? (
           <nav aria-label="Variantes" className="mt-8 flex flex-wrap gap-2" data-reveal>
             <Link href={techniqueHref(family.path)} className="chip" data-active={!found.parent}>Todas <span className="count">{family.count}</span></Link>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
-import { getCatalog, hasFilters, parseQuery, searchWorks } from "@/lib/catalog";
+import { getCatalog, hasFilters, parseQuery, searchWorks, usesLegacyFilters } from "@/lib/catalog";
 import { Container, PageHeader } from "@/components/PageHeader";
 import { Results, SearchForm } from "@/components/Results";
 
@@ -9,8 +9,8 @@ type SP = { searchParams: Promise<Record<string, string | string[] | undefined>>
 
 export default async function BusquedaAvanzada({ searchParams }: SP) {
   const [sp, catalog] = await Promise.all([searchParams, getCatalog()]);
-  const query = parseQuery(sp);
-  const active = hasFilters(query);
+  const query = parseQuery(sp, catalog);
+  const active = hasFilters(query) || usesLegacyFilters(sp);
   const works = active ? searchWorks(catalog, query) : [];
   return (
     <ViewTransition enter="pagina" exit="pagina" default="none">

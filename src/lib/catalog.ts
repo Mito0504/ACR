@@ -1,7 +1,10 @@
 import base from "../../data/catalogo.json";
+import museum from "../../data/museos-cr.json";
 import { getJson } from "./storage";
 import { fold, slugify } from "./text";
-import type { Artist, CatalogData, Recorrido, Term, Work } from "./types";
+import { completePincelTerms, pincelArtistAlias, pincelArtistSlug, pincelTechnique, pincelTheme } from "./pincel";
+import { applyEditions, editions } from "./ediciones";
+import type { Artist, CatalogData, ImageRef, Recorrido, Term, Work } from "./types";
 
 /**
  * Catálogo de obras y artistas.
@@ -12,6 +15,13 @@ import type { Artist, CatalogData, Recorrido, Term, Work } from "./types";
  * identificadores importados reemplazan a los de la base.
  */
 export const IMPORTED_KEY = "catalogo/catalogo.json";
+
+const portraits: Readonly<Record<string, ImageRef>> = museum.portraits;
+const seed: CatalogData = {
+  ...(base as CatalogData),
+  artists: [...base.artists.map((artist) => ({ ...artist, image: portraits[artist.id] ?? artist.image })), ...museum.artists],
+  works: [...base.works, ...museum.works],
+};
 
 export interface Keyword {
   slug: string;
@@ -31,6 +41,7 @@ export interface Catalog {
   works: Work[];
   artist: (id: string) => Artist | undefined;
   work: (id: string) => Work | undefined;
+  workByPincelId: (id: string) => Work | undefined;
   worksOf: (artistId: string) => Work[];
   techniques: TechniqueNode[];
   technique: (path: string) => { node: TechniqueNode; parent?: TechniqueNode } | undefined;
@@ -69,6 +80,7 @@ function build(data: CatalogData): Catalog {
   const works = [...data.works].sort(byTitle);
   const artistMap = new Map(artists.map((a) => [a.id, a]));
   const workMap = new Map(works.map((w) => [w.id, w]));
+  const pincelWorkMap = new Map(works.flatMap((work) => work.pincelId ? [[work.pincelId, work] as const] : []));
   const worksByArtist = new Map<string, Work[]>();
   const byTechnique = new Map<string, number>();
   const byTheme = new Map<string, number>();
@@ -119,8 +131,9 @@ function build(data: CatalogData): Catalog {
     data,
     artists,
     works,
-    artist: (id) => artistMap.get(id),
+    artist: (id) => artistMap.get(id) ?? artistMap.get(pincelArtistSlug(id)) ?? artistMap.get(pincelArtistAlias(id)),
     work: (id) => workMap.get(id),
+    workByPincelId: (id) => pincelWorkMap.get(id),
     worksOf: (id) => worksByArtist.get(id) ?? [],
     techniques,
     technique(path) {
@@ -142,24 +155,38 @@ function build(data: CatalogData): Catalog {
 }
 
 let cache: { at: number; catalog: Catalog } | null = null;
+let loading: Promise<Catalog> | null = null;
+let generation = 0;
 const TTL = 60_000;
 
 export async function getCatalog(): Promise<Catalog> {
   if (cache && Date.now() - cache.at < TTL) return cache.catalog;
-  let imported: Partial<CatalogData> | null = null;
+  if (loading) return loading;
+  const expected = generation;
+  const current: Promise<Catalog> = (async () => {
+    let catalog: Catalog;
+    try {
+      const [imported, changes] = await Promise.all([getJson<Partial<CatalogData>>(IMPORTED_KEY), editions()]);
+      catalog = build(applyEditions(completePincelTerms(merge(seed, imported)), changes));
+    } catch (error) {
+      console.error("No se pudo leer el catálogo importado", error);
+      catalog = cache?.catalog ?? build(completePincelTerms(seed));
+    }
+    if (generation === expected) cache = { at: Date.now(), catalog };
+    return catalog;
+  })();
+  loading = current;
   try {
-    imported = await getJson<Partial<CatalogData>>(IMPORTED_KEY);
-  } catch (error) {
-    // Sin acceso al almacenamiento se sirve la selección versionada.
-    console.error("No se pudo leer el catálogo importado", error);
+    return await current;
+  } finally {
+    if (loading === current) loading = null;
   }
-  const catalog = build(merge(base as CatalogData, imported));
-  cache = { at: Date.now(), catalog };
-  return catalog;
 }
 
 export function invalidateCatalog() {
+  generation++;
   cache = null;
+  loading = null;
 }
 
 /* ------------------------------ Direcciones ------------------------------ */
@@ -207,14 +234,27 @@ const year = (v: string | undefined) => (v && /^\d{3,4}$/.test(v) ? Number(v) : 
  * formularios de PINCEL (titulo, palabra_clave, field_anio_numerico_value[min]…),
  * para que los enlaces antiguos sigan funcionando.
  */
-export function parseQuery(sp: Record<string, string | string[] | undefined>): Query {
+const filter = (v: string | string[] | undefined) => {
+  const value = first(v);
+  return value === "All" ? undefined : value;
+};
+
+export function usesLegacyFilters(sp: Record<string, string | string[] | undefined>) {
+  return [sp.artista, sp.tecnica, sp.tematica].some((value) => /^(?:All|\d+)$/.test(first(value) ?? "")) ||
+    Object.hasOwn(sp, "palabras_clave") || Object.hasOwn(sp, "field_anio_numerico_value[min]") || Object.hasOwn(sp, "field_anio_numerico_value[max]");
+}
+
+export function parseQuery(sp: Record<string, string | string[] | undefined>, catalog?: Catalog): Query {
   const orden = first(sp.orden) ?? (first(sp.sort_order) === "DESC" ? "anio-desc" : first(sp.sort_by) ? "anio-asc" : undefined);
+  const artist = filter(sp.artista);
+  const theme = filter(sp.tematica);
+  const technique = filter(sp.tecnica);
   return {
     titulo: first(sp.titulo),
     q: first(sp.q),
-    artista: first(sp.artista),
-    tematica: first(sp.tematica),
-    tecnica: first(sp.tecnica),
+    artista: artist ? catalog?.artist(artist)?.id ?? pincelArtistAlias(artist) : undefined,
+    tematica: theme ? catalog?.theme(theme)?.slug ?? pincelTheme(theme) : undefined,
+    tecnica: technique ? pincelTechnique(technique) : undefined,
     palabras: first(sp.palabras) ?? first(sp.palabras_clave) ?? first(sp.palabra_clave),
     desde: year(first(sp.desde) ?? first(sp["field_anio_numerico_value[min]"])),
     hasta: year(first(sp.hasta) ?? first(sp["field_anio_numerico_value[max]"])),

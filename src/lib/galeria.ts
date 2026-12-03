@@ -46,7 +46,7 @@ export function galleryGroups(catalog: Catalog, mode: Exclude<GalleryMode, "obra
         const works = catalog.worksOf(artist.id);
         return {
           id: artist.id, title: artist.name, href: artistHref(artist.id), count: works.length,
-          image: artist.image ?? works.find((work) => work.image)?.image,
+          image: artist.image,
           searchTerms: [artist.sortName],
         };
       });

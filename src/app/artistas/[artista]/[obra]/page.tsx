@@ -5,6 +5,7 @@ import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ImageOff } from "lucide-react";
 import { artistHref, getCatalog, keywordHref, lifeSpan, techniqueHref, themeHref, workHref } from "@/lib/catalog";
 import { articlesAbout } from "@/lib/articles";
+import { pincelWork } from "@/lib/pincel";
 import { pieceTransition, step } from "@/lib/motion";
 import { Container } from "@/components/PageHeader";
 import { Visor } from "@/components/Visor";
@@ -12,6 +13,11 @@ import { WorkGrid } from "@/components/WorkCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Sources } from "@/components/Sources";
 import { SalaColor } from "@/components/SalaColor";
+import { Compartir, RegresarFicha } from "@/components/Compartir";
+import { EditarEnSitio } from "@/components/EditarEnSitio";
+import { StructuredData } from "@/components/StructuredData";
+import { SITE } from "@/lib/site";
+import { ImagenTeselada } from "@/components/Teselas";
 
 export const revalidate = 60;
 
@@ -23,21 +29,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const w = catalog.work(obra);
   if (!w) return {};
   const author = w.artists.map((a) => catalog.artist(a)?.name).filter(Boolean).join(" y ");
+  const title = author ? `${w.title}, ${author}` : w.title;
+  const description = w.description?.slice(0, 160) ?? `${title}${w.year ? ` (${w.year})` : ""}. Ficha de la pinacoteca digital del arte costarricense.`;
+  const url = workHref(w);
   return {
-    title: `${w.title}, ${author}`,
-    description: w.description?.slice(0, 160) ?? `${w.title}, de ${author}${w.year ? ` (${w.year})` : ""}.`,
-    alternates: { canonical: workHref(w) },
-    openGraph: w.image ? { images: [{ url: w.image.url, alt: w.image.alt }] } : undefined,
+    title, description, alternates: { canonical: url },
+    openGraph: { type: "website", siteName: SITE.name, locale: "es_CR", url, title, description,
+      images: w.image ? [{ url: w.image.url, alt: w.image.alt }] : undefined },
   };
 }
 
 export default async function ObraPage({ params }: Props) {
   const { artista, obra } = await params;
   const catalog = await getCatalog();
-  const work = catalog.work(obra);
+  const work = catalog.work(obra) ?? catalog.work(pincelWork(`/artistas/${artista}/${obra}`) ?? "");
   if (!work) notFound();
   // Dirección canónica: bajo el primer autor (las direcciones de PINCEL con otro autor redirigen).
-  if (!work.artists.includes(artista)) permanentRedirect(workHref(work));
+  if (work.id !== obra || !work.artists.includes(artista)) permanentRedirect(workHref(work));
 
   const authors = work.artists.map((a) => catalog.artist(a)).filter((a) => !!a);
   const technique = work.technique ? catalog.technique(work.technique) : undefined;
@@ -52,6 +60,14 @@ export default async function ObraPage({ params }: Props) {
   return (
     <ViewTransition enter="pagina" exit="pagina" default="none">
       <div>
+        <StructuredData value={{ "@type": "VisualArtwork", name: work.title, url: new URL(workHref(work), SITE.url).href,
+          inLanguage: "es-CR", creator: authors.map((artist) => ({ "@type": "Person", name: artist.name, url: new URL(artistHref(artist.id), SITE.url).href })),
+          description: work.description, dateCreated: work.yearNum ? String(work.yearNum) : undefined,
+          copyrightNotice: work.publicDomain ? "Obra en dominio público" : undefined,
+          artMedium: [technique?.node.name, work.support].filter(Boolean).join(" · ") || undefined, keywords: work.keywords,
+          citation: work.sources?.map((source) => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
+          image: work.image ? { "@type": "ImageObject", contentUrl: new URL(work.image.thumb ?? work.image.url, SITE.url).href,
+            caption: work.image.alt, creditText: work.image.credit, license: work.image.licenseUrl, acquireLicensePage: work.image.source } : undefined }} />
         {/* Sala: la obra sola, grande, sobre un muro que toma su matiz. */}
         <SalaColor src={work.image?.thumb ?? work.image?.url}>
           <div className="mx-auto max-w-[1280px] px-4 pt-5 md:px-6">
@@ -64,10 +80,9 @@ export default async function ObraPage({ params }: Props) {
           <div className="hero-frame muro">
             <ViewTransition name={pieceTransition(work.id)} share="pieza" default="none">
               {work.image ? (
-                <Visor image={work.image} title={work.title}>
+                <Visor image={{ url: work.image.url, alt: work.image.alt, credit: work.image.credit }} title={work.title}>
                   <span className="settle block">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={work.image.url} alt={work.image.alt} fetchPriority="high" />
+                    <ImagenTeselada src={work.image.url} alt={work.image.alt} />
                   </span>
                 </Visor>
               ) : (
@@ -96,6 +111,7 @@ export default async function ObraPage({ params }: Props) {
         </SalaColor>
 
       <Container className="pt-12">
+        <div className="mb-6 flex flex-wrap items-center gap-x-5 font-sans text-sm"><RegresarFicha /><Compartir title={work.title} /><EditarEnSitio to={`/fichas/obra/${work.id}`} /></div>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div>
             <h2 className="section-head" data-reveal>Ficha</h2>
@@ -125,6 +141,7 @@ export default async function ObraPage({ params }: Props) {
               {work.dimensions && (<><dt>Medidas</dt><dd className="tnum">{work.dimensions}</dd></>)}
               {theme && (<><dt>Temática</dt><dd><Link href={themeHref(theme.slug)}>{theme.name}</Link></dd></>)}
               {work.collection && (<><dt>Colección</dt><dd>{work.collection}</dd></>)}
+              {work.publicDomain && (<><dt>Derechos de la obra</dt><dd>Dominio público</dd></>)}
               {work.notes && (<><dt>Otros datos</dt><dd>{work.notes}</dd></>)}
               {work.keywords?.length ? (
                 <>

@@ -1,5 +1,7 @@
-import { contentTypeFor, isValidKey, storage } from "@/lib/storage";
+import sharp from "sharp";
+import { isValidKey, storage } from "@/lib/storage";
 import { PORTADA_PREFIJO } from "@/lib/portada";
+import { publicWebp } from "@/lib/marca-agua";
 
 /** Sirve las imágenes subidas desde el panel (solo las de «portada/»). */
 export async function GET(_: Request, { params }: { params: Promise<{ ruta: string[] }> }) {
@@ -7,11 +9,11 @@ export async function GET(_: Request, { params }: { params: Promise<{ ruta: stri
   if (!clave.startsWith(PORTADA_PREFIJO) || !isValidKey(clave)) return new Response("No encontrado", { status: 404 });
   const data = await storage().get(clave);
   if (!data) return new Response("No encontrado", { status: 404 });
-  return new Response(new Uint8Array(data), {
+  const view = await publicWebp(sharp(data, { limitInputPixels: 12_000_000 }), 560);
+  return new Response(new Uint8Array(view), {
     headers: {
-      "Content-Type": contentTypeFor(clave),
-      // El nombre de archivo cambia con cada subida, así que puede guardarse para siempre.
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Content-Type": "image/webp",
+      "Cache-Control": "public, max-age=86400",
       "X-Content-Type-Options": "nosniff",
     },
   });

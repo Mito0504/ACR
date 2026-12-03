@@ -14,18 +14,25 @@ import { ReadingProgress } from "@/components/ReadingProgress";
 import { Toc } from "@/components/Toc";
 import { Sources } from "@/components/Sources";
 import { Visor } from "@/components/Visor";
+import { EditarEnSitio } from "@/components/EditarEnSitio";
+import { StructuredData } from "@/components/StructuredData";
+import { ImagenTeselada } from "@/components/Teselas";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ vista?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await getArticle((await params).slug);
-  if (!a || a.status !== "publicado") return {};
+  if (!a || a.status !== "publicado") return { robots: { index: false, follow: false } };
   const catalog = await getCatalog();
   const cover = catalog.work(a.cover ?? a.works[0] ?? "");
+  const url = `/revista/${a.slug}`;
   return {
     title: a.title,
     description: a.summary,
-    openGraph: { type: "article", title: a.title, description: a.summary, images: cover?.image ? [{ url: cover.image.url, alt: cover.image.alt }] : undefined },
+    alternates: { canonical: url },
+    openGraph: { type: "article", siteName: SITE.name, locale: "es_CR", url, title: a.title, description: a.summary,
+      authors: [a.author], publishedTime: a.published ?? a.created, modifiedTime: a.updated,
+      images: cover?.image ? [{ url: cover.image.url, alt: cover.image.alt }] : undefined },
   };
 }
 
@@ -47,6 +54,11 @@ export default async function Ensayo({ params, searchParams }: Props) {
       <ReadingProgress target="article-body" />
       <ViewTransition enter="pagina" exit="pagina" default="none">
         <article id="top" className="mx-auto max-w-[1280px] px-4 pt-10 md:px-6 md:pt-14">
+          {article.status === "publicado" && <StructuredData value={{ "@type": "Article", headline: article.title,
+            description: article.summary, author: { "@type": "Person", name: article.author }, inLanguage: "es-CR",
+            datePublished: date, dateModified: article.updated, url: new URL(`/revista/${article.slug}`, SITE.url).href,
+            citation: article.references.map((source) => source.url),
+            image: cover?.image ? new URL(cover.image.url, SITE.url).href : undefined }} />}
           {preview && article.status !== "publicado" && (
             <p className="mb-6 rounded-[2px] border border-rojo bg-paper-2 px-4 py-2 text-center font-sans text-sm text-rojo-ink">Vista previa de un borrador: no es visible para el público.</p>
           )}
@@ -60,20 +72,15 @@ export default async function Ensayo({ params, searchParams }: Props) {
               <span className="inline-flex items-center gap-1"><Clock size={12} aria-hidden /> {readingMinutes(article.body)} min de lectura</span>
               {article.references.length > 0 && <span className="inline-flex items-center gap-1"><BookMarked size={12} aria-hidden /> {article.references.length} fuentes</span>}
             </div>
-            {(await isAdmin()) && (
-              <p className="rise mt-4 no-print" style={step(4)}>
-                <Link href={`${SITE.panel}/editar/${article.slug}`} className="btn btn-primary">Editar</Link>
-              </p>
-            )}
+            <EditarEnSitio to={`/editar/${article.slug}`} label="Editar ensayo" />
           </header>
 
           {cover?.image && (
             <figure className="hero-frame mx-auto mt-10 max-w-5xl">
               <ViewTransition name={pieceTransition(cover.id)} share="pieza" default="none">
-                <Visor image={cover.image} title={cover.title}>
+                <Visor image={{ url: cover.image.url, alt: cover.image.alt, credit: cover.image.credit }} title={cover.title}>
                   <div className="paspartu settle">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cover.image.url} alt={cover.image.alt} fetchPriority="high" className="max-h-[70vh]" />
+                    <ImagenTeselada src={cover.image.url} alt={cover.image.alt} className="max-h-[70vh]" />
                   </div>
                 </Visor>
               </ViewTransition>

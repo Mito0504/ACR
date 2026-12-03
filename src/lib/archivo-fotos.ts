@@ -3,17 +3,17 @@ import { createReadStream, createWriteStream } from "node:fs";
 import { mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { addAbortSignal, Readable } from "node:stream";
+import { addAbortSignal, Readable, type Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { promisify } from "node:util";
-import { createBrotliDecompress } from "node:zlib";
+import * as zlib from "node:zlib";
 import { PHOTO_TYPES, type PhotoFormat } from "./foto-rutas.ts";
 import { getJson, storage } from "./storage.ts";
 
 export interface ArchivedPhoto {
   version: 1;
   format: PhotoFormat;
-  encoding: "source" | "jxl" | "br";
+  encoding: "source" | "jxl" | "br" | "zst";
   size: number;
   storedSize: number;
   width: number;
@@ -27,7 +27,7 @@ export const photoKey = (id: string, name: string) => `fotos/${id.slice(0, 2)}/$
 export async function readArchivedPhoto(id: string): Promise<ArchivedPhoto | null> {
   const photo = await getJson<ArchivedPhoto>(photoKey(id, "archivo.json"));
   if (!photo) return null;
-  if (photo.version !== 1 || !Object.hasOwn(PHOTO_TYPES, photo.format) || !["source", "jxl", "br"].includes(photo.encoding) ||
+  if (photo.version !== 1 || !Object.hasOwn(PHOTO_TYPES, photo.format) || !["source", "jxl", "br", "zst"].includes(photo.encoding) ||
       ![photo.size, photo.storedSize, photo.width, photo.height].every((n) => Number.isSafeInteger(n) && n > 0) ||
       photo.storedSize > photo.size ||
       (photo.encoding === "jxl" && (photo.format !== "jpg" || photo.size > JXL_MAX_BYTES || photo.width * photo.height > JXL_MAX_PIXELS))) {
@@ -37,6 +37,17 @@ export async function readArchivedPhoto(id: string): Promise<ArchivedPhoto | nul
 }
 
 const run = promisify(execFile);
+
+// La versión de tipos de Node del proyecto es anterior al códec de Node 22.15.
+const zstd = zlib as typeof zlib & {
+  createZstdDecompress?: (options: { params: Record<number, number> }) => Transform;
+  constants: typeof zlib.constants & { ZSTD_d_windowLogMax: number };
+};
+
+export function zstdDecoder() {
+  if (!zstd.createZstdDecompress) throw new Error("La recuperación de Zstandard requiere Node 22.15 o posterior.");
+  return zstd.createZstdDecompress({ params: { [zstd.constants.ZSTD_d_windowLogMax]: 20 } });
+}
 
 export async function reconstructJpeg(source: string, target: string, signal?: AbortSignal) {
   await run("djxl", [source, target, "--num_threads=1", "--quiet"], { signal, timeout: 30_000, maxBuffer: 64 * 1024 });
@@ -83,11 +94,11 @@ async function openJxl(key: string, size: number, signal: AbortSignal): Promise<
 export async function openOriginal(id: string, photo: ArchivedPhoto, signal: AbortSignal): Promise<Readable> {
   const key = photoKey(id, `original.${photo.encoding}`);
   if (photo.encoding === "jxl") return openJxl(key, photo.size, signal);
+  const output = photo.encoding === "zst" ? zstdDecoder() : photo.encoding === "br" ? zlib.createBrotliDecompress() : null;
   const input = await storage().open(key);
   if (!input) throw new Error("Falta el original archivado");
-  if (photo.encoding === "source") return addAbortSignal(signal, input);
+  if (!output) return addAbortSignal(signal, input);
 
-  const output = createBrotliDecompress();
   // pipeline comunica los fallos del objeto y cancela la lectura al cerrar el cliente.
   void pipeline(input, output, { signal }).catch(() => {});
   return output;

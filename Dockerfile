@@ -29,6 +29,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libjxl-tools &&
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/medios-teselas ./medios-teselas
 COPY --from=build --chown=node:node /app/scripts/arranque.mjs ./arranque.mjs
 USER node
 EXPOSE 8080

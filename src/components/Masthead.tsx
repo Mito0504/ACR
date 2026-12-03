@@ -6,7 +6,6 @@ import { Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 import { Logotipo } from "./Logotipo";
-import { NAV } from "@/lib/nav";
 
 
 type Panel = "menu" | "search" | null;
@@ -17,7 +16,7 @@ type Panel = "menu" | "search" | null;
  * búsqueda y otro para el menú en pantallas estrechas. Se cierra con Escape,
  * al pulsar fuera y al navegar.
  */
-export function Masthead() {
+export function Masthead({ nav }: { nav: { href: string; label: string; match: string[] }[] }) {
   const pathname = usePathname();
   const [panel, setPanel] = useState<Panel>(null);
   const root = useRef<HTMLElement>(null);
@@ -48,7 +47,7 @@ export function Masthead() {
         </Link>
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 lg:block">
           <ul className="flex items-center gap-5 font-sans text-[0.84rem]">
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -111,7 +110,7 @@ export function Masthead() {
         <div>
           <nav aria-label="Menú" className="mx-auto max-w-[1280px] px-4 pb-6 pt-2 md:px-6">
             <ul className="grid gap-x-6 sm:grid-cols-2">
-              {[...NAV, { href: "/busqueda-avanzada", label: "Búsqueda avanzada", match: ["/busqueda-avanzada"] }].map((item) => (
+              {[...nav, { href: "/busqueda-avanzada", label: "Búsqueda avanzada", match: ["/busqueda-avanzada"] }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

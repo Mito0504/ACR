@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { getCatalog } from "@/lib/catalog";
@@ -12,6 +13,7 @@ import { GalleryNavigation } from "@/components/GalleryNavigation";
 import { getPortada } from "@/lib/portada";
 
 export const revalidate = 60;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const [catalog, articles, portada] = await Promise.all([getCatalog(), publishedArticles(), getPortada()]);
