@@ -34,7 +34,7 @@ export async function GET(request: Request, { params }: Context) {
     if (variante === "miniatura.webp" || variante === "vista.webp") {
       const marked = photoKey(id, markedPreview("miniatura.webp"));
       const older = photoKey(id, variante);
-      const firstMark = photoKey(id, markedPreview(variante, 1));
+      const firstMark = photoKey(id, markedPreview("miniatura.webp", 1));
       if (head) return (await storage().exists(marked) || await storage().exists(older) || await storage().exists(firstMark))
         ? imageResponse(null, "image/webp", true) : missing();
       const bytes = await storage().get(marked);
