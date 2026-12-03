@@ -8,6 +8,8 @@ import { CapaTeselas } from "./Teselas";
 
 const MIN = 1;
 const MAX = 8;
+const initialView = { scale: 1, x: 0, y: 0 };
+const limitScale = (scale: number) => Math.min(MAX, Math.max(MIN, scale));
 
 /**
  * Visor de imágenes con zoom: rueda o pellizco para acercar en el punto
@@ -23,7 +25,7 @@ export function Visor({ image, title, children }: { image: VisibleImage; title: 
     <>
       <button ref={trigger} type="button" onClick={() => setOpen(true)} className="group relative block w-full cursor-zoom-in" aria-label={`Ampliar «${title}»`}>
         {children}
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[2px] bg-ink/80 px-3 py-1.5 font-sans text-xs text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="visor-abrir pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-[2px] bg-ink/80 px-3 py-1.5 font-sans text-xs text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           <Maximize2 size={13} aria-hidden /> Ampliar
         </span>
       </button>
@@ -46,31 +48,32 @@ export function Visor({ image, title, children }: { image: VisibleImage; title: 
 function VisorDialog({ image, title, onClose }: { image: VisibleImage; title: string; onClose: () => void }) {
   const dialog = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const surface = useRef<HTMLDivElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const close = useRef<HTMLButtonElement>(null);
-  const view = useRef({ scale: 1, x: 0, y: 0 });
-  const [scale, setScale] = useState(1);
-  const [transform, setTransform] = useState("");
+  const view = useRef({ ...initialView });
+  const [camera, setCamera] = useState(initialView);
   const [dragging, setDragging] = useState(false);
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ dist: number; scale: number } | null>(null);
+  const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
+  const { scale, x, y } = camera;
+  const transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
 
   const apply = useCallback(() => {
-    const el = img.current;
-    if (!el) return;
-    const { scale: s, x, y } = view.current;
-    // La imagen está centrada con left/top 50 %; el origen de la transformación es su esquina.
-    el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`;
-    el.style.transformOrigin = "50% 50%";
-    setScale(s);
-    setTransform(`${x},${y},${s}`);
+    const photo = img.current, area = stage.current;
+    if (!photo || !area) return;
+    const v = view.current;
+    const maxX = Math.max(0, (photo.clientWidth * v.scale - area.clientWidth) / 2);
+    const maxY = Math.max(0, (photo.clientHeight * v.scale - area.clientHeight) / 2);
+    v.x = Math.max(-maxX, Math.min(maxX, v.x));
+    v.y = Math.max(-maxY, Math.min(maxY, v.y));
+    setCamera({ ...v });
   }, []);
 
   /** Ajusta la escala manteniendo fijo el punto (cx, cy) relativo al centro del escenario. */
   const zoomAt = useCallback(
     (next: number, cx = 0, cy = 0) => {
       const v = view.current;
-      const s = Math.min(MAX, Math.max(MIN, next));
+      const s = limitScale(next);
       const k = s / v.scale;
       v.x = cx - (cx - v.x) * k;
       v.y = cy - (cy - v.y) * k;
@@ -84,16 +87,15 @@ function VisorDialog({ image, title, onClose }: { image: VisibleImage; title: st
     [apply],
   );
 
-  const center = (clientX: number, clientY: number) => {
+  const center = useCallback((clientX: number, clientY: number) => {
     const r = stage.current!.getBoundingClientRect();
     return [clientX - r.left - r.width / 2, clientY - r.top - r.height / 2] as const;
-  };
+  }, []);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    close.current?.focus();
-    apply();
+    close.current?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
       const v = view.current;
       if (e.key === "Tab") {
@@ -124,41 +126,82 @@ function VisorDialog({ image, title, onClose }: { image: VisibleImage; title: st
       const [cx, cy] = center(e.clientX, e.clientY);
       zoomAt(view.current.scale * Math.exp(-e.deltaY * 0.0018), cx, cy);
     };
+    let previousTouch: { x: number; y: number; distance: number } | null = null;
+    type Tap = { x: number; y: number; at: number };
+    let tapStart: Tap | null = null;
+    let lastTap: Tap | null = null;
+    const touch = (event: TouchEvent) => {
+      // Safari puede ampliar la página durante un pellizco. El gesto pertenece al visor.
+      if (event.cancelable) event.preventDefault();
+      const a = event.touches[0], b = event.touches[1];
+      if (event.type === "touchcancel" || !a) {
+        if (event.type === "touchend" && tapStart && event.timeStamp - tapStart.at < 300) {
+          if (lastTap && event.timeStamp - lastTap.at < 320 && Math.hypot(tapStart.x - lastTap.x, tapStart.y - lastTap.y) < 28) {
+            zoomAt(view.current.scale > 1 ? 1 : 2.5, tapStart.x, tapStart.y);
+            lastTap = null;
+          } else lastTap = { ...tapStart, at: event.timeStamp };
+        } else lastTap = null;
+        tapStart = previousTouch = null;
+        setDragging(false);
+        return;
+      }
+
+      const [x, y] = center(b ? (a.clientX + b.clientX) / 2 : a.clientX, b ? (a.clientY + b.clientY) / 2 : a.clientY);
+      const distance = b ? Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) : 0;
+      if (b) tapStart = lastTap = null;
+      else if (event.type === "touchstart") tapStart = { x, y, at: event.timeStamp };
+      if (event.type === "touchmove" && previousTouch) {
+        if (tapStart && Math.hypot(x - tapStart.x, y - tapStart.y) > 10) tapStart = null;
+        const v = view.current;
+        if (distance && previousTouch.distance) {
+          const scale = limitScale(v.scale * distance / previousTouch.distance);
+          const ratio = scale / v.scale;
+          v.x = x - (previousTouch.x - v.x) * ratio;
+          v.y = y - (previousTouch.y - v.y) * ratio;
+          v.scale = scale;
+          apply();
+        } else if (!b && !previousTouch.distance && v.scale > 1) {
+          v.x += x - previousTouch.x;
+          v.y += y - previousTouch.y;
+          apply();
+        }
+      }
+      previousTouch = { x, y, distance };
+      setDragging(true);
+    };
+    const touchEvents = ["touchstart", "touchmove", "touchend", "touchcancel"] as const;
+    for (const event of touchEvents) el.addEventListener(event, touch, { passive: false });
     el.addEventListener("wheel", wheel, { passive: false });
+    window.addEventListener("resize", apply);
     return () => {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", key);
       el.removeEventListener("wheel", wheel);
+      window.removeEventListener("resize", apply);
+      for (const event of touchEvents) el.removeEventListener(event, touch);
     };
-  }, [apply, onClose, zoomAt]);
+  }, [apply, center, onClose, zoomAt]);
 
   const down = (e: React.PointerEvent) => {
-    stage.current!.setPointerCapture(e.pointerId);
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2) {
-      const [a, b] = [...pointers.current.values()];
-      pinch.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), scale: view.current.scale };
-    }
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointer.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
     setDragging(true);
   };
   const move = (e: React.PointerEvent) => {
-    const prev = pointers.current.get(e.pointerId);
-    if (!prev) return;
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2 && pinch.current) {
-      const [a, b] = [...pointers.current.values()];
-      const [cx, cy] = center((a.x + b.x) / 2, (a.y + b.y) / 2);
-      zoomAt((pinch.current.scale * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.current.dist, cx, cy);
-    } else if (view.current.scale > 1) {
+    const prev = pointer.current;
+    if (prev?.id !== e.pointerId) return;
+    pointer.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    if (view.current.scale > 1) {
       view.current.x += e.clientX - prev.x;
       view.current.y += e.clientY - prev.y;
       apply();
     }
   };
   const up = (e: React.PointerEvent) => {
-    pointers.current.delete(e.pointerId);
-    if (pointers.current.size < 2) pinch.current = null;
-    if (!pointers.current.size) setDragging(false);
+    if (pointer.current?.id !== e.pointerId) return;
+    pointer.current = null;
+    setDragging(false);
   };
 
   return (
@@ -182,17 +225,20 @@ function VisorDialog({ image, title, onClose }: { image: VisibleImage; title: st
         onPointerMove={move}
         onPointerUp={up}
         onPointerCancel={up}
+        onLostPointerCapture={up}
         onDoubleClick={(e) => {
           const [cx, cy] = center(e.clientX, e.clientY);
           zoomAt(view.current.scale > 1 ? 1 : 2.5, cx, cy);
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={img} src={image.url} alt={image.alt} draggable={false} />
-        <CapaTeselas src={image.url} image={img} frame={stage} zoom={scale} transform={transform} />
+        <div ref={surface} className="visor-imagen" style={{ transform }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={img} src={image.url} alt={image.alt} draggable={false} />
+          <CapaTeselas src={image.url} image={img} surface={surface} viewport={stage} zoom={scale} transform={transform} />
+        </div>
       </div>
       <p className="px-4 py-3 font-sans text-xs opacity-70">
-        Rueda o pellizco para acercar · arrastre para recorrer · doble clic para alternar{image.credit ? ` · ${image.credit}` : ""}
+        Rueda o pellizco para acercar · arrastre para recorrer · doble toque o clic para alternar{image.credit ? ` · ${image.credit}` : ""}
       </p>
     </div>
   );
