@@ -40,7 +40,7 @@ test("el archivo conserva un solo TIFF privado y publica vistas con marca", asyn
   const id = createHash("sha256").update(tiff).digest("hex");
   assert.deepEqual(rows.map((row) => row.id), [id, id]);
   const driver = localDriver(path.join(root, "contenido"));
-  assert.deepEqual(await driver.list("fotos/"), ["archivo.json", "miniatura-marca.webp", "original.br", "vista-marca.webp"].map((key) => photoKey(id, key)));
+  assert.deepEqual(await driver.list("fotos/"), ["archivo.json", "miniatura-marca-2.webp", "original.br", "vista-marca-2.webp"].map((key) => photoKey(id, key)));
   assert.deepEqual(brotliDecompressSync((await driver.get(photoKey(id, "original.br")))!), tiff);
   const { data } = parseImport(await readFile(output, "utf8"), base);
   assert.deepEqual(validateImport(data, base).errors, []);

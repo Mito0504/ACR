@@ -25,20 +25,29 @@ async function readSource(src: string): Promise<SourceImage | null> {
   const local = localMedia.exec(src), managed = managedMedia.exec(src);
   let data: Buffer | null;
   let marked = true;
+  let replacePreviousMark = false;
   if (local) {
     const root = path.join(/* turbopackIgnore: true */ process.cwd(), "medios-teselas");
     try { data = await readFile(path.join(/* turbopackIgnore: true */ root, local[1])); }
     catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
   } else if (managed) {
     data = await storage().get(photoKey(managed[1], markedPreview("vista.webp")));
-    if (!data) { data = await storage().get(photoKey(managed[1], "vista.webp")); marked = false; }
+    if (!data) {
+      marked = false;
+      data = await storage().get(photoKey(managed[1], "vista.webp"));
+      if (!data) {
+        replacePreviousMark = true;
+        data = await storage().get(photoKey(managed[1], markedPreview("vista.webp", 1)));
+      }
+    }
   } else return null;
   if (!data) return null;
   const input = sharp(data, { limitInputPixels: 5_000_000 });
   const { width, height } = await input.metadata();
   if (!width || !height || Math.max(width, height) <= 560) return null;
-  const hash = createHash("sha256").update(data).digest("hex");
-  return { data: marked ? data : await publicWebp(input, 2048), width, height, hash, levels: new Map() };
+  const bytes = marked ? data : await publicWebp(input, 2048, 86, replacePreviousMark);
+  const hash = createHash("sha256").update(bytes).digest("hex");
+  return { data: bytes, width, height, hash, levels: new Map() };
 }
 
 function sourceFor(src: string) {
