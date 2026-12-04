@@ -254,7 +254,6 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: hidden;
 }
 @layer components {
   :where(.paspartu) img {
@@ -266,15 +265,19 @@ time, table, .tnum, .kicker, .cartela { font-variant-numeric: tabular-nums linin
 }
 a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025); }
 
-/* Imágenes editoriales (ensayos, recorridos): llenan su marco. Las obras nunca se recortan. */
-.cubre img { width: 100%; height: 100%; object-fit: cover; }
+/* Ensayos, recorridos e imagen destacada: también son obras, así que van enteras en su marco. */
+.cubre { position: relative; }
+.cubre img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 /* Obra sin imagen: solo el aviso, centrado en el mismo espacio que una obra, sin recuadro. */
 .paspartu:not(:has(img)) { align-items: center; }
 /* Marco estándar de obra: cuadrado e invisible; la obra va centrada dentro,
    entera (sin recortes), así todas las fichas tienen el mismo tamaño y las
    cartelas quedan alineadas. */
 .obra-marco { aspect-ratio: 1 / 1; align-items: center; }
-.obra-marco img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.obra-marco { position: relative; }
+/* La imagen ocupa el marco y se ajusta entera dentro («contain»): nunca se recorta,
+   y funciona igual en Safari, que no resuelve max-height en porcentaje aquí. */
+.obra-marco img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1rem; }
 @media (min-width: 640px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 1.5rem; } }
 @media (min-width: 1024px) { .work-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -326,8 +329,8 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 .linea-item:last-child::before { right: 0; }
 .linea-punto { position: absolute; top: calc(-.95rem - 4px); left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); transition: background .25s, border-color .25s, transform .4s var(--ease-emerge); }
 .linea-item:hover .linea-punto, .linea-item[aria-current="true"] .linea-punto { background: var(--rojo); border-color: var(--rojo); transform: scale(1.25); }
-.linea-marco { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; overflow: hidden; }
-.linea-marco img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .8s var(--ease-emerge); }
+.linea-marco { position: relative; display: block; aspect-ratio: 1 / 1; }
+.linea-marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .8s var(--ease-emerge); }
 .linea-item:hover .linea-marco img { transform: scale(1.04); }
 .linea-vacio { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--font-display); font-size: 1.6rem; color: var(--muted); }
 .linea-anio { margin-top: .5rem; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.01em; font-variation-settings: "SOFT" 100, "WONK" 0; }
@@ -508,7 +511,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
     }
     /* Imagen principal: deriva lenta al salir de la pantalla. */
     .hero-frame { view-timeline: --hero block; }
-    .hero-frame img {
+    .hero-frame:not(.expande) {
       animation: hero-drift auto linear both;
       animation-timeline: --hero;
       animation-range: exit 0% exit 100%;
@@ -537,7 +540,7 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
 }
 @keyframes foco { 0% { opacity: .45; transform: scale(.94); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: .45; transform: scale(.94); } }
 @keyframes masthead-lift { to { box-shadow: 0 10px 30px -18px rgb(31 26 21 / .4); } }
-@keyframes hero-drift { to { transform: translate3d(0, 5%, 0) scale(1.12); } }
+@keyframes hero-drift { to { transform: translate3d(0, 6%, 0); opacity: .6; } }
 @keyframes ink-fill { to { background-position: 0 0; } }
 
 /* 2c. Movimiento ligado al desplazamiento (components/ScrollFx: escribe --p de 0 a 1) */
@@ -547,14 +550,14 @@ a:hover > .paspartu img, .work-card:hover .paspartu img { transform: scale(1.025
   /* El logotipo se traza como una firma en la primera carga. */
   .motion:not(.motion-nav) .masthead .logotipo { animation: firma 1.25s var(--ease-emerge) .15s both; }
   /* Obras: la imagen se acerca y se descubre al entrar en pantalla. */
-  [data-fx="entrada"] img { transform: scale(calc(1.14 - var(--p, 1) * .14)); clip-path: inset(calc((1 - var(--p, 1)) * 14%) round 2px); }
+  [data-fx="entrada"] img { transform: scale(calc(.9 + var(--p, 1) * .1)); opacity: calc(.35 + var(--p, 1) * .65); }
   /* Portada: al bajar, la imagen se queda atrás y el texto se va. */
   /* Portada: la imagen entra acercándose y, al bajar, se aleja despacio dentro de su marco. */
   .motion:not(.motion-nav) .portada-imagen { animation: settle 2.2s var(--ease-emerge) backwards; }
   .portada[data-fx="salida"] .portada-imagen img { transform: scale(calc(1 + var(--p, 0) * .12)); transform-origin: 60% 40%; }
   /* Imagen destacada: se abre desde un marco centrado hasta ocupar todo su ancho. */
-  .expande[data-fx="entrada"] { clip-path: inset(calc((1 - var(--p, 1)) * 9%) calc((1 - var(--p, 1)) * 14%) round var(--radio)); }
-  .expande[data-fx="entrada"] img { transform: scale(calc(1.16 - var(--p, 1) * .16)); }
+  .expande[data-fx="entrada"] { transform: scale(calc(.84 + var(--p, 1) * .16)); }
+  .expande[data-fx="entrada"] img { transform: none; opacity: 1; }
   /* Solo en pantallas anchas: en móvil la imagen va encima del texto y moverla lo taparía. */
   @media (min-width: 768px) {
     .portada[data-fx="salida"] .portada-imagen { transform: translate3d(0, calc(var(--p, 0) * 90px), 0); }
